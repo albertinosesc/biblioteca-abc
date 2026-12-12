@@ -18,44 +18,44 @@
  * 3. Use o menu "Biblioteca ABC" > "Instalar gatilho automático".
  */
 
-const GITHUB_OWNER = 'albertinosesc';
-const GITHUB_REPO = 'biblioteca-abc';
-const GITHUB_BRANCH = 'main';
-const ABA = 'Biblioteca';
-const COLUNA_ABC = 8;   // H
-const COLUNA_LINK = 16; // P (Link ABC)
+const GHABC_OWNER = 'albertinosesc';
+const GHABC_REPO = 'biblioteca-abc';
+const GHABC_BRANCH = 'main';
+const GHABC_ABA = 'Biblioteca';
+const GHABC_COLUNA_ABC = 8;   // H
+const GHABC_COLUNA_LINK = 16; // P (Link ABC)
 
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Biblioteca ABC')
-    .addItem('Sincronizar linha atual com o GitHub', 'sincronizarLinhaAtual')
-    .addItem('Configurar token do GitHub', 'configurarToken')
-    .addItem('Instalar gatilho automático', 'instalarGatilho')
+    .addItem('Sincronizar linha atual com o GitHub', 'sincronizarLinhaAtualGitHub')
+    .addItem('Configurar token do GitHub', 'configurarTokenGitHub')
+    .addItem('Instalar gatilho automático', 'instalarGatilhoGitHub')
     .addToUi();
 }
 
 /** Gatilho instalável: dispara a cada edição na planilha. */
-function aoEditar(e) {
+function aoEditarGitHub(e) {
   if (!e || !e.range) return;
   const aba = e.range.getSheet();
-  if (aba.getName() !== ABA) return;
-  if (e.range.getColumn() > COLUNA_ABC || e.range.getLastColumn() < COLUNA_ABC) return;
+  if (aba.getName() !== GHABC_ABA) return;
+  if (e.range.getColumn() > GHABC_COLUNA_ABC || e.range.getLastColumn() < GHABC_COLUNA_ABC) return;
 
   const primeira = Math.max(e.range.getRow(), 2);
   const ultima = e.range.getLastRow();
   for (let linha = primeira; linha <= ultima; linha++) {
-    sincronizarLinha(linha);
+    sincronizarLinhaGitHub(linha);
   }
 }
 
-function sincronizarLinhaAtual() {
+function sincronizarLinhaAtualGitHub() {
   const aba = SpreadsheetApp.getActiveSheet();
-  if (aba.getName() !== ABA) {
-    SpreadsheetApp.getUi().alert('Abra a aba ' + ABA + ' e selecione a linha da música.');
+  if (aba.getName() !== GHABC_ABA) {
+    SpreadsheetApp.getUi().alert('Abra a aba ' + GHABC_ABA + ' e selecione a linha da música.');
     return;
   }
   const linha = aba.getActiveCell().getRow();
-  const resultado = sincronizarLinha(linha);
+  const resultado = sincronizarLinhaGitHub(linha);
   SpreadsheetApp.getUi().alert(resultado);
 }
 
@@ -63,19 +63,19 @@ function sincronizarLinhaAtual() {
  * Envia o ABC da linha para musicas/<linha>.abc no GitHub.
  * Se a coluna H estiver vazia, não apaga nada no GitHub.
  */
-function sincronizarLinha(linha) {
+function sincronizarLinhaGitHub(linha) {
   const planilha = SpreadsheetApp.getActiveSpreadsheet();
-  const aba = planilha.getSheetByName(ABA);
-  const abc = String(aba.getRange(linha, COLUNA_ABC).getValue() || '').trim();
+  const aba = planilha.getSheetByName(GHABC_ABA);
+  const abc = String(aba.getRange(linha, GHABC_COLUNA_ABC).getValue() || '').trim();
   if (!abc) return 'Linha ' + linha + ': coluna H vazia, nada enviado.';
 
   const titulo = String(aba.getRange(linha, 2).getValue() || '').trim();
   const caminho = 'musicas/' + linha + '.abc';
   const conteudo = abc + '\n';
 
-  const atual = githubGet(caminho);
+  const atual = githubAbcGet(caminho);
   if (atual && atual.conteudo === conteudo) {
-    aba.getRange(linha, COLUNA_LINK).setValue(urlDoArquivo(caminho));
+    aba.getRange(linha, GHABC_COLUNA_LINK).setValue(urlDoArquivoGitHub(caminho));
     return 'Linha ' + linha + ': já estava igual no GitHub.';
   }
 
@@ -83,28 +83,28 @@ function sincronizarLinha(linha) {
     message: (atual ? 'Atualiza' : 'Adiciona') + ' música da linha ' + linha +
       (titulo ? ' - ' + titulo : ''),
     content: Utilities.base64Encode(Utilities.newBlob(conteudo).getBytes()),
-    branch: GITHUB_BRANCH
+    branch: GHABC_BRANCH
   };
   if (atual) payload.sha = atual.sha;
 
-  const resposta = githubRequest('PUT', caminho, payload);
+  const resposta = githubAbcRequest('PUT', caminho, payload);
   if (resposta.codigo < 200 || resposta.codigo >= 300) {
     throw new Error('GitHub respondeu ' + resposta.codigo + ' ao enviar a linha ' +
       linha + ': ' + resposta.texto);
   }
 
-  aba.getRange(linha, COLUNA_LINK).setValue(urlDoArquivo(caminho));
+  aba.getRange(linha, GHABC_COLUNA_LINK).setValue(urlDoArquivoGitHub(caminho));
   return 'Linha ' + linha + ' enviada para ' + caminho + ' no GitHub.';
 }
 
-function urlDoArquivo(caminho) {
-  return 'https://github.com/' + GITHUB_OWNER + '/' + GITHUB_REPO +
-    '/blob/' + GITHUB_BRANCH + '/' + caminho;
+function urlDoArquivoGitHub(caminho) {
+  return 'https://github.com/' + GHABC_OWNER + '/' + GHABC_REPO +
+    '/blob/' + GHABC_BRANCH + '/' + caminho;
 }
 
 /** Lê o arquivo atual no GitHub; devolve null se ainda não existir. */
-function githubGet(caminho) {
-  const resposta = githubRequest('GET', caminho + '?ref=' + GITHUB_BRANCH, null);
+function githubAbcGet(caminho) {
+  const resposta = githubAbcRequest('GET', caminho + '?ref=' + GHABC_BRANCH, null);
   if (resposta.codigo === 404) return null;
   if (resposta.codigo !== 200) {
     throw new Error('GitHub respondeu ' + resposta.codigo + ' ao ler ' +
@@ -118,7 +118,7 @@ function githubGet(caminho) {
   };
 }
 
-function githubRequest(metodo, caminho, payload) {
+function githubAbcRequest(metodo, caminho, payload) {
   const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
   if (!token) {
     throw new Error('Token do GitHub não configurado. Use o menu ' +
@@ -137,13 +137,13 @@ function githubRequest(metodo, caminho, payload) {
     opcoes.contentType = 'application/json';
     opcoes.payload = JSON.stringify(payload);
   }
-  const url = 'https://api.github.com/repos/' + GITHUB_OWNER + '/' +
-    GITHUB_REPO + '/contents/' + caminho;
+  const url = 'https://api.github.com/repos/' + GHABC_OWNER + '/' +
+    GHABC_REPO + '/contents/' + caminho;
   const resposta = UrlFetchApp.fetch(url, opcoes);
   return { codigo: resposta.getResponseCode(), texto: resposta.getContentText() };
 }
 
-function configurarToken() {
+function configurarTokenGitHub() {
   const ui = SpreadsheetApp.getUi();
   const resposta = ui.prompt(
     'Token do GitHub',
@@ -162,15 +162,15 @@ function configurarToken() {
   ui.alert('Token salvo. Agora instale o gatilho pelo menu "Biblioteca ABC".');
 }
 
-function instalarGatilho() {
+function instalarGatilhoGitHub() {
   const planilha = SpreadsheetApp.getActiveSpreadsheet();
   const existentes = ScriptApp.getProjectTriggers()
-    .filter(t => t.getHandlerFunction() === 'aoEditar');
+    .filter(t => t.getHandlerFunction() === 'aoEditarGitHub');
   if (existentes.length) {
     SpreadsheetApp.getUi().alert('O gatilho automático já está instalado.');
     return;
   }
-  ScriptApp.newTrigger('aoEditar')
+  ScriptApp.newTrigger('aoEditarGitHub')
     .forSpreadsheet(planilha)
     .onEdit()
     .create();
