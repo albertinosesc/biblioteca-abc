@@ -1,0 +1,17 @@
+X:110
+T:12809 - Der junge Held
+N: Q0060A
+O: Mitteleuropa, Deutschland (BRD) , Rheinland, Bergisches Land,
+N: "Hei" am Ende der dritten und siebten Zeile.
+R: Ballade, Verfuehrung, Standesunterschied
+M: 6/8
+L: 1/16
+K: D
+D2 | D4A2A2B2=c2 | B4A2G4
+G2 | A4A2B4c2 | d4d2A4
+E2 | A4A2B4c2 | d6e4
+d2 | c4A2^G2A2B2 | A6z4
+A2 | d4d2A2B2c2 | d6A4
+A2 | _B4A2G4G2 | A6E4
+=FE | D4D2E2=F2G2 | A6_B4
+A2 | G2G2=F2E4F2 | D6z4
