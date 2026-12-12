@@ -35,3 +35,19 @@ GitHub. A leitura é pública e não precisa de token; para salvar pelo
 aplicativo, informe no botão GitHub um token fine-grained restrito a
 este repositório (Contents: Read and write) — ele fica só no navegador.
 Também aceita link direto no formato `index.html?musica=13`.
+
+## Melhorias de 2026-12-12
+
+- Busca por título no aplicativo, com filtros de modalidade e
+  dificuldade, anterior/próxima e histórico das últimas abertas.
+- Dificuldade calculada para todo o acervo pela regra de melodia
+  (acidentes fora da tonalidade contados por tipo): `dados/dificuldade.json`,
+  catálogo ordenado em `dados/catalogo-ordenado.json` e piloto de 100
+  músicas estratificadas em `dados/piloto-100.json` para conferência.
+  Arquivos sem notas ficam com dificuldade nula ("sem notas").
+- Auditoria do acervo em `dados/auditoria.md` / `dados/auditoria.json`
+  e modalidade inferida em `dados/modalidades.json`.
+- Proteção contra conflito: o aplicativo avisa se o arquivo mudou no
+  GitHub depois de aberto; a automação da planilha não sobrescreve
+  edição feita fora dela e registra nota de conflito na coluna P.
+  Menu "Biblioteca ABC" ganhou "Baixar linha atual do GitHub para a planilha".

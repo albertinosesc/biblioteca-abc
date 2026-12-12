@@ -1388,6 +1388,19 @@
     visibility: visible !important;
   }
 }
+
+  .catalogSearch { margin: 0 8px 6px; display: grid; gap: 5px; }
+  #catalogSearchInput { width: 100%; min-height: 36px; border: 1px solid #176b43; border-radius: 5px; padding: 7px 9px; font-size: 15px; }
+  .catalogFilters { display: flex; flex-wrap: wrap; gap: 5px; }
+  .catalogFilters select { flex: 1 1 120px; min-height: 32px; border: 1px solid #b8c6bb; border-radius: 5px; font-size: 13px; padding: 4px; }
+  .catalogFilters button { flex: 1 1 90px; }
+  .catalogResults { display: grid; gap: 2px; max-height: 260px; overflow-y: auto; }
+  .catalogResults:empty { display: none; }
+  .catalogResult { text-align: left; border: 1px solid #d8e2da; background: #f7faf7; border-radius: 5px; padding: 6px 8px; font-size: 13px; cursor: pointer; }
+  .catalogResult:hover { background: #e5efe7; }
+  .catalogResult .meta { display: block; color: #5a6d60; font-size: 11px; margin-top: 1px; }
+  .catalogHint { font-size: 12px; color: #5a6d60; padding: 2px; }
+  @media (max-width: 730px) { .catalogResults { max-height: 180px; } #catalogSearchInput { font-size: 16px; } }
 </style>
 
 
@@ -1396,29 +1409,40 @@
 <body>
 <div class="app">
  <header>
-  <div class="headerTitleBlock"><h1>Biblioteca ABC</h1><div id="sourceStatus" class="headerSourceStatus" role="status" aria-live="polite" aria-atomic="true" title="No tunes loaded">No tunes loaded</div></div>
+  <div class="headerTitleBlock"><h1>Biblioteca ABC</h1><div id="sourceStatus" class="headerSourceStatus" role="status" aria-live="polite" aria-atomic="true" title="Nenhuma música carregada">Nenhuma música carregada</div></div>
   <button id="githubBtn" class="corner" type="button" style="left:auto;right:110px;">GitHub</button>
-  <button id="instructionsBtn" class="corner right" type="button">Instructions</button>
+  <button id="instructionsBtn" class="corner right" type="button">Instruções</button>
  </header>
  <main class="workspace">
   <aside aria-label="Tune list">
    <div class="tuneControls">
     <div class="listActions"><button id="openBtn" type="button" class="primary">Abrir</button><input id="ghNumberInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="Nº do arquivo" title="Digite o número do arquivo em musicas/ no GitHub, por exemplo 13 ou 24833" aria-label="Número do arquivo ABC no GitHub"><span id="shareBtnWrap" class="shareBtnWrap" title="Open an ABC tunebook first."><button id="shareBtn" type="button" class="primary" title="Open an ABC tunebook first." disabled>Compartilhar</button></span><button id="tuneListSettingsBtn" class="subtle" type="button" title="Settings" aria-label="Settings"><svg class="settingsGearIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.14 12.94a7.8 7.8 0 0 0 .06-.94c0-.32-.02-.63-.07-.94l2.03-1.58c.18-.14.23-.4.12-.62l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7 7 0 0 0-1.63-.95l-.36-2.53a.5.5 0 0 0-.49-.4h-3.82a.5.5 0 0 0-.49.4l-.36 2.53c-.6.25-1.14.57-1.63.95L5.23 5.32a.5.5 0 0 0-.6.22L2.72 8.86a.5.5 0 0 0 .12.62l2.03 1.58a7 7 0 0 0 0 1.88l-2.03 1.58a.5.5 0 0 0-.12.62l1.92 3.32c.12.21.37.3.59.22l2.39-.96c.49.38 1.03.7 1.63.95l.36 2.53c.04.24.24.4.48.4h3.82c.24 0 .44-.16.48-.4l.36-2.53c.6-.25 1.14-.57 1.63-.95l2.39.96c.22.08.47-.01.59-.22l1.92-3.32c.12-.21.07-.47-.12-.62L19.14 12.94zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button></div>
-    <div class="tuneListOptions"><label class="showTuneInfoOption"><input type="checkbox" id="showTuneInfo" checked>Show tune info</label><button id="sortBtn" class="subtle" type="button" title="Open an ABC tunebook first." disabled>Sort</button></div>
+    <div class="tuneListOptions"><label class="showTuneInfoOption"><input type="checkbox" id="showTuneInfo" checked>Mostrar informações</label><button id="sortBtn" class="subtle" type="button" title="Open an ABC tunebook first." disabled>Ordenar</button></div>
     <input type="file" id="fileInput" accept=".abc,.ABC,.txt,.TXT,text/plain" multiple>
-    <div class="tuneEditActions"><button id="addTuneBtn" class="subtle" type="button" title="Add a new tune at the end of the list">Add Tune</button><button id="deleteTuneBtn" class="subtle" type="button" title="Select a tune to delete." disabled>Delete Tune</button><button id="clearTunesBtn" class="subtle" type="button" title="Open an ABC tunebook first." disabled>Clear</button></div>
+    <div class="tuneEditActions"><button id="addTuneBtn" class="subtle" type="button" title="Add a new tune at the end of the list">Adicionar</button><button id="deleteTuneBtn" class="subtle" type="button" title="Select a tune to delete." disabled>Excluir</button><button id="clearTunesBtn" class="subtle" type="button" title="Open an ABC tunebook first." disabled>Limpar</button></div>
    </div>
-   <div class="search"><input id="searchInput" type="search" placeholder="Find a tune…" aria-label="Find a tune" autocomplete="off" spellcheck="false"><button id="clearSearch" type="button" aria-label="Clear search">×</button></div>
-   <nav id="tuneList" aria-label="Tunebook tunes"><div class="emptyList">Open one or more ABC files, or drop them here.</div></nav>
+   <div class="search"><input id="searchInput" type="search" placeholder="Buscar na lista carregada…" aria-label="Buscar na lista carregada" autocomplete="off" spellcheck="false"><button id="clearSearch" type="button" aria-label="Clear search">×</button></div>
+   
+   <div class="catalogSearch">
+     <input id="catalogSearchInput" type="search" placeholder="Buscar pelo título no catálogo…" aria-label="Buscar pelo título no catálogo" autocomplete="off" spellcheck="false">
+     <div class="catalogFilters">
+       <select id="catalogModalidade" aria-label="Modalidade"><option value="">Todas as modalidades</option><option>Melodia</option><option>Melodia e cifras</option><option>Várias vozes</option></select>
+       <select id="catalogDificuldade" aria-label="Dificuldade máxima"><option value="">Qualquer dificuldade</option><option value="3">Até 3 (muito fácil)</option><option value="5">Até 5</option><option value="7">Até 7</option><option value="9">Até 9</option><option value="12">Até 12</option></select>
+       <button id="catalogPrevBtn" type="button" class="subtle" title="Música anterior do catálogo">← Anterior</button>
+       <button id="catalogNextBtn" type="button" class="subtle" title="Próxima música do catálogo">Próxima →</button>
+     </div>
+     <div id="catalogResults" class="catalogResults" role="listbox" aria-label="Resultados da busca no catálogo"></div>
+   </div>
+   <nav id="tuneList" aria-label="Tunebook tunes"><div class="emptyList">Busque pelo título abaixo ou abra um arquivo ABC.</div></nav>
   </aside>
   <div id="paneDivider" class="paneDivider" role="separator" aria-label="Resize tune list" aria-orientation="vertical" tabindex="0" title="Drag to expand the tune list; double-click to restore default size"></div>
   <section class="scorePane" aria-label="Tune notation and playback">
-   <div class="scoreHeader"><label for="displayMode">Display mode</label>
+   <div class="scoreHeader"><label for="displayMode">Exibição</label>
     <select id="displayMode" aria-label="Display mode">
-      <option value="noten">Notation</option><option value="notenames">Names</option><option value="mandolin">Mandolin (GDAE)</option><option value="gdad">GDAD</option><option value="cgda">CGDA</option><option value="cgdae">CGDAE</option><option value="dgdae">DGDAE</option><option value="guitare">Guitar</option><option value="guitard">DADGAD</option><option value="uke">Uke</option>
-    </select><button id="printScoreBtn" class="subtle" type="button" title="Imprimir ou salvar a partitura atual em PDF">Imprimir / PDF</button><span id="selectedName"></span><button id="viewABCBtn" class="subtle" type="button" title="Edit the current ABC text for the selected tune" disabled>Write</button><span class="tuneTransposeButtons" role="group" aria-label="Transpose selected tune"><button id="transposeDownBtn" class="subtle" type="button" title="Transpose the tune down one semitone. Shift-click: two semitones. Alt-click: one octave." disabled>Transpose ↓</button><button id="transposeUpBtn" class="subtle" type="button" title="Transpose the tune up one semitone. Shift-click: two semitones. Alt-click: one octave." disabled>Transpose ↑</button></span><button id="instrumentsBtn" class="subtle" type="button" title="Choose the soundfont, MIDI instruments, and accompaniment volumes">Instruments</button><button id="tempoBtn" class="subtle" type="button" title="Set the playback tempo percentage" disabled>Tempo</button><button id="fullPageBtn" class="subtle" type="button" aria-pressed="false" title="Show just the notation and playback across the page">Full page</button>
+      <option value="noten">Partitura</option><option value="notenames">Nomes das notas</option><option value="mandolin">Mandolin (GDAE)</option><option value="gdad">GDAD</option><option value="cgda">CGDA</option><option value="cgdae">CGDAE</option><option value="dgdae">DGDAE</option><option value="guitare">Guitar</option><option value="guitard">DADGAD</option><option value="uke">Uke</option>
+    </select><button id="printScoreBtn" class="subtle" type="button" title="Imprimir ou salvar a partitura atual em PDF">Imprimir / PDF</button><span id="selectedName"></span><button id="viewABCBtn" class="subtle" type="button" title="Edit the current ABC text for the selected tune" disabled>Editar ABC</button><span class="tuneTransposeButtons" role="group" aria-label="Transpose selected tune"><button id="transposeDownBtn" class="subtle" type="button" title="Transpose the tune down one semitone. Shift-click: two semitones. Alt-click: one octave." disabled>Transpor ↓</button><button id="transposeUpBtn" class="subtle" type="button" title="Transpose the tune up one semitone. Shift-click: two semitones. Alt-click: one octave." disabled>Transpor ↑</button></span><button id="instrumentsBtn" class="subtle" type="button" title="Choose the soundfont, MIDI instruments, and accompaniment volumes">Instrumentos</button><button id="tempoBtn" class="subtle" type="button" title="Set the playback tempo percentage" disabled>Tempo</button><button id="fullPageBtn" class="subtle" type="button" aria-pressed="false" title="Show just the notation and playback across the page">Tela cheia</button>
    </div>
-   <div id="scoreScroll"><div id="placeholder">Select a tune from the list to view its notation.</div><div id="score"></div></div>
+   <div id="scoreScroll"><div id="placeholder">Digite o número ou busque pelo título para ver a partitura.</div><div id="score"></div></div>
    <div id="audioHolder">
   <div id="voiceButtons" style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 6px;justify-content:center;"></div>
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:4px 0;">
@@ -1441,7 +1465,7 @@
 </div>
 <div id="dragOverlay">Drop ABC files to replace the tunebook</div>
 <div id="instructionsOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog">
-  <h2 id="helpTitle">ABC Tunebook Viewer — Instructions</h2>
+  <h2 id="helpTitle">Biblioteca ABC — Instruções</h2>
   <p id="viewerVersion" class="viewerVersion"></p>
   <div class="instructionsScroll" tabindex="0" aria-label="Instructions content">
     <h3>Introduction</h3>
@@ -4667,6 +4691,21 @@ async function ghDoList() {
   } catch (e) { ghStatus('❌ ' + e.message, false); }
 }
 
+
+async function ghConfirmOverwrite(p, content) {
+  try {
+    const atual = await GH.fetchFile(p);
+    if (atual === content) return true;
+    if (ghLoadedContent && atual !== ghLoadedContent) {
+      return confirm('Atenção: este arquivo foi alterado no GitHub depois que você o abriu ' +
+        '(talvez pela planilha). Salvar agora sobrescreve aquela alteração. Continuar?');
+    }
+    return true;
+  } catch (e) {
+    return true; // arquivo novo ou leitura indisponível: o PUT decide
+  }
+}
+
 async function ghDoSave() {
   try {
     ghSaveConfig();
@@ -4675,8 +4714,10 @@ async function ghDoSave() {
     if (!p) throw new Error('Informe o nome do arquivo.');
     ghStatus('Enviando…');
     const content = ghCurrentABC();
-    if (!content.trim()) throw new Error('Nenhum tune carregado para salvar.');
-    await GH.put(p, content, `Update ${p} via EasyABC Editor`);
+    if (!content.trim()) throw new Error('Nenhuma música carregada para salvar.');
+    if (!(await ghConfirmOverwrite(p, content))) { ghStatus('Salvamento cancelado.'); return; }
+    await GH.put(p, content, `Atualiza ${p} pelo aplicativo Biblioteca ABC`);
+    ghLoadedContent = content;
     ghStatus('✅ Salvo no GitHub!');
   } catch (e) { ghStatus('❌ ' + e.message, false); }
 }
@@ -4738,6 +4779,7 @@ async function ghDoDelete() {
 let ghNumberSerial = 0;
 let ghNumberTimer = null;
 let ghLoadedNumber = '';
+let ghLoadedContent = '';
 
 function ghSetSourceStatus(msg) {
   const el = document.getElementById('sourceStatus');
@@ -4768,6 +4810,8 @@ async function loadGithubNumber(raw) {
     const loaded = await addFiles([file]);
     if (!loaded) return;
     ghLoadedNumber = numero;
+    ghLoadedContent = abc.endsWith('\n') ? abc : abc + '\n';
+    if (typeof catalogRemember === 'function') catalogRemember(numero);
     const nameInput = $gh('ghFileName');
     if (nameInput) nameInput.value = nome;
     try { localStorage.setItem('abc-tunebook:last-gh-file', nome); } catch (_) {}
@@ -5151,7 +5195,9 @@ async function saveCurrentTuneOrBookQuickToGitHub() {
   if ($('abcModalMetaStatus')) $('abcModalMetaStatus').textContent = 'Enviando para o GitHub…';
 
   try {
-    await GH.put(path, content, `Update ${path} via EasyABC Editor`);
+    if (!(await ghConfirmOverwrite(path, content))) { if ($('abcModalMetaStatus')) $('abcModalMetaStatus').textContent = 'Salvamento cancelado (conflito).'; return; }
+    await GH.put(path, content, `Atualiza ${path} pelo aplicativo Biblioteca ABC`);
+    ghLoadedContent = content;
     markABCSavedToGitHubState();
   } catch (err) {
     if ($('abcModalMetaStatus')) {
@@ -5766,6 +5812,99 @@ window.playAllWithCallback = async function (onEnded, options = {}) {
     }
   });
 })();
+
+/* ===== Biblioteca ABC: busca por título, filtros e navegação ===== */
+let catalogData = null;
+const catalogNorm = t => String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+async function catalogLoad() {
+  if (catalogData) return catalogData;
+  const bases = [location.origin + location.pathname.replace(/[^/]*$/,''), 'https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/'];
+  async function getJson(nome) {
+    for (const b of bases) {
+      try { const r = await fetch(b + nome); if (r.ok) return await r.json(); } catch (_) {}
+    }
+    return null;
+  }
+  const [indice, dificuldade, modalidades] = await Promise.all([
+    getJson('dados/indice.json'), getJson('dados/dificuldade.json'), getJson('dados/modalidades.json')]);
+  const dif = {}, mod = {};
+  (dificuldade?.musicas||[]).forEach(m => dif[m.linha] = m);
+  (modalidades?.musicas||modalidades?.itens||[]).forEach(m => mod[m.linha] = m.modalidade_inferida || m.modalidade);
+  catalogData = (indice?.musicas||[]).map(m => ({
+    linha: m.linha, titulo: m.titulo,
+    total: dif[m.linha]?.total, perfil: dif[m.linha]?.perfil,
+    modalidade: mod[m.linha] || ''
+  }));
+  return catalogData;
+}
+function catalogRemember(numero) {
+  try {
+    let h = JSON.parse(localStorage.getItem('biblioteca-abc:historico')||'[]');
+    h = [String(numero), ...h.filter(n => n !== String(numero))].slice(0,10);
+    localStorage.setItem('biblioteca-abc:historico', JSON.stringify(h));
+  } catch (_) {}
+}
+async function catalogSearch() {
+  const q = catalogNorm(document.getElementById('catalogSearchInput').value.trim());
+  const mod = document.getElementById('catalogModalidade').value;
+  const difMax = document.getElementById('catalogDificuldade').value;
+  const box = document.getElementById('catalogResults');
+  const data = await catalogLoad();
+  if (!data.length) { box.innerHTML = '<div class="catalogHint">Catálogo indisponível no momento.</div>'; return; }
+  let res = data.filter(m =>
+    (!q || catalogNorm(m.titulo).includes(q) || String(m.linha) === q) &&
+    (!mod || m.modalidade === mod) &&
+    (!difMax || (m.total != null && m.total <= Number(difMax))));
+  if (!q && !mod && !difMax) {
+    let h = [];
+    try { h = JSON.parse(localStorage.getItem('biblioteca-abc:historico')||'[]'); } catch (_) {}
+    if (!h.length) { box.innerHTML = ''; return; }
+    res = h.map(n => data.find(m => String(m.linha) === n)).filter(Boolean);
+    box.innerHTML = '<div class="catalogHint">Últimas abertas:</div>';
+  } else {
+    box.innerHTML = res.length ? '' : '<div class="catalogHint">Nenhuma música encontrada.</div>';
+    if (difMax && !q) res.sort((a,b) => (a.total??99)-(b.total??99) || a.linha-b.linha);
+  }
+  res.slice(0,30).forEach(m => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'catalogResult';
+    const meta = [m.modalidade, m.total != null ? ('dificuldade ' + m.total + (m.perfil ? ' ('+m.perfil+')' : '')) : ''].filter(Boolean).join(' · ');
+    b.innerHTML = '';
+    b.append(document.createTextNode(m.titulo || ('Música ' + m.linha)));
+    if (meta) { const sp = document.createElement('span'); sp.className='meta'; sp.textContent = meta; b.append(sp); }
+    b.addEventListener('click', () => {
+      document.getElementById('ghNumberInput').value = m.linha;
+      loadGithubNumber(m.linha);
+    });
+    box.append(b);
+  });
+  if (res.length > 30) {
+    const d = document.createElement('div'); d.className='catalogHint';
+    d.textContent = 'Mostrando 30 de ' + res.length + ' — refine a busca.';
+    box.append(d);
+  }
+}
+async function catalogStep(delta) {
+  const data = await catalogLoad();
+  if (!data.length) return;
+  const atual = Number(ghLoadedNumber || document.getElementById('ghNumberInput').value || 0);
+  const linhas = data.map(m => m.linha);
+  let alvo = delta > 0 ? linhas.find(n => n > atual) : [...linhas].reverse().find(n => n < atual);
+  if (alvo == null) alvo = delta > 0 ? linhas[0] : linhas[linhas.length-1];
+  document.getElementById('ghNumberInput').value = alvo;
+  loadGithubNumber(alvo);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('catalogSearchInput');
+  if (!inp) return;
+  let t = null;
+  inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(catalogSearch, 250); });
+  inp.addEventListener('focus', catalogSearch);
+  document.getElementById('catalogModalidade').addEventListener('change', catalogSearch);
+  document.getElementById('catalogDificuldade').addEventListener('change', catalogSearch);
+  document.getElementById('catalogPrevBtn').addEventListener('click', () => catalogStep(-1));
+  document.getElementById('catalogNextBtn').addEventListener('click', () => catalogStep(1));
+});
 </script>
 </body>
 </html>

@@ -29,6 +29,7 @@ function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Biblioteca ABC')
     .addItem('Sincronizar linha atual com o GitHub', 'sincronizarLinhaAtualGitHub')
+    .addItem('Baixar linha atual do GitHub para a planilha', 'baixarLinhaAtualGitHub')
     .addItem('Configurar token do GitHub', 'configurarTokenGitHub')
     .addItem('Instalar gatilho automático', 'instalarGatilhoGitHub')
     .addToUi();
@@ -43,8 +44,10 @@ function aoEditarGitHub(e) {
 
   const primeira = Math.max(e.range.getRow(), 2);
   const ultima = e.range.getLastRow();
+  const valorAntigo = (primeira === ultima && e.oldValue !== undefined)
+    ? String(e.oldValue) : null;
   for (let linha = primeira; linha <= ultima; linha++) {
-    sincronizarLinhaGitHub(linha);
+    sincronizarLinhaGitHub(linha, valorAntigo);
   }
 }
 
@@ -63,7 +66,7 @@ function sincronizarLinhaAtualGitHub() {
  * Envia o ABC da linha para musicas/<linha>.abc no GitHub.
  * Se a coluna H estiver vazia, não apaga nada no GitHub.
  */
-function sincronizarLinhaGitHub(linha) {
+function sincronizarLinhaGitHub(linha, valorAntigo) {
   const planilha = SpreadsheetApp.getActiveSpreadsheet();
   const aba = planilha.getSheetByName(GHABC_ABA);
   const abc = String(aba.getRange(linha, GHABC_COLUNA_ABC).getValue() || '').trim();
@@ -74,6 +77,20 @@ function sincronizarLinhaGitHub(linha) {
   const conteudo = abc + '\n';
 
   const atual = githubAbcGet(caminho);
+  // Proteção contra conflito: se o GitHub mudou depois da última
+  // sincronização (ex.: edição pelo aplicativo), não sobrescreve.
+  if (atual && valorAntigo !== null && valorAntigo !== undefined &&
+      atual.conteudo.trim() !== String(valorAntigo).trim() &&
+      atual.conteudo !== conteudo) {
+    aba.getRange(linha, GHABC_COLUNA_LINK).setValue(urlDoArquivoGitHub(caminho));
+    aba.getRange(linha, GHABC_COLUNA_LINK).setNote(
+      'CONFLITO em ' + new Date().toLocaleString('pt-BR') +
+      ': o arquivo no GitHub foi alterado fora da planilha e NÃO foi ' +
+      'sobrescrito. Use o menu "Biblioteca ABC" > "Baixar linha atual ' +
+      'do GitHub para a planilha" para trazer a versão do GitHub, ou ' +
+      '"Sincronizar linha atual" para forçar a versão da planilha.');
+    return 'Linha ' + linha + ': conflito detectado, GitHub preservado.';
+  }
   if (atual && atual.conteudo === conteudo) {
     aba.getRange(linha, GHABC_COLUNA_LINK).setValue(urlDoArquivoGitHub(caminho));
     return 'Linha ' + linha + ': já estava igual no GitHub.';
@@ -94,6 +111,7 @@ function sincronizarLinhaGitHub(linha) {
   }
 
   aba.getRange(linha, GHABC_COLUNA_LINK).setValue(urlDoArquivoGitHub(caminho));
+  aba.getRange(linha, GHABC_COLUNA_LINK).setNote(null);
   return 'Linha ' + linha + ' enviada para ' + caminho + ' no GitHub.';
 }
 
@@ -177,4 +195,30 @@ function instalarGatilhoGitHub() {
   SpreadsheetApp.getUi().alert(
     'Gatilho instalado: ao editar a coluna H, a música vai para o GitHub.'
   );
+}
+
+/** Traz musicas/<linha>.abc do GitHub para a coluna H (sentido inverso). */
+function baixarLinhaAtualGitHub() {
+  const ui = SpreadsheetApp.getUi();
+  const aba = SpreadsheetApp.getActiveSheet();
+  if (aba.getName() !== GHABC_ABA) {
+    ui.alert('Abra a aba ' + GHABC_ABA + ' e selecione a linha da música.');
+    return;
+  }
+  const linha = aba.getActiveCell().getRow();
+  if (linha < 2) { ui.alert('Selecione uma linha de música.'); return; }
+  const caminho = 'musicas/' + linha + '.abc';
+  const atual = githubAbcGet(caminho);
+  if (!atual) { ui.alert('Não existe ' + caminho + ' no GitHub.'); return; }
+  const celula = aba.getRange(linha, GHABC_COLUNA_ABC);
+  const existente = String(celula.getValue() || '').trim();
+  if (existente && existente !== atual.conteudo.trim()) {
+    const r = ui.alert('Sobrescrever a coluna H da linha ' + linha +
+      ' com a versão do GitHub?', ui.ButtonSet.YES_NO);
+    if (r !== ui.Button.YES) return;
+  }
+  celula.setValue(atual.conteudo.trim());
+  aba.getRange(linha, GHABC_COLUNA_LINK).setValue(urlDoArquivoGitHub(caminho));
+  aba.getRange(linha, GHABC_COLUNA_LINK).setNote(null);
+  ui.alert('Linha ' + linha + ' atualizada a partir de ' + caminho + '.');
 }

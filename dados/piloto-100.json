@@ -1,0 +1,621 @@
+{
+ "descricao": "Piloto estratificado por total de dificuldade (regra de melodia v2, acidentes por tipo), para Albertino conferir se a ordem faz sentido musical.",
+ "total": 100,
+ "por_faixa": {
+  "0": 8,
+  "1": 8,
+  "2": 8,
+  "3": 8,
+  "4": 8,
+  "5": 8,
+  "6": 8,
+  "7": 8,
+  "8": 8,
+  "9": 7,
+  "10": 7,
+  "11": 7,
+  "12": 7
+ },
+ "musicas": [
+  {
+   "linha": 1520,
+   "titulo": "Melodia 1",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 2679,
+   "titulo": "2679 - Cavalinho",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 4424,
+   "titulo": "4424 - Tiger Hunt - Leila Fletcher",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 4834,
+   "titulo": "4834 - Pentacorde MD ME_2 ",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 4866,
+   "titulo": "4866 - No.9",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 4877,
+   "titulo": "4877 - No.20",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 4889,
+   "titulo": "4889 - No.32",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 13240,
+   "titulo": "13240 - Das neue Grab",
+   "total": 0,
+   "perfil": "E0·N0·F0"
+  },
+  {
+   "linha": 898,
+   "titulo": "898 - We Love You America",
+   "total": 1,
+   "perfil": "E0·N0·F1"
+  },
+  {
+   "linha": 2646,
+   "titulo": "2646 - Aura Lee",
+   "total": 1,
+   "perfil": "E1·N0·F0"
+  },
+  {
+   "linha": 4434,
+   "titulo": "4434 - The Giant - Leila Fletcher",
+   "total": 1,
+   "perfil": "E1·N0·F0"
+  },
+  {
+   "linha": 4879,
+   "titulo": "4879 - No.22",
+   "total": 1,
+   "perfil": "E1·N0·F0"
+  },
+  {
+   "linha": 10833,
+   "titulo": "10833 - Duérmete el mi neñu",
+   "total": 1,
+   "perfil": "E0·N0·F1"
+  },
+  {
+   "linha": 12667,
+   "titulo": "12667 - Das Bauerntoechterlein",
+   "total": 1,
+   "perfil": "E1·N0·F0"
+  },
+  {
+   "linha": 13300,
+   "titulo": "13300 - Die zwei armen Waislein",
+   "total": 1,
+   "perfil": "E0·N0·F1"
+  },
+  {
+   "linha": 17387,
+   "titulo": "17387 - ZIEHT DER DEUTSCHE IN DEN KRIEG",
+   "total": 1,
+   "perfil": "E0·N0·F1"
+  },
+  {
+   "linha": 1511,
+   "titulo": "1511 - Merrily We Roll Along",
+   "total": 2,
+   "perfil": "E0·N0·F2"
+  },
+  {
+   "linha": 4435,
+   "titulo": "4435 - Flute Song - Leila Fletcher",
+   "total": 2,
+   "perfil": "E0·N0·F2"
+  },
+  {
+   "linha": 10011,
+   "titulo": "10011 - Danza (Cadavéu - Valdés)",
+   "total": 2,
+   "perfil": "E0·N0·F2"
+  },
+  {
+   "linha": 12109,
+   "titulo": "12109 - So trinken wir alle",
+   "total": 2,
+   "perfil": "E1·N1·F0"
+  },
+  {
+   "linha": 12831,
+   "titulo": "12831 - Der Spielmannssohn",
+   "total": 2,
+   "perfil": "E1·N1·F0"
+  },
+  {
+   "linha": 14306,
+   "titulo": "14306 - AUF DEN SCHNEE",
+   "total": 2,
+   "perfil": "E0·N0·F2"
+  },
+  {
+   "linha": 16881,
+   "titulo": "16881 - STORCH STORCH STANNE",
+   "total": 2,
+   "perfil": "E0·N0·F2"
+  },
+  {
+   "linha": 19136,
+   "titulo": "19136 - Des Fhnrichs Tod (132), S. 301",
+   "total": 2,
+   "perfil": "E1·N0·F1"
+  },
+  {
+   "linha": 33,
+   "titulo": "033 - Castleconnell lasses",
+   "total": 3,
+   "perfil": "E1·N1·F1"
+  },
+  {
+   "linha": 6961,
+   "titulo": "6961 - Baille de Panderu (CT 154)",
+   "total": 3,
+   "perfil": "E1·N0·F2"
+  },
+  {
+   "linha": 11013,
+   "titulo": "11013 - Elizabeth Kelly's Delight",
+   "total": 3,
+   "perfil": "E1·N0·F2"
+  },
+  {
+   "linha": 12531,
+   "titulo": "12531 - Herr von Braunschweig",
+   "total": 3,
+   "perfil": "E1·N2·F0"
+  },
+  {
+   "linha": 13473,
+   "titulo": "13473 - Die Brombeerpflueckerin",
+   "total": 3,
+   "perfil": "E1·N1·F1"
+  },
+  {
+   "linha": 15318,
+   "titulo": "15318 - Tancowalem i tupalem",
+   "total": 3,
+   "perfil": "E1·N1·F1"
+  },
+  {
+   "linha": 16972,
+   "titulo": "16972 - ES SANGEN DREI ENGEL",
+   "total": 3,
+   "perfil": "E1·N1·F1"
+  },
+  {
+   "linha": 18948,
+   "titulo": "18948 - Falsche Liebe (8a) Melodie II, S. 48",
+   "total": 3,
+   "perfil": "E1·N0·F2"
+  },
+  {
+   "linha": 64,
+   "titulo": "064 - Dandy Denny Cronin",
+   "total": 4,
+   "perfil": "E2·N1·F1"
+  },
+  {
+   "linha": 7855,
+   "titulo": "7855 - Bourrée de Royat",
+   "total": 4,
+   "perfil": "E2·N1·F1"
+  },
+  {
+   "linha": 11973,
+   "titulo": "11973 - Sichelein - Rauschen",
+   "total": 4,
+   "perfil": "E1·N2·F1"
+  },
+  {
+   "linha": 12970,
+   "titulo": "12970 - Die dienende Schwester",
+   "total": 4,
+   "perfil": "E2·N1·F1"
+  },
+  {
+   "linha": 14736,
+   "titulo": "14736 - Moja mamulu moja kochana daj mnie do dworu sluzyc",
+   "total": 4,
+   "perfil": "E1·N1·F2"
+  },
+  {
+   "linha": 15929,
+   "titulo": "15929 - S HAT SICH EIN KUCKUK ZU TOD GESCHRIEN",
+   "total": 4,
+   "perfil": "E2·N1·F1"
+  },
+  {
+   "linha": 17516,
+   "titulo": "17516 - DEN EDELSTEN RITTER",
+   "total": 4,
+   "perfil": "E1·N1·F2"
+  },
+  {
+   "linha": 19200,
+   "titulo": "19200 - Die traurige Braut (187b), S. 408",
+   "total": 4,
+   "perfil": "E2·N1·F1"
+  },
+  {
+   "linha": 35,
+   "titulo": "035 - The Chicago reel",
+   "total": 5,
+   "perfil": "E2·N2·F1"
+  },
+  {
+   "linha": 6231,
+   "titulo": "6231 - Butter'd Pease",
+   "total": 5,
+   "perfil": "E2·N2·F1"
+  },
+  {
+   "linha": 10216,
+   "titulo": "10216 - Debka Skayo",
+   "total": 5,
+   "perfil": "E2·N1·F2"
+  },
+  {
+   "linha": 12751,
+   "titulo": "12751 - Wiedersehen an der Bahre",
+   "total": 5,
+   "perfil": "E1·N1·F3"
+  },
+  {
+   "linha": 14425,
+   "titulo": "14425 - Mis Bueoeli",
+   "total": 5,
+   "perfil": "E1·N1·F3"
+  },
+  {
+   "linha": 15847,
+   "titulo": "15847 - MIT FROHEM MUTH UND HEITERM SINN",
+   "total": 5,
+   "perfil": "E2·N2·F1"
+  },
+  {
+   "linha": 17743,
+   "titulo": "17743 - Haohua xiyin mi lai cai",
+   "total": 5,
+   "perfil": "E1·N1·F3"
+  },
+  {
+   "linha": 19719,
+   "titulo": "19719 - GAR LIEBLICH HAT SICH GESELLET",
+   "total": 5,
+   "perfil": "E1·N1·F3"
+  },
+  {
+   "linha": 4,
+   "titulo": "004 - The Banshee",
+   "total": 6,
+   "perfil": "E3·N2·F1"
+  },
+  {
+   "linha": 5678,
+   "titulo": "5678 - As I Went Out Ae May Morning",
+   "total": 6,
+   "perfil": "E2·N2·F2"
+  },
+  {
+   "linha": 8960,
+   "titulo": "8960 - Christmas Day in da Morning",
+   "total": 6,
+   "perfil": "E2·N2·F2"
+  },
+  {
+   "linha": 11977,
+   "titulo": "11977 - Der Ritt durch den Wald",
+   "total": 6,
+   "perfil": "E1·N3·F2"
+  },
+  {
+   "linha": 14208,
+   "titulo": "14208 - KEIN ALTER IST VON LIEBE FREI",
+   "total": 6,
+   "perfil": "E2·N2·F2"
+  },
+  {
+   "linha": 16316,
+   "titulo": "16316 - JETZUND BRICHT DIE NACHT HEREIN",
+   "total": 6,
+   "perfil": "E2·N2·F2"
+  },
+  {
+   "linha": 18061,
+   "titulo": "18061 - Dahang ge",
+   "total": 6,
+   "perfil": "E2·N1·F3"
+  },
+  {
+   "linha": 19830,
+   "titulo": "19830 - Der Kuckuck\"\"",
+   "total": 6,
+   "perfil": "E2·N2·F2"
+  },
+  {
+   "linha": 8,
+   "titulo": "008 - Belfast chicken",
+   "total": 7,
+   "perfil": "E3·N3·F1"
+  },
+  {
+   "linha": 5123,
+   "titulo": "5123 - Adieu My Native Land Adieu.(bottom line). JC.049",
+   "total": 7,
+   "perfil": "E2·N2·F3"
+  },
+  {
+   "linha": 7628,
+   "titulo": "7628 - Bobby Casey's",
+   "total": 7,
+   "perfil": "E3·N2·F2"
+  },
+  {
+   "linha": 9901,
+   "titulo": "9901 - Capt Hood's Quick March",
+   "total": 7,
+   "perfil": "E2·N2·F3"
+  },
+  {
+   "linha": 13322,
+   "titulo": "13322 - Sangeslohn",
+   "total": 7,
+   "perfil": "E2·N2·F3"
+  },
+  {
+   "linha": 15890,
+   "titulo": "15890 - DA DROBEN AUF JENEM BERGE",
+   "total": 7,
+   "perfil": "E2·N2·F3"
+  },
+  {
+   "linha": 18847,
+   "titulo": "18847 - Auf dieser Welt hab ich kein' Freud (2-5), S. 10",
+   "total": 7,
+   "perfil": "E2·N2·F3"
+  },
+  {
+   "linha": 21390,
+   "titulo": "21390 - Hart's Scotch Set,#4. JNu.54",
+   "total": 7,
+   "perfil": "E2·N2·F3"
+  },
+  {
+   "linha": 2,
+   "titulo": "002 - Around the world",
+   "total": 8,
+   "perfil": "E3·N2·F3"
+  },
+  {
+   "linha": 2734,
+   "titulo": "2734 - Silent Night",
+   "total": 8,
+   "perfil": "E2·N2·F4"
+  },
+  {
+   "linha": 6407,
+   "titulo": "6407 - London Assembly, The",
+   "total": 8,
+   "perfil": "E4·N3·F1"
+  },
+  {
+   "linha": 8102,
+   "titulo": "8102 - Bride's Favourite, The",
+   "total": 8,
+   "perfil": "E3·N3·F2"
+  },
+  {
+   "linha": 9933,
+   "titulo": "9933 - Dairy Maid, The",
+   "total": 8,
+   "perfil": "E3·N3·F2"
+  },
+  {
+   "linha": 12197,
+   "titulo": "12197 - Klaglied auf Strassburgs Fall",
+   "total": 8,
+   "perfil": "E2·N3·F3"
+  },
+  {
+   "linha": 20352,
+   "titulo": "20352 - Gan ainm",
+   "total": 8,
+   "perfil": "E2·N3·F3"
+  },
+  {
+   "linha": 22126,
+   "titulo": "22126 - Off to California",
+   "total": 8,
+   "perfil": "E3·N2·F3"
+  },
+  {
+   "linha": 10,
+   "titulo": "010 - Big John McNeil",
+   "total": 9,
+   "perfil": "E3·N3·F3"
+  },
+  {
+   "linha": 3008,
+   "titulo": "3008 - Carolan's Concerto",
+   "total": 9,
+   "perfil": "E3·N3·F3"
+  },
+  {
+   "linha": 6491,
+   "titulo": "6491 - Miss Hamilton's Reel THO4.034",
+   "total": 9,
+   "perfil": "E3·N2·F4"
+  },
+  {
+   "linha": 8791,
+   "titulo": "8791 - Charlbytown Two-Step",
+   "total": 9,
+   "perfil": "E4·N3·F2"
+  },
+  {
+   "linha": 10744,
+   "titulo": "10744 - Duke of York New March. BF11.63",
+   "total": 9,
+   "perfil": "E3·N3·F3"
+  },
+  {
+   "linha": 20311,
+   "titulo": "20311 - Gan Ainm",
+   "total": 9,
+   "perfil": "E3·N3·F3"
+  },
+  {
+   "linha": 22181,
+   "titulo": "22181 - Cooley's Hornpipe",
+   "total": 9,
+   "perfil": "E3·N3·F3"
+  },
+  {
+   "linha": 5,
+   "titulo": "005 - Barrel Rafferty",
+   "total": 10,
+   "perfil": "E4·N3·F3"
+  },
+  {
+   "linha": 5293,
+   "titulo": "5293 - AIR XXXII. Pinky House.",
+   "total": 10,
+   "perfil": "E4·N2·F4"
+  },
+  {
+   "linha": 6462,
+   "titulo": "6462 - Camp THO4.005, The",
+   "total": 10,
+   "perfil": "E4·N2·F4"
+  },
+  {
+   "linha": 8331,
+   "titulo": "8331 - C.N.E. Breakdown",
+   "total": 10,
+   "perfil": "E4·N3·F3"
+  },
+  {
+   "linha": 10528,
+   "titulo": "10528 - Dorset Shire March. JC.087",
+   "total": 10,
+   "perfil": "E3·N3·F4"
+  },
+  {
+   "linha": 20543,
+   "titulo": "20543 - Gan Ainm",
+   "total": 10,
+   "perfil": "E4·N3·F3"
+  },
+  {
+   "linha": 22041,
+   "titulo": "22041 - Kitty Sean Cunningham's",
+   "total": 10,
+   "perfil": "E3·N3·F4"
+  },
+  {
+   "linha": 86,
+   "titulo": "086 - Farewell to Ireland",
+   "total": 11,
+   "perfil": "E4·N4·F3"
+  },
+  {
+   "linha": 6067,
+   "titulo": "6067 - Mantua Makers Frolic, The",
+   "total": 11,
+   "perfil": "E4·N3·F4"
+  },
+  {
+   "linha": 6822,
+   "titulo": "6822 - Morpeth Waltz.   CAM1.23",
+   "total": 11,
+   "perfil": "E4·N4·F3"
+  },
+  {
+   "linha": 8840,
+   "titulo": "8840 - Charlie Mulvihill's Jig",
+   "total": 11,
+   "perfil": "E4·N4·F3"
+  },
+  {
+   "linha": 9921,
+   "titulo": "9921 - Da Slockit Light",
+   "total": 11,
+   "perfil": "E4·N3·F4"
+  },
+  {
+   "linha": 11385,
+   "titulo": "11385 - Fenella",
+   "total": 11,
+   "perfil": "E4·N3·F4"
+  },
+  {
+   "linha": 21239,
+   "titulo": "21239 - Hamish Henderson's Refusal",
+   "total": 11,
+   "perfil": "E4·N3·F4"
+  },
+  {
+   "linha": 4907,
+   "titulo": "4907 - Tallapolskan efter Jönsagubben",
+   "total": 12,
+   "perfil": "E4·N4·F4"
+  },
+  {
+   "linha": 5667,
+   "titulo": "5667 - Arthur Darley",
+   "total": 12,
+   "perfil": "E4·N4·F4"
+  },
+  {
+   "linha": 6827,
+   "titulo": "6827 - Bothwell Castle.   CAM1.28",
+   "total": 12,
+   "perfil": "E4·N4·F4"
+  },
+  {
+   "linha": 7231,
+   "titulo": "7231 - Beauties of the Ballroom",
+   "total": 12,
+   "perfil": "E4·N4·F4"
+  },
+  {
+   "linha": 8177,
+   "titulo": "8177 - Brudmarsch efter Klockarfaster",
+   "total": 12,
+   "perfil": "E4·N4·F4"
+  },
+  {
+   "linha": 20136,
+   "titulo": "20136 - Fur Elise",
+   "total": 12,
+   "perfil": "E4·N4·F4"
+  },
+  {
+   "linha": 21422,
+   "titulo": "21422 - Hasberry Howard",
+   "total": 12,
+   "perfil": "E4·N4·F4"
+  }
+ ]
+}
