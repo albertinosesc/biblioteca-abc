@@ -1,0 +1,18 @@
+X:899
+T:899 - Marriage of Figaro
+Z:Â©
+%%score { 1 | 2 }
+L:1/4
+Q:1/4=120
+M:4/4
+I:linebreak $
+K:C
+V:1 treble nm="MusicXML Part"
+V:2 bass
+V:1
+G G | E2 G G | E2 G G | F2 D2 | z2 F F | D2 F F | D2 F F | E2 C2 |$ z4 | z4 | C2 z C | E2 C2 |
+z2 z C | [EG]4 | [B,G]4 | [CE]4- | [CE]2 z2 |]
+V:2
+z2 | [C,G,]4 | [C,G,]4 | [F,G,]4 | z4 | [F,G,]4 | [F,G,]4 | [C,G,]4 |$ z2 C, E, | G,2 E, G, |
+z2 G, z | z4 | z2 G, z | G,2 E, G, | F,2 D, G, | C,4- | C,2 z2 |]
+

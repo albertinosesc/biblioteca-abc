@@ -1,0 +1,16 @@
+X:901
+T:901 - For Health and Strength
+Z:Â©
+%%score { 1 | 2 }
+L:1/4
+Q:1/4=120
+M:4/4
+I:linebreak $
+K:C
+V:1 treble nm="MusicXML Part"
+V:2 bass
+V:1
+z | G G G F | E E E D | z4 | z4 |]
+V:2
+G, | z4 | z4 | C C C B, | C3 z |]
+

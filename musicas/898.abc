@@ -1,0 +1,16 @@
+X:898
+T:898 - We Love You America
+Z:Â©
+%%score { 1 | 2 }
+L:1/4
+Q:1/4=120
+M:4/4
+I:linebreak $
+K:C
+V:1 treble nm="Piano" snm="Pno."
+V:2 bass
+V:1
+C D E C | D z z2 | z4 | z4 | C D E C |$ D z z2 | z4 | z4 |]
+V:2
+z4 | z G, G, G, | G, A, B, A, | G,2 G, z | z4 |$ z G, G, G, | G, A, B, A, | C2 C z |]
+
