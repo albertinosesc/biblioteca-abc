@@ -25,3 +25,13 @@ dificuldade.
 Piloto com as linhas 2 a 10 da planilha (`musicas/2.abc` a
 `musicas/10.abc` e `dados/piloto-linhas-2-10.json`), para validar a
 estrutura e a automação antes da importação completa.
+
+## Aplicativo (index.html)
+
+O `index.html` na raiz é o aplicativo da Biblioteca ABC: buscar pelo
+número do arquivo (caixa entre os botões Abrir e Compartilhar), ler a
+partitura, tocar, editar o ABC e atualizar o arquivo em `musicas/` no
+GitHub. A leitura é pública e não precisa de token; para salvar pelo
+aplicativo, informe no botão GitHub um token fine-grained restrito a
+este repositório (Contents: Read and write) — ele fica só no navegador.
+Também aceita link direto no formato `index.html?musica=13`.
