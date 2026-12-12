@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piloto de 100 músicas — conferência da dificuldade</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f6f4ef;--card:#fff;--ink:#22201c;--muted:#6b675e;--line:#ddd6c9;--accent:#7a4b12;--ok:#177245;--easy:#1d6fb8;--hard:#b42318}
+  @media (prefers-color-scheme:dark){:root{--bg:#171512;--card:#23201b;--ink:#f2eee6;--muted:#b8b1a4;--line:#3d382f;--accent:#e0a458;--ok:#4cc38a;--easy:#6cb6ff;--hard:#ff8a7a}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 18px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 48px}
+  header .wrap{padding-bottom:0}
+  h1{font-size:1.45rem;margin:0 0 4px}
+  h2{font-size:1.15rem;margin:30px 0 10px}
+  p{margin:6px 0}
+  .muted{color:var(--muted)}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .toolbar .spacer{flex:1}
+  button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer}
+  button:hover{border-color:var(--accent)}
+  button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin-top:10px}
+  .progress>div{height:100%;width:0;background:var(--ok);transition:width .25s}
+  .song{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0}
+  .song.avaliada{border-color:var(--ok)}
+  .pos{color:var(--muted);font-variant-numeric:tabular-nums;min-width:2.2em}
+  .info{flex:1 1 280px;min-width:0}
+  .titulo{font-weight:650;overflow-wrap:anywhere}
+  .meta{color:var(--muted);font-size:.9rem}
+  .badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-weight:700}
+  a{color:var(--accent);font-weight:650}
+  .votos{display:flex;flex-wrap:wrap;gap:6px}
+  .votos button[aria-pressed="true"]{color:#fff;border-color:transparent}
+  .votos button[data-voto="facil"][aria-pressed="true"]{background:var(--easy)}
+  .votos button[data-voto="certo"][aria-pressed="true"]{background:var(--ok)}
+  .votos button[data-voto="dificil"][aria-pressed="true"]{background:var(--hard)}
+  label.filtro{display:inline-flex;gap:7px;align-items:center;font-size:.94rem}
+  #aviso{min-height:1.4em;color:var(--ok);font-weight:650}
+  @media print{header{position:static}.toolbar,.votos{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Piloto de 100 músicas — conferência da dificuldade</h1>
+    <p class="muted">Da mais fácil à mais difícil, agrupadas pelo total calculado (0 a 12).
+      Perfil <strong>E</strong> extensão · <strong>N</strong> notas · <strong>F</strong> figuras musicais.
+      Acidentes da armadura não pontuam; acidentes fora da tonalidade contam por tipo.</p>
+    <p><strong id="contador">0 de 100 avaliadas</strong>
+      <span class="muted" id="resumoContagem"></span></p>
+    <div class="progress" aria-hidden="true"><div id="barra"></div></div>
+    <div class="toolbar">
+      <label class="filtro"><input type="checkbox" id="soPendentes"> Mostrar só as não avaliadas</label>
+      <span class="spacer"></span>
+      <button type="button" id="copiar">Copiar resumo</button>
+      <button type="button" id="baixar">Baixar resumo (.txt)</button>
+      <button type="button" id="limpar">Limpar avaliações</button>
+    </div>
+    <p id="aviso" role="status" aria-live="polite"></p>
+  </div>
+</header>
+<main class="wrap" id="lista"></main>
+<script>
+"use strict";
+const MUSICAS = [{"linha": 1520, "titulo": "Melodia 1", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 2679, "titulo": "Cavalinho", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 4424, "titulo": "Tiger Hunt - Leila Fletcher", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 4834, "titulo": "Pentacorde MD ME_2", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 4866, "titulo": "No.9", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 4877, "titulo": "No.20", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 4889, "titulo": "No.32", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 13240, "titulo": "Das neue Grab", "total": 0, "perfil": "E0·N0·F0"}, {"linha": 898, "titulo": "We Love You America", "total": 1, "perfil": "E0·N0·F1"}, {"linha": 10833, "titulo": "Duérmete el mi neñu", "total": 1, "perfil": "E0·N0·F1"}, {"linha": 13300, "titulo": "Die zwei armen Waislein", "total": 1, "perfil": "E0·N0·F1"}, {"linha": 17387, "titulo": "ZIEHT DER DEUTSCHE IN DEN KRIEG", "total": 1, "perfil": "E0·N0·F1"}, {"linha": 2646, "titulo": "Aura Lee", "total": 1, "perfil": "E1·N0·F0"}, {"linha": 4434, "titulo": "The Giant - Leila Fletcher", "total": 1, "perfil": "E1·N0·F0"}, {"linha": 4879, "titulo": "No.22", "total": 1, "perfil": "E1·N0·F0"}, {"linha": 12667, "titulo": "Das Bauerntoechterlein", "total": 1, "perfil": "E1·N0·F0"}, {"linha": 1511, "titulo": "Merrily We Roll Along", "total": 2, "perfil": "E0·N0·F2"}, {"linha": 4435, "titulo": "Flute Song - Leila Fletcher", "total": 2, "perfil": "E0·N0·F2"}, {"linha": 10011, "titulo": "Danza (Cadavéu - Valdés)", "total": 2, "perfil": "E0·N0·F2"}, {"linha": 14306, "titulo": "AUF DEN SCHNEE", "total": 2, "perfil": "E0·N0·F2"}, {"linha": 16881, "titulo": "STORCH STORCH STANNE", "total": 2, "perfil": "E0·N0·F2"}, {"linha": 19136, "titulo": "Des Fhnrichs Tod (132), S. 301", "total": 2, "perfil": "E1·N0·F1"}, {"linha": 12109, "titulo": "So trinken wir alle", "total": 2, "perfil": "E1·N1·F0"}, {"linha": 12831, "titulo": "Der Spielmannssohn", "total": 2, "perfil": "E1·N1·F0"}, {"linha": 6961, "titulo": "Baille de Panderu (CT 154)", "total": 3, "perfil": "E1·N0·F2"}, {"linha": 11013, "titulo": "Elizabeth Kelly's Delight", "total": 3, "perfil": "E1·N0·F2"}, {"linha": 18948, "titulo": "Falsche Liebe (8a) Melodie II, S. 48", "total": 3, "perfil": "E1·N0·F2"}, {"linha": 33, "titulo": "Castleconnell lasses", "total": 3, "perfil": "E1·N1·F1"}, {"linha": 13473, "titulo": "Die Brombeerpflueckerin", "total": 3, "perfil": "E1·N1·F1"}, {"linha": 15318, "titulo": "Tancowalem i tupalem", "total": 3, "perfil": "E1·N1·F1"}, {"linha": 16972, "titulo": "ES SANGEN DREI ENGEL", "total": 3, "perfil": "E1·N1·F1"}, {"linha": 12531, "titulo": "Herr von Braunschweig", "total": 3, "perfil": "E1·N2·F0"}, {"linha": 14736, "titulo": "Moja mamulu moja kochana daj mnie do dworu sluzyc", "total": 4, "perfil": "E1·N1·F2"}, {"linha": 17516, "titulo": "DEN EDELSTEN RITTER", "total": 4, "perfil": "E1·N1·F2"}, {"linha": 11973, "titulo": "Sichelein - Rauschen", "total": 4, "perfil": "E1·N2·F1"}, {"linha": 64, "titulo": "Dandy Denny Cronin", "total": 4, "perfil": "E2·N1·F1"}, {"linha": 7855, "titulo": "Bourrée de Royat", "total": 4, "perfil": "E2·N1·F1"}, {"linha": 12970, "titulo": "Die dienende Schwester", "total": 4, "perfil": "E2·N1·F1"}, {"linha": 15929, "titulo": "S HAT SICH EIN KUCKUK ZU TOD GESCHRIEN", "total": 4, "perfil": "E2·N1·F1"}, {"linha": 19200, "titulo": "Die traurige Braut (187b), S. 408", "total": 4, "perfil": "E2·N1·F1"}, {"linha": 12751, "titulo": "Wiedersehen an der Bahre", "total": 5, "perfil": "E1·N1·F3"}, {"linha": 14425, "titulo": "Mis Bueoeli", "total": 5, "perfil": "E1·N1·F3"}, {"linha": 17743, "titulo": "Haohua xiyin mi lai cai", "total": 5, "perfil": "E1·N1·F3"}, {"linha": 19719, "titulo": "GAR LIEBLICH HAT SICH GESELLET", "total": 5, "perfil": "E1·N1·F3"}, {"linha": 10216, "titulo": "Debka Skayo", "total": 5, "perfil": "E2·N1·F2"}, {"linha": 35, "titulo": "The Chicago reel", "total": 5, "perfil": "E2·N2·F1"}, {"linha": 6231, "titulo": "Butter'd Pease", "total": 5, "perfil": "E2·N2·F1"}, {"linha": 15847, "titulo": "MIT FROHEM MUTH UND HEITERM SINN", "total": 5, "perfil": "E2·N2·F1"}, {"linha": 11977, "titulo": "Der Ritt durch den Wald", "total": 6, "perfil": "E1·N3·F2"}, {"linha": 18061, "titulo": "Dahang ge", "total": 6, "perfil": "E2·N1·F3"}, {"linha": 5678, "titulo": "As I Went Out Ae May Morning", "total": 6, "perfil": "E2·N2·F2"}, {"linha": 8960, "titulo": "Christmas Day in da Morning", "total": 6, "perfil": "E2·N2·F2"}, {"linha": 14208, "titulo": "KEIN ALTER IST VON LIEBE FREI", "total": 6, "perfil": "E2·N2·F2"}, {"linha": 16316, "titulo": "JETZUND BRICHT DIE NACHT HEREIN", "total": 6, "perfil": "E2·N2·F2"}, {"linha": 19830, "titulo": "Der Kuckuck\"\"", "total": 6, "perfil": "E2·N2·F2"}, {"linha": 4, "titulo": "The Banshee", "total": 6, "perfil": "E3·N2·F1"}, {"linha": 5123, "titulo": "Adieu My Native Land Adieu.(bottom line). JC.049", "total": 7, "perfil": "E2·N2·F3"}, {"linha": 9901, "titulo": "Capt Hood's Quick March", "total": 7, "perfil": "E2·N2·F3"}, {"linha": 13322, "titulo": "Sangeslohn", "total": 7, "perfil": "E2·N2·F3"}, {"linha": 15890, "titulo": "DA DROBEN AUF JENEM BERGE", "total": 7, "perfil": "E2·N2·F3"}, {"linha": 18847, "titulo": "Auf dieser Welt hab ich kein' Freud (2-5), S. 10", "total": 7, "perfil": "E2·N2·F3"}, {"linha": 21390, "titulo": "Hart's Scotch Set,#4. JNu.54", "total": 7, "perfil": "E2·N2·F3"}, {"linha": 7628, "titulo": "Bobby Casey's", "total": 7, "perfil": "E3·N2·F2"}, {"linha": 8, "titulo": "Belfast chicken", "total": 7, "perfil": "E3·N3·F1"}, {"linha": 2734, "titulo": "Silent Night", "total": 8, "perfil": "E2·N2·F4"}, {"linha": 12197, "titulo": "Klaglied auf Strassburgs Fall", "total": 8, "perfil": "E2·N3·F3"}, {"linha": 20352, "titulo": "Gan ainm", "total": 8, "perfil": "E2·N3·F3"}, {"linha": 2, "titulo": "Around the world", "total": 8, "perfil": "E3·N2·F3"}, {"linha": 22126, "titulo": "Off to California", "total": 8, "perfil": "E3·N2·F3"}, {"linha": 8102, "titulo": "Bride's Favourite, The", "total": 8, "perfil": "E3·N3·F2"}, {"linha": 9933, "titulo": "Dairy Maid, The", "total": 8, "perfil": "E3·N3·F2"}, {"linha": 6407, "titulo": "London Assembly, The", "total": 8, "perfil": "E4·N3·F1"}, {"linha": 6491, "titulo": "Miss Hamilton's Reel THO4.034", "total": 9, "perfil": "E3·N2·F4"}, {"linha": 10, "titulo": "Big John McNeil", "total": 9, "perfil": "E3·N3·F3"}, {"linha": 3008, "titulo": "Carolan's Concerto", "total": 9, "perfil": "E3·N3·F3"}, {"linha": 10744, "titulo": "Duke of York New March. BF11.63", "total": 9, "perfil": "E3·N3·F3"}, {"linha": 20311, "titulo": "Gan Ainm", "total": 9, "perfil": "E3·N3·F3"}, {"linha": 22181, "titulo": "Cooley's Hornpipe", "total": 9, "perfil": "E3·N3·F3"}, {"linha": 8791, "titulo": "Charlbytown Two-Step", "total": 9, "perfil": "E4·N3·F2"}, {"linha": 10528, "titulo": "Dorset Shire March. JC.087", "total": 10, "perfil": "E3·N3·F4"}, {"linha": 22041, "titulo": "Kitty Sean Cunningham's", "total": 10, "perfil": "E3·N3·F4"}, {"linha": 5293, "titulo": "AIR XXXII. Pinky House.", "total": 10, "perfil": "E4·N2·F4"}, {"linha": 6462, "titulo": "Camp THO4.005, The", "total": 10, "perfil": "E4·N2·F4"}, {"linha": 5, "titulo": "Barrel Rafferty", "total": 10, "perfil": "E4·N3·F3"}, {"linha": 8331, "titulo": "C.N.E. Breakdown", "total": 10, "perfil": "E4·N3·F3"}, {"linha": 20543, "titulo": "Gan Ainm", "total": 10, "perfil": "E4·N3·F3"}, {"linha": 6067, "titulo": "Mantua Makers Frolic, The", "total": 11, "perfil": "E4·N3·F4"}, {"linha": 9921, "titulo": "Da Slockit Light", "total": 11, "perfil": "E4·N3·F4"}, {"linha": 11385, "titulo": "Fenella", "total": 11, "perfil": "E4·N3·F4"}, {"linha": 21239, "titulo": "Hamish Henderson's Refusal", "total": 11, "perfil": "E4·N3·F4"}, {"linha": 86, "titulo": "Farewell to Ireland", "total": 11, "perfil": "E4·N4·F3"}, {"linha": 6822, "titulo": "Morpeth Waltz.   CAM1.23", "total": 11, "perfil": "E4·N4·F3"}, {"linha": 8840, "titulo": "Charlie Mulvihill's Jig", "total": 11, "perfil": "E4·N4·F3"}, {"linha": 4907, "titulo": "Tallapolskan efter Jönsagubben", "total": 12, "perfil": "E4·N4·F4"}, {"linha": 5667, "titulo": "Arthur Darley", "total": 12, "perfil": "E4·N4·F4"}, {"linha": 6827, "titulo": "Bothwell Castle.   CAM1.28", "total": 12, "perfil": "E4·N4·F4"}, {"linha": 7231, "titulo": "Beauties of the Ballroom", "total": 12, "perfil": "E4·N4·F4"}, {"linha": 8177, "titulo": "Brudmarsch efter Klockarfaster", "total": 12, "perfil": "E4·N4·F4"}, {"linha": 20136, "titulo": "Fur Elise", "total": 12, "perfil": "E4·N4·F4"}, {"linha": 21422, "titulo": "Hasberry Howard", "total": 12, "perfil": "E4·N4·F4"}];
+const APP = "https://albertinosesc.github.io/biblioteca-abc/";
+const CHAVE = "biblioteca-abc:piloto-100-avaliacoes:v1";
+const ROTULOS = { facil: "fácil demais", certo: "está certo", dificil: "difícil demais" };
+let avaliacoes = {};
+try { avaliacoes = JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch (e) { avaliacoes = {}; }
+
+const lista = document.getElementById("lista");
+const contador = document.getElementById("contador");
+const resumoContagem = document.getElementById("resumoContagem");
+const barra = document.getElementById("barra");
+const aviso = document.getElementById("aviso");
+const soPendentes = document.getElementById("soPendentes");
+
+function escapar(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function salvar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(avaliacoes)); } catch (e) {}
+}
+function contagens() {
+  const c = { facil: 0, certo: 0, dificil: 0, total: 0 };
+  for (const m of MUSICAS) {
+    const v = avaliacoes[m.linha];
+    if (v && ROTULOS[v]) { c[v]++; c.total++; }
+  }
+  return c;
+}
+function atualizarContador() {
+  const c = contagens();
+  contador.textContent = c.total + " de " + MUSICAS.length + " avaliadas";
+  resumoContagem.textContent = c.total
+    ? "— fácil demais: " + c.facil + " · está certo: " + c.certo + " · difícil demais: " + c.dificil
+    : "";
+  barra.style.width = (100 * c.total / MUSICAS.length) + "%";
+}
+function renderizar() {
+  const pendentes = soPendentes.checked;
+  let html = "";
+  let posicao = 0;
+  for (let faixa = 0; faixa <= 12; faixa++) {
+    const grupo = MUSICAS.filter(m => m.total === faixa);
+    if (!grupo.length) continue;
+    const avaliadas = grupo.filter(m => avaliacoes[m.linha]).length;
+    const visiveis = pendentes ? grupo.filter(m => !avaliacoes[m.linha]) : grupo;
+    html += "<h2>Dificuldade " + faixa + " <span class='muted'>(" + grupo.length +
+      " músicas · " + avaliadas + " avaliadas)</span></h2>";
+    if (!visiveis.length) {
+      html += "<p class='muted'>Todas avaliadas nesta faixa. ✓</p>";
+      continue;
+    }
+    for (const m of visiveis) {
+      posicao = MUSICAS.indexOf(m) + 1;
+      const voto = avaliacoes[m.linha] || "";
+      html += "<article class='song" + (voto ? " avaliada" : "") + "'>" +
+        "<span class='pos'>" + posicao + ".</span>" +
+        "<div class='info'><div class='titulo'>" + escapar(m.titulo) + "</div>" +
+        "<div class='meta'>Linha " + m.linha + " · <span class='badge'>total " + m.total +
+        "</span> " + escapar(m.perfil) + " · " +
+        "<a href='" + APP + "?musica=" + m.linha + "' target='_blank' rel='noopener'>abrir no aplicativo</a></div></div>" +
+        "<div class='votos' role='group' aria-label='Avaliação de " + escapar(m.titulo) + "'>" +
+        Object.keys(ROTULOS).map(v =>
+          "<button type='button' data-linha='" + m.linha + "' data-voto='" + v +
+          "' aria-pressed='" + (voto === v) + "'>" + ROTULOS[v] + "</button>").join("") +
+        "</div></article>";
+    }
+  }
+  lista.innerHTML = html;
+  atualizarContador();
+}
+lista.addEventListener("click", ev => {
+  const b = ev.target.closest("button[data-voto]");
+  if (!b) return;
+  const linha = b.dataset.linha;
+  if (avaliacoes[linha] === b.dataset.voto) delete avaliacoes[linha];
+  else avaliacoes[linha] = b.dataset.voto;
+  salvar();
+  aviso.textContent = "";
+  renderizar();
+});
+soPendentes.addEventListener("change", renderizar);
+
+function textoResumo() {
+  const c = contagens();
+  const linhas = [];
+  linhas.push("Piloto de 100 músicas — conferência da dificuldade (Biblioteca ABC)");
+  linhas.push("Data: " + new Date().toLocaleString("pt-BR"));
+  linhas.push("Avaliadas: " + c.total + " de " + MUSICAS.length +
+    " | fácil demais: " + c.facil + " | está certo: " + c.certo +
+    " | difícil demais: " + c.dificil);
+  linhas.push("");
+  linhas.push("Por faixa (total calculado):");
+  for (let faixa = 0; faixa <= 12; faixa++) {
+    const grupo = MUSICAS.filter(m => m.total === faixa);
+    if (!grupo.length) continue;
+    const g = { facil: 0, certo: 0, dificil: 0, sem: 0 };
+    for (const m of grupo) {
+      const v = avaliacoes[m.linha];
+      if (v && ROTULOS[v]) g[v]++; else g.sem++;
+    }
+    linhas.push("  " + faixa + ": fácil demais " + g.facil + ", está certo " + g.certo +
+      ", difícil demais " + g.dificil + ", sem avaliação " + g.sem);
+  }
+  const divergencias = MUSICAS.filter(m => avaliacoes[m.linha] && avaliacoes[m.linha] !== "certo");
+  linhas.push("");
+  linhas.push("Divergências (" + divergencias.length + "):");
+  if (!divergencias.length) linhas.push("  nenhuma");
+  for (const m of divergencias) {
+    linhas.push("  [" + ROTULOS[avaliacoes[m.linha]] + "] total " + m.total + " " + m.perfil +
+      " · linha " + m.linha + " · " + m.titulo);
+  }
+  linhas.push("");
+  linhas.push("Todas as avaliações, da mais fácil à mais difícil:");
+  for (const m of MUSICAS) {
+    const v = avaliacoes[m.linha];
+    linhas.push("  total " + m.total + " " + m.perfil + " · linha " + m.linha + " · " +
+      m.titulo + " — " + (v ? ROTULOS[v] : "sem avaliação"));
+  }
+  return linhas.join("\n");
+}
+document.getElementById("copiar").addEventListener("click", async () => {
+  const texto = textoResumo();
+  try {
+    await navigator.clipboard.writeText(texto);
+    aviso.textContent = "Resumo copiado. É só colar na conversa.";
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = texto;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); aviso.textContent = "Resumo copiado. É só colar na conversa."; }
+    catch (e2) { aviso.textContent = "Não consegui copiar; use o botão de baixar."; }
+    ta.remove();
+  }
+});
+document.getElementById("baixar").addEventListener("click", () => {
+  const blob = new Blob([textoResumo()], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "piloto-100-avaliacoes.txt";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  aviso.textContent = "Resumo baixado em texto.";
+});
+document.getElementById("limpar").addEventListener("click", () => {
+  if (!contagens().total) { aviso.textContent = "Ainda não há avaliações."; return; }
+  if (!confirm("Apagar todas as avaliações do piloto neste navegador?")) return;
+  avaliacoes = {};
+  salvar();
+  aviso.textContent = "Avaliações apagadas.";
+  renderizar();
+});
+renderizar();
+</script>
+</body>
+</html>
