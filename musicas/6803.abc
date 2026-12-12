@@ -1,0 +1,26 @@
+X:4
+T:6803 - Laird O Cocpen with Variations.  CAM1.04, The
+B:Anon MS, early 19thC, Northumbria, Cocks Coll.
+Z:Village Music Project 2016 Mike Hicken
+N: Title is "Laird O Cockpen with variations" on http://www.farnearchive.com
+N: NB1 Changed to a triplet to give the correct repeat.
+N: NB2 Bar line inserted.
+N: NB3 This repeat is before the two semi-quavers in the original. It has been moved to give the correct repeat.
+N: NB4 The first and second time bars are as shown in the original. To give 8 bars the second time through you
+N: could move the beginning of the first time bar to the following bar.
+M:6/8
+L:1/8
+Q:3/8=100
+K:Gm
+"NB1"(3D/=E/F/|GAG B2c|AFF F2 B/A/|GAG g2 a/g/|fdd d2=e|
+fgf f=ed|cdc A2 B/c/|d_ed d2c|BGG G2 :|
+|: B/c/|dgg gab|aff f2 g/a/|dgg gag|fdd d2=e|
+fgf f=ed|cdB A2 B/c/|d_ed d2c|BGG G2 :|
+|:F/=E/|D[B,G][B,G] B[B,G][B,G]|D[A,F][A,F] A[A,F][A,F]|D[B,G][B,G] BAG|g^fg d2=e|
+fca fcB|AcB AGF|Ddc BAG|DG^F G2 :|
+g/a/"NB3"|:bgg dgg|aff cff|bgg dgg|fdd d2 f/g/|
+aff cff|Aff FGA|d.e/.d/.c/.B/ .c.d/.c/.B/.A/|[GB]GG G2 :|
+|:B,/A,/|G,(B,D) (GAB)|A,CF (A=Bc)|(G,B,D) (GBd)|{a}g^fg d2 d/d/|
+(db)d (ca)c "NB2"|(Bg)B FGA|1 "NB4"{_e}dcB cBA |{c}BAG {B}(AGF):|2 BGG G2||
+|:g|gGg bag|fFf c'ba|gGg bag "NB2"|^fga d2 =e/=f/|
+gGg bag|.d/.=e/.f/.e/.d/.c/ FGA| (Ge)G FdF|[DB,][EC][B,F][B,2G2]|]
