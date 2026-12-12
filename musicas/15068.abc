@@ -1,0 +1,11 @@
+X:63
+T:15068 - Oj dobry chlop na panszczyxnie
+N: K0172t
+O: od Warszawy (Sluzew)
+S: Oskar Kolberg: Dziela wszystkie vol. 1, p. 362]
+R: taneczna]
+M: 3/4
+L: 1/8
+K: G
+DFA^cd2 | Bdd2^cA | GBc2AB | G2D4 |
+GBc2c2 | BGA2F2 | GBc2AB | G2D4
