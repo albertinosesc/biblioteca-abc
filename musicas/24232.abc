@@ -1,0 +1,17 @@
+X:24232
+T:24232 - Razão do Meu Viver - Cassiane
+C:Cassiane
+Q:70
+M:4/4
+L:1/4
+K:F
+%%stretchlast true
+V:1 stem=down
+(F//G///A/// B///c///d///e///|"Eb"f3/)_e/-eB|"Bb/D"d3z/c//B//|"F/C"c3/"F"F/-F2|"Eb7+"B.G/"Bb/D"F/- F/G/ D//C//B,/|"F/C"C4|"F/C"z4||
+!segno! "F" z4 | "F7+"z4 | "Dm"z4 | "Am"z4 |"Gm" z4 | "C"z4  |"Bb/C" z2"C"z2 | "Bb/F"z2"F"z2 || 
+"F"z4 | "Dm"z4 | "Gm"z3"F/A"z |"Bb" z2"Bb/C"z2 | "F"z4 | "Dm"z4 |"Gm" z2"F/A"z2 |"C/G"z2"Bb/C"z"C"z |
+"F"z2 "Bb/C"z4 || "F"z4 | "Dm"z4 |"Bb" z4 | "F/A"z2"C"z2 ||  "F"z4 | "Dm"z4 |"Bb" z4 | "F/A"z2"C"z2 |
+"A4"BBBB |"A" BBBB|"Dm"BBBB | "Bb"z4 | "F"B3 "Bb"B | "F"z4 | "Bb"z4 | 
+"F"B3"Bb/F"B || "F"z4 | "Eb7+"z4 | "Bb/D"z4 |"F/C" B3"Bb/C"B | "F"z4 | "Eb7+"z4 | "Bb/D"z4 |"F/C" B3"Bb/C"B |
+"Eb7+"B3/"Bb/D" B/- B2 | "F/C"B3"F"B|"Eb7+"B3/"Bb/D" B/- B2 !coda!||"F/C" z2"Bb/C"z2 |
+  !coda!||"F/C"B3"F"B|"Eb7+"z2"Bb/D" z2   | "F"z4 |"F"B3"Bb/F"B  | "F"z4 |]

@@ -1,0 +1,8 @@
+X:4
+T:23572 - Tríades Aumentadas - 2ª Inversão
+C:Albertino Moura
+M:4/4
+L:1/1
+K:C 
+"C+" [^G ce] | "G+" [^D G B] | "D+" [^A d ^f] | "A+" [^E A ^c] | "E+" [^B e ^g] | "B+" [^F B ^d] |
+"F#+" [^C ^F ^A] | "C#+" [^G ^ce] | "G#+" [^D ^G B] | "Eb+" [_B, _E G] | "Bb+" [F _B d] | "F+" [C F ^A] |]
