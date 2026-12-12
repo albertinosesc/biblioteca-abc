@@ -1,0 +1,12 @@
+X:4809
+T:4809 - Another Love
+C:Atividade de Edvan
+L:1/8
+Q:1/4=100
+M:4/4
+K:G
+%%MIDI transpose 24
+V:1
+"C" !3!E2 GF G A2 B | "Em"-B!3!G F "Am"E2 !4!c2 B | "Em" !!-B2 !!G2-G A2 F | "D" -F2 F2-F G2 E |
+V:2 bass
+[G,,E,C,]3,[C,E,G,,]3,[C,E,G,,]2| [G,,B,,E,]3,[A,,C,E,]3,[A,,C,E,]2 | [G,,B,,E,]3,[G,,B,,E,]3,[G,,B,,E,]2 | [A,,D,F,]3,[A,,D,F,]3,[A,,D,F,]2 |

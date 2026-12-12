@@ -1,0 +1,17 @@
+X:4433
+T:4433 - 13_Humpty Dumpty - Leila Fletcher
+C:Leila Fletcher
+Z:©
+%%score { 1 | 2 }
+L:1/4
+Q:1/4=120
+M:3/4
+I:linebreak $
+K:C
+V:1 treble nm="Piano" snm="Pno."
+V:2 bass
+V:1
+z3 | z3 | D E F | C3 |$ F E D | C D E | F z z | z3 |]
+V:2
+F, A, C | F, A, C | z3 | z3 |$ z3 | z3 | z C A, | F,3 |]
+

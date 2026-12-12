@@ -1,0 +1,47 @@
+X:2538
+T:2538 - Red Wing
+T:Union Maid; Indian Maid
+R:Polka
+C:Kerry Mills, 1907
+O:USA
+Z:Paul Hardy's Session Tunebook 2019 (see www.paulhardy.net). Creative Commons cc by-nc-sa licenced.
+M:2/2
+L:1/8
+Q:1/2=60
+K:G
+D|:"G"G>D GB d3 B|"C"ce ge "G"d3 B|"Am"cc/B/ "D7"Ac "G"BB/A/ "Em"GB|1"A7"AG FG "D7"AF ED:|2"A7"AG "D7"FA "G"G2||
+gf|:"C"e2 c2 eg fe|"G"d2 B2- Bd ed|"D7"d2 A2- Ad ed|1"G"d2 B2- Bg gf:|2"G"G4-G3|]
+%abc
+%%abc-alias Paul Hardy's Sets Tunebook
+%%abc-creator MakeSets.py
+%%vskip 2cm
+%%textfont * 36
+%%center Paul Hardy's Sets Tunebook
+%%vskip 2cm
+%%textfont * 24
+%%center Introduction
+%%vskip 1cm
+%%textfont * 14
+%%begintext justify
+%%This tunebook contains tunes from Paul Hardy's Session Tunebook, arranged into sets to be played together.
+%%endtext
+%%text
+%%begintext justify
+%%The current version of this and the full session tunebook, in ABC and in PDF forms, is downloadable from
+%%Paul's web site at www.paulhardy.net.
+%%endtext
+%%vskip 1cm
+%%center Copyright Paul Hardy (paul@paulhardy.net) 2004-2020.
+%%center This work is licenced under a Creative Commons "Attribution Non-Commercial Share Alike" cc by-nc-sa licence.
+%%center See http://creativecommons.org/licenses/by-nc-sa/3.0/ - Contact Paul Hardy for commercial licensing terms.
+%%text
+%%center Original version of July 2004, this version of 25 January 2020.
+%%vskip 2cm
+%%multicol start
+%%leftmargin 7cm
+%%EPS ..\concertina_bw256.eps
+%%multicol end
+%%newpage
+% This is an abc set definition file, to be read by the MakeSets.py Python preprocessor
+% --------------------------------- The Start ---------------------------------------
+

@@ -1,0 +1,14 @@
+X:2680
+T:2680 - Acordes Maiores_Arpejo e cromatismo 1oitava
+C:Albertino Moura
+L:1/8
+Q:1/4=120
+M:5/4
+I:linebreak $
+K:C
+"C" [CEGc]2 CE Gc GE C2 |"C#" [^C^E^G^c]2 CE Gc GE C2 |"D" [D^FAd]2 DF Ad AF D2 |$ 
+"Eb" [_EG_B_e]2 EG Be BG E2 |"E" [E^GBe]2 EG Be BG E2 |"F" [FAcf]2 FA cf cA F2 |$ 
+"F#" [^F^A^c^f]2 FA cf cA F2 |"G" [GBdg]2 GB dg dB G2 |"Ab" [_Ac_e_a]2 Ac ea ec A2 | 
+"A" [A^cea]2 Ac ea ec A2 |$"Bb" [_Bdf_b]2 Bd fb fd B2 |"B" [B^d^fb]2 Bd fb fd B2 | 
+"C" [cegc']2 ce gc' ge c2 |] 
+
