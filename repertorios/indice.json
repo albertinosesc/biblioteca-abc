@@ -1,19 +1,2064 @@
 {
-  "livros": [
-    {
-      "id": 5988,
-      "titulo": "5988 - PDF - PIANO - Mayron Cole - The Mayron Cole Piano Method vol1",
-      "quantidade": 62
-    },
-    {
-      "id": 5989,
-      "titulo": "5989 - PDF - PIANO - Mayron Cole - The Mayron Cole Piano Method vol2",
-      "quantidade": 54
-    },
-    {
-      "id": 8266,
-      "titulo": "8266 - PDF - VIOLÃO - Delcamp_volume_D02_classical_guitar",
-      "quantidade": 60
-    }
-  ]
+ "livros": [
+  {
+   "id": "2-abc",
+   "numero": 2,
+   "tipo": "abc",
+   "referencia": "2 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances, vol. 1",
+   "titulo": "2 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances, vol. 1",
+   "quantidade": 200
+  },
+  {
+   "id": "3-abc",
+   "numero": 3,
+   "tipo": "abc",
+   "referencia": "3 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances, vol. 2 (London, 1765)",
+   "titulo": "3 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances, vol. 2 (London, 1765)",
+   "quantidade": 197
+  },
+  {
+   "id": "4-abc",
+   "numero": 4,
+   "tipo": "abc",
+   "referencia": "4 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances, vol. 3 (London, 1773)",
+   "titulo": "4 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances, vol. 3 (London, 1773)",
+   "quantidade": 200
+  },
+  {
+   "id": "5-abc",
+   "numero": 5,
+   "tipo": "abc",
+   "referencia": "5 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances Vol. 4",
+   "titulo": "5 - ABC - Thompson's Compleat Collection of 200 Favourite Country Dances Vol. 4",
+   "quantidade": 200
+  },
+  {
+   "id": "8-abc",
+   "numero": 8,
+   "tipo": "abc",
+   "referencia": "8 - ABC - Classical music",
+   "titulo": "8 - ABC - Classical music",
+   "quantidade": 3
+  },
+  {
+   "id": "9-abc",
+   "numero": 9,
+   "tipo": "abc",
+   "referencia": "9 - ABC - Folk tunes",
+   "titulo": "9 - ABC - Folk tunes",
+   "quantidade": 2
+  },
+  {
+   "id": "10-abc",
+   "numero": 10,
+   "tipo": "abc",
+   "referencia": "10 - ABC - Jazz songs",
+   "titulo": "10 - ABC - Jazz songs",
+   "quantidade": 29
+  },
+  {
+   "id": "11-abc",
+   "numero": 11,
+   "tipo": "abc",
+   "referencia": "11 - ABC - Sally Sloane",
+   "titulo": "11 - ABC - Sally Sloane",
+   "quantidade": 71
+  },
+  {
+   "id": "12-abc",
+   "numero": 12,
+   "tipo": "abc",
+   "referencia": "12 - ABC - 370 - PDF - VIOLINO - HENLEY, William - Ecole moderne_du_violon__Modern_violin_school_Op51_bk_2_The_1st__2nd_and_3rd_positions",
+   "titulo": "12 - ABC - 370 - PDF - VIOLINO - HENLEY, William - Ecole moderne_du_violon__Modern_violin_school_Op51_bk_2_The_1st__2nd_and_3rd_positions",
+   "quantidade": 3
+  },
+  {
+   "id": "15-abc",
+   "numero": 15,
+   "tipo": "abc",
+   "referencia": "15 - ABC - Anon MS#2, early 19thC, Northumbria, Cocks Col",
+   "titulo": "15 - ABC - Anon MS#2, early 19thC, Northumbria, Cocks Col",
+   "quantidade": 34
+  },
+  {
+   "id": "16-abc",
+   "numero": 16,
+   "tipo": "abc",
+   "referencia": "16 - ABC - Anonymous mid 19thC MS27, aka MU39, in Cocks Collection",
+   "titulo": "16 - ABC - Anonymous mid 19thC MS27, aka MU39, in Cocks Collection",
+   "quantidade": 30
+  },
+  {
+   "id": "21-abc",
+   "numero": 21,
+   "tipo": "abc",
+   "referencia": "21 - ABC - BIGGINS,James MS",
+   "titulo": "21 - ABC - BIGGINS,James MS",
+   "quantidade": 83
+  },
+  {
+   "id": "22-abc",
+   "numero": 22,
+   "tipo": "abc",
+   "referencia": "22 - ABC -Colección de ABCs de  la Taberna - b",
+   "titulo": "22 - ABC -Colección de ABCs de  la Taberna - b",
+   "quantidade": 1414
+  },
+  {
+   "id": "24-abc",
+   "numero": 24,
+   "tipo": "abc",
+   "referencia": "24 - ABC - Colección de ABCs de  la Taberna - c",
+   "titulo": "24 - ABC - Colección de ABCs de  la Taberna - c",
+   "quantidade": 1300
+  },
+  {
+   "id": "25-abc",
+   "numero": 25,
+   "tipo": "abc",
+   "referencia": "25 - ABC - Coleção of Scotch vol 1",
+   "titulo": "25 - ABC - Coleção of Scotch vol 1",
+   "quantidade": 200
+  },
+  {
+   "id": "26-abc",
+   "numero": 26,
+   "tipo": "abc",
+   "referencia": "26 - ABC - A Collection of Strathspeys, Reel, Jigs",
+   "titulo": "26 - ABC - A Collection of Strathspeys, Reel, Jigs",
+   "quantidade": 77
+  },
+  {
+   "id": "27-abc",
+   "numero": 27,
+   "tipo": "abc",
+   "referencia": "27 - ABC - Colección de ABCs de  la Taberna - d",
+   "titulo": "27 - ABC - Colección de ABCs de  la Taberna - d",
+   "quantidade": 936
+  },
+  {
+   "id": "28-abc",
+   "numero": 28,
+   "tipo": "abc",
+   "referencia": "28 - ABC - Colección de ABCs de  la Taberna - e-f",
+   "titulo": "28 - ABC - Colección de ABCs de  la Taberna - e-f",
+   "quantidade": 983
+  },
+  {
+   "id": "29-abc",
+   "numero": 29,
+   "tipo": "abc",
+   "referencia": "29 - ABC - altdeu10",
+   "titulo": "29 - ABC - altdeu10",
+   "quantidade": 313
+  },
+  {
+   "id": "30-abc",
+   "numero": 30,
+   "tipo": "abc",
+   "referencia": "30 - ABC - altdeu20",
+   "titulo": "30 - ABC - altdeu20",
+   "quantidade": 316
+  },
+  {
+   "id": "31-abc",
+   "numero": 31,
+   "tipo": "abc",
+   "referencia": "31 - ABC - ballad10",
+   "titulo": "31 - ABC - ballad10",
+   "quantidade": 107
+  },
+  {
+   "id": "32-abc",
+   "numero": 32,
+   "tipo": "abc",
+   "referencia": "32 - ABC - ballad20",
+   "titulo": "32 - ABC - ballad20",
+   "quantidade": 140
+  },
+  {
+   "id": "33-abc",
+   "numero": 33,
+   "tipo": "abc",
+   "referencia": "33 - ABC - ballad30",
+   "titulo": "33 - ABC - ballad30",
+   "quantidade": 179
+  },
+  {
+   "id": "34-abc",
+   "numero": 34,
+   "tipo": "abc",
+   "referencia": "34 - ABC - ballad40",
+   "titulo": "34 - ABC - ballad40",
+   "quantidade": 238
+  },
+  {
+   "id": "35-abc",
+   "numero": 35,
+   "tipo": "abc",
+   "referencia": "35 - ABC - ballad50",
+   "titulo": "35 - ABC - ballad50",
+   "quantidade": 205
+  },
+  {
+   "id": "36-abc",
+   "numero": 36,
+   "tipo": "abc",
+   "referencia": "36 - ABC - ballad60",
+   "titulo": "36 - ABC - ballad60",
+   "quantidade": 105
+  },
+  {
+   "id": "37-abc",
+   "numero": 37,
+   "tipo": "abc",
+   "referencia": "37 - ABC - ballad70",
+   "titulo": "37 - ABC - ballad70",
+   "quantidade": 107
+  },
+  {
+   "id": "38-abc",
+   "numero": 38,
+   "tipo": "abc",
+   "referencia": "38 - ABC - ballad80",
+   "titulo": "38 - ABC - ballad80",
+   "quantidade": 93
+  },
+  {
+   "id": "39-abc",
+   "numero": 39,
+   "tipo": "abc",
+   "referencia": "39 - ABC - boehme10",
+   "titulo": "39 - ABC - boehme10",
+   "quantidade": 415
+  },
+  {
+   "id": "39-piano",
+   "numero": 39,
+   "tipo": "piano",
+   "referencia": "39 - PIANO - Mario Mascarenhas - curso de piano vol. 1",
+   "titulo": "39 - PIANO - Mario Mascarenhas - curso de piano vol. 1",
+   "quantidade": 29
+  },
+  {
+   "id": "40-abc",
+   "numero": 40,
+   "tipo": "abc",
+   "referencia": "40 - ABC - boehme20",
+   "titulo": "40 - ABC - boehme20",
+   "quantidade": 304
+  },
+  {
+   "id": "41-abc",
+   "numero": 41,
+   "tipo": "abc",
+   "referencia": "41 - ABC - dva0",
+   "titulo": "41 - ABC - dva0",
+   "quantidade": 192
+  },
+  {
+   "id": "42-abc",
+   "numero": 42,
+   "tipo": "abc",
+   "referencia": "42 - ABC -",
+   "titulo": "42 - ABC -",
+   "quantidade": 141
+  },
+  {
+   "id": "43-abc",
+   "numero": 43,
+   "tipo": "abc",
+   "referencia": "43 - ABC - dwok01_2",
+   "titulo": "43 - ABC - dwok01_2",
+   "quantidade": 78
+  },
+  {
+   "id": "44-abc",
+   "numero": 44,
+   "tipo": "abc",
+   "referencia": "44 - ABC - dwok01_3",
+   "titulo": "44 - ABC - dwok01_3",
+   "quantidade": 132
+  },
+  {
+   "id": "45-abc",
+   "numero": 45,
+   "tipo": "abc",
+   "referencia": "45 - ABC - dwok01_4",
+   "titulo": "45 - ABC - dwok01_4",
+   "quantidade": 117
+  },
+  {
+   "id": "46-abc",
+   "numero": 46,
+   "tipo": "abc",
+   "referencia": "46 - ABC - dwok01_5",
+   "titulo": "46 - ABC - dwok01_5",
+   "quantidade": 127
+  },
+  {
+   "id": "47-abc",
+   "numero": 47,
+   "tipo": "abc",
+   "referencia": "47 - ABC - dwok01_6",
+   "titulo": "47 - ABC - dwok01_6",
+   "quantidade": 107
+  },
+  {
+   "id": "48-abc",
+   "numero": 48,
+   "tipo": "abc",
+   "referencia": "48 - ABC - dwok01_7",
+   "titulo": "48 - ABC - dwok01_7",
+   "quantidade": 155
+  },
+  {
+   "id": "49-abc",
+   "numero": 49,
+   "tipo": "abc",
+   "referencia": "49 - ABC - erk5",
+   "titulo": "49 - ABC - erk5",
+   "quantidade": 27
+  },
+  {
+   "id": "50-abc",
+   "numero": 50,
+   "tipo": "abc",
+   "referencia": "50 - ABC - erk10",
+   "titulo": "50 - ABC - erk10",
+   "quantidade": 663
+  },
+  {
+   "id": "51-abc",
+   "numero": 51,
+   "tipo": "abc",
+   "referencia": "51 - ABC - erk20",
+   "titulo": "51 - ABC - erk20",
+   "quantidade": 237
+  },
+  {
+   "id": "52-abc",
+   "numero": 52,
+   "tipo": "abc",
+   "referencia": "52 - ABC - erk30",
+   "titulo": "52 - ABC - erk30",
+   "quantidade": 720
+  },
+  {
+   "id": "53-abc",
+   "numero": 53,
+   "tipo": "abc",
+   "referencia": "53 - ABC - fink0",
+   "titulo": "53 - ABC - fink0",
+   "quantidade": 570
+  },
+  {
+   "id": "54-abc",
+   "numero": 54,
+   "tipo": "abc",
+   "referencia": "54 - ABC - HAN1",
+   "titulo": "54 - ABC - HAN1",
+   "quantidade": 116
+  },
+  {
+   "id": "55-abc",
+   "numero": 55,
+   "tipo": "abc",
+   "referencia": "55 - ABC - HAN2",
+   "titulo": "55 - ABC - HAN2",
+   "quantidade": 670
+  },
+  {
+   "id": "56-abc",
+   "numero": 56,
+   "tipo": "abc",
+   "referencia": "56 - ABC - HAYDN",
+   "titulo": "56 - ABC - HAYDN",
+   "quantidade": 50
+  },
+  {
+   "id": "57-abc",
+   "numero": 57,
+   "tipo": "abc",
+   "referencia": "57 - ABC - IRL",
+   "titulo": "57 - ABC - IRL",
+   "quantidade": 62
+  },
+  {
+   "id": "59-abc",
+   "numero": 59,
+   "tipo": "abc",
+   "referencia": "59 - ABC - kinder0",
+   "titulo": "59 - ABC - kinder0",
+   "quantidade": 213
+  },
+  {
+   "id": "61-abc",
+   "numero": 61,
+   "tipo": "abc",
+   "referencia": "61 - ABC - LUX",
+   "titulo": "61 - ABC - LUX",
+   "quantidade": 614
+  },
+  {
+   "id": "63-abc",
+   "numero": 63,
+   "tipo": "abc",
+   "referencia": "63 - ABC - test0",
+   "titulo": "63 - ABC - test0",
+   "quantidade": 16
+  },
+  {
+   "id": "64-abc",
+   "numero": 64,
+   "tipo": "abc",
+   "referencia": "64 - ABC - test1",
+   "titulo": "64 - ABC - test1",
+   "quantidade": 21
+  },
+  {
+   "id": "65-abc",
+   "numero": 65,
+   "tipo": "abc",
+   "referencia": "65 - ABC - testd",
+   "titulo": "65 - ABC - testd",
+   "quantidade": 8
+  },
+  {
+   "id": "67-abc",
+   "numero": 67,
+   "tipo": "abc",
+   "referencia": "67 - ABC - variant0",
+   "titulo": "67 - ABC - variant0",
+   "quantidade": 29
+  },
+  {
+   "id": "68-abc",
+   "numero": 68,
+   "tipo": "abc",
+   "referencia": "68 - ABC - zuccal0",
+   "titulo": "68 - ABC - zuccal0",
+   "quantidade": 699
+  },
+  {
+   "id": "69-abc",
+   "numero": 69,
+   "tipo": "abc",
+   "referencia": "69 - ABC - Colección de ABCs de  la Taberna - g",
+   "titulo": "69 - ABC - Colección de ABCs de  la Taberna - g",
+   "quantidade": 1044
+  },
+  {
+   "id": "70-abc",
+   "numero": 70,
+   "tipo": "abc",
+   "referencia": "70 - ABC - Colección de ABCs de  la Taberna - h",
+   "titulo": "70 - ABC - Colección de ABCs de  la Taberna - h",
+   "quantidade": 793
+  },
+  {
+   "id": "71-abc",
+   "numero": 71,
+   "tipo": "abc",
+   "referencia": "71 - ABC - hnair0",
+   "titulo": "71 - ABC - hnair0",
+   "quantidade": 39
+  },
+  {
+   "id": "72-abc",
+   "numero": 72,
+   "tipo": "abc",
+   "referencia": "72 - ABC - hnbarn0",
+   "titulo": "72 - ABC - hnbarn0",
+   "quantidade": 27
+  },
+  {
+   "id": "73-abc",
+   "numero": 73,
+   "tipo": "abc",
+   "referencia": "73 - ABC - hncar0",
+   "titulo": "73 - ABC - hncar0",
+   "quantidade": 33
+  },
+  {
+   "id": "74-abc",
+   "numero": 74,
+   "tipo": "abc",
+   "referencia": "74 - ABC - hncountryd0",
+   "titulo": "74 - ABC - hncountryd0",
+   "quantidade": 2
+  },
+  {
+   "id": "75-abc",
+   "numero": 75,
+   "tipo": "abc",
+   "referencia": "75 - ABC - hnhf0",
+   "titulo": "75 - ABC - hnhf0",
+   "quantidade": 42
+  },
+  {
+   "id": "76-abc",
+   "numero": 76,
+   "tipo": "abc",
+   "referencia": "76 - ABC - hnhp0",
+   "titulo": "76 - ABC - hnhp0",
+   "quantidade": 100
+  },
+  {
+   "id": "77-abc",
+   "numero": 77,
+   "tipo": "abc",
+   "referencia": "77 - ABC - hnhp1",
+   "titulo": "77 - ABC - hnhp1",
+   "quantidade": 59
+  },
+  {
+   "id": "78-abc",
+   "numero": 78,
+   "tipo": "abc",
+   "referencia": "78 - ABC - hnj0",
+   "titulo": "78 - ABC - hnj0",
+   "quantidade": 99
+  },
+  {
+   "id": "79-abc",
+   "numero": 79,
+   "tipo": "abc",
+   "referencia": "79 - ABC - hnj1",
+   "titulo": "79 - ABC - hnj1",
+   "quantidade": 99
+  },
+  {
+   "id": "80-abc",
+   "numero": 80,
+   "tipo": "abc",
+   "referencia": "80 - ABC - hnj2",
+   "titulo": "80 - ABC - hnj2",
+   "quantidade": 100
+  },
+  {
+   "id": "81-abc",
+   "numero": 81,
+   "tipo": "abc",
+   "referencia": "81 - ABC - hnj3",
+   "titulo": "81 - ABC - hnj3",
+   "quantidade": 98
+  },
+  {
+   "id": "82-abc",
+   "numero": 82,
+   "tipo": "abc",
+   "referencia": "82 - ABC - hnj4",
+   "titulo": "82 - ABC - hnj4",
+   "quantidade": 100
+  },
+  {
+   "id": "83-abc",
+   "numero": 83,
+   "tipo": "abc",
+   "referencia": "83 - ABC - hnj5",
+   "titulo": "83 - ABC - hnj5",
+   "quantidade": 40
+  },
+  {
+   "id": "84-abc",
+   "numero": 84,
+   "tipo": "abc",
+   "referencia": "84 - ABC - hnmarch0",
+   "titulo": "84 - ABC - hnmarch0",
+   "quantidade": 43
+  },
+  {
+   "id": "85-abc",
+   "numero": 85,
+   "tipo": "abc",
+   "referencia": "85 - ABC - hnmaz0",
+   "titulo": "85 - ABC - hnmaz0",
+   "quantidade": 17
+  },
+  {
+   "id": "86-abc",
+   "numero": 86,
+   "tipo": "abc",
+   "referencia": "86 - ABC - hnp0",
+   "titulo": "86 - ABC - hnp0",
+   "quantidade": 100
+  },
+  {
+   "id": "87-abc",
+   "numero": 87,
+   "tipo": "abc",
+   "referencia": "87 - ABC - hnp1",
+   "titulo": "87 - ABC - hnp1",
+   "quantidade": 63
+  },
+  {
+   "id": "88-abc",
+   "numero": 88,
+   "tipo": "abc",
+   "referencia": "88 - ABC - hnr0",
+   "titulo": "88 - ABC - hnr0",
+   "quantidade": 100
+  },
+  {
+   "id": "89-abc",
+   "numero": 89,
+   "tipo": "abc",
+   "referencia": "89 - ABC - hnr1",
+   "titulo": "89 - ABC - hnr1",
+   "quantidade": 100
+  },
+  {
+   "id": "90-abc",
+   "numero": 90,
+   "tipo": "abc",
+   "referencia": "90 - ABC - hnr2",
+   "titulo": "90 - ABC - hnr2",
+   "quantidade": 100
+  },
+  {
+   "id": "91-abc",
+   "numero": 91,
+   "tipo": "abc",
+   "referencia": "91 - ABC - hnr3",
+   "titulo": "91 - ABC - hnr3",
+   "quantidade": 100
+  },
+  {
+   "id": "92-abc",
+   "numero": 92,
+   "tipo": "abc",
+   "referencia": "92 - ABC - hnr4",
+   "titulo": "92 - ABC - hnr4",
+   "quantidade": 100
+  },
+  {
+   "id": "212-abc",
+   "numero": 212,
+   "tipo": "abc",
+   "referencia": "212 - ABC - Colección de ABCs de  la Taberna-A",
+   "titulo": "212 - ABC - Colección de ABCs de  la Taberna-A",
+   "quantidade": 962
+  },
+  {
+   "id": "216-abc",
+   "numero": 216,
+   "tipo": "abc",
+   "referencia": "216 - ABC -Caderno OUTRO",
+   "titulo": "216 - ABC -Caderno OUTRO",
+   "quantidade": 1
+  },
+  {
+   "id": "612-pdf",
+   "numero": 612,
+   "tipo": "pdf",
+   "referencia": "612 - PDF - PIANO - Alfred's - Basic_Adult_Piano_Course_Level_2",
+   "titulo": "612 - PDF - PIANO - Alfred's - Basic_Adult_Piano_Course_Level_2",
+   "quantidade": 43
+  },
+  {
+   "id": "1011-flauta-doce",
+   "numero": 1011,
+   "tipo": "flauta-doce",
+   "referencia": "1011 - FLAUTA DOCE - Mário Mascarenhas - Minha_Doce_Flauta_Doce-Vol._2",
+   "titulo": "1011 - FLAUTA DOCE - Mário Mascarenhas - Minha_Doce_Flauta_Doce-Vol._2",
+   "quantidade": 7
+  },
+  {
+   "id": "1113-violao",
+   "numero": 1113,
+   "tipo": "violao",
+   "referencia": "1113 - VIOLÃO - COLEÇÃO - Different composers - Guitar Moment 1",
+   "titulo": "1113 - VIOLÃO - COLEÇÃO - Different composers - Guitar Moment 1",
+   "quantidade": 8
+  },
+  {
+   "id": "1265-piano",
+   "numero": 1265,
+   "tipo": "piano",
+   "referencia": "1265 - PIANO - ELENA WAISS - Piano course - my friend piano",
+   "titulo": "1265 - PIANO - ELENA WAISS - Piano course - my friend piano",
+   "quantidade": 86
+  },
+  {
+   "id": "1447-piano",
+   "numero": 1447,
+   "tipo": "piano",
+   "referencia": "1447 - PIANO - John Thompson - Curso_Moderno_Para_El_Piano(espanol)",
+   "titulo": "1447 - PIANO - John Thompson - Curso_Moderno_Para_El_Piano(espanol)",
+   "quantidade": 30
+  },
+  {
+   "id": "1448-piano",
+   "numero": 1448,
+   "tipo": "piano",
+   "referencia": "1448 - PIANO - John Thompson - Easiest_Piano_Course_Part_1",
+   "titulo": "1448 - PIANO - John Thompson - Easiest_Piano_Course_Part_1",
+   "quantidade": 11
+  },
+  {
+   "id": "1478-piano",
+   "numero": 1478,
+   "tipo": "piano",
+   "referencia": "1478 - PIANO - Mario Mascarenhas - piano popular - é fácil tocar por cifras",
+   "titulo": "1478 - PIANO - Mario Mascarenhas - piano popular - é fácil tocar por cifras",
+   "quantidade": 46
+  },
+  {
+   "id": "1480-piano",
+   "numero": 1480,
+   "tipo": "piano",
+   "referencia": "1480 - PIANO - Edna Mae Burnam - Ministeps To Music - Piano Course Phase 1",
+   "titulo": "1480 - PIANO - Edna Mae Burnam - Ministeps To Music - Piano Course Phase 1",
+   "quantidade": 45
+  },
+  {
+   "id": "2701-pdf",
+   "numero": 2701,
+   "tipo": "pdf",
+   "referencia": "2701 - PDF - TECLADO - BLAKE NEELY - Keyboard 1 Fast Track",
+   "titulo": "2701 - PDF - TECLADO - BLAKE NEELY - Keyboard 1 Fast Track",
+   "quantidade": 2
+  },
+  {
+   "id": "2702-pdf",
+   "numero": 2702,
+   "tipo": "pdf",
+   "referencia": "2702 - PDF - PIANO - Hal Leonard - Piano Lessons Book 1",
+   "titulo": "2702 - PDF - PIANO - Hal Leonard - Piano Lessons Book 1",
+   "quantidade": 40
+  },
+  {
+   "id": "2980-piano",
+   "numero": 2980,
+   "tipo": "piano",
+   "referencia": "2980 - PIANO - Leila Fletcher - Piano Course - Book 1",
+   "titulo": "2980 - PIANO - Leila Fletcher - Piano Course - Book 1",
+   "quantidade": 43
+  },
+  {
+   "id": "3180-piano",
+   "numero": 3180,
+   "tipo": "piano",
+   "referencia": "3180 - PIANO - Leila Fletcher - Piano Course - Book 3",
+   "titulo": "3180 - PIANO - Leila Fletcher - Piano Course - Book 3",
+   "quantidade": 46
+  },
+  {
+   "id": "3348-pdf",
+   "numero": 3348,
+   "tipo": "pdf",
+   "referencia": "3348 - PDF - PIANO - Alice G. Botelho - Meu Piano é divertido - vol I",
+   "titulo": "3348 - PDF - PIANO - Alice G. Botelho - Meu Piano é divertido - vol I",
+   "quantidade": 78
+  },
+  {
+   "id": "4087-pdf",
+   "numero": 4087,
+   "tipo": "pdf",
+   "referencia": "4087- PDF - VIOLÃO - Método Russo -  Leitor para um jovem guitarrista",
+   "titulo": "4087- PDF - VIOLÃO - Método Russo -  Leitor para um jovem guitarrista",
+   "quantidade": 25
+  },
+  {
+   "id": "4362-pdf",
+   "numero": 4362,
+   "tipo": "pdf",
+   "referencia": "4362 - PDF - TECLADO - Mário Mascarenhas - Método rápido para tocar teclado - Vol 1",
+   "titulo": "4362 - PDF - TECLADO - Mário Mascarenhas - Método rápido para tocar teclado - Vol 1",
+   "quantidade": 8
+  },
+  {
+   "id": "4504-piano",
+   "numero": 4504,
+   "tipo": "piano",
+   "referencia": "4504 - PIANO - John Thompson - Modern Course For Piano - 1",
+   "titulo": "4504 - PIANO - John Thompson - Modern Course For Piano - 1",
+   "quantidade": 50
+  },
+  {
+   "id": "4885-pdf",
+   "numero": 4885,
+   "tipo": "pdf",
+   "referencia": "4885 - PDF - PIANO – DENES AGAY - Learning to Play Piano book 1",
+   "titulo": "4885 - PDF - PIANO – DENES AGAY - Learning to Play Piano book 1",
+   "quantidade": 60
+  },
+  {
+   "id": "5543-pdf",
+   "numero": 5543,
+   "tipo": "pdf",
+   "referencia": "5543 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5543 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5544-pdf",
+   "numero": 5544,
+   "tipo": "pdf",
+   "referencia": "5544 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5544 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5545-pdf",
+   "numero": 5545,
+   "tipo": "pdf",
+   "referencia": "5545 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5545 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5546-pdf",
+   "numero": 5546,
+   "tipo": "pdf",
+   "referencia": "5546 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5546 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5547-pdf",
+   "numero": 5547,
+   "tipo": "pdf",
+   "referencia": "5547 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5547 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5548-pdf",
+   "numero": 5548,
+   "tipo": "pdf",
+   "referencia": "5548 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5548 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5549-pdf",
+   "numero": 5549,
+   "tipo": "pdf",
+   "referencia": "5549 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5549 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5550-pdf",
+   "numero": 5550,
+   "tipo": "pdf",
+   "referencia": "5550 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5550 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5551-pdf",
+   "numero": 5551,
+   "tipo": "pdf",
+   "referencia": "5551 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5551 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5552-pdf",
+   "numero": 5552,
+   "tipo": "pdf",
+   "referencia": "5552 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5552 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5553-pdf",
+   "numero": 5553,
+   "tipo": "pdf",
+   "referencia": "5553 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5553 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5554-pdf",
+   "numero": 5554,
+   "tipo": "pdf",
+   "referencia": "5554 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5554 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5555-pdf",
+   "numero": 5555,
+   "tipo": "pdf",
+   "referencia": "5555 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5555 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5556-pdf",
+   "numero": 5556,
+   "tipo": "pdf",
+   "referencia": "5556 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5556 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5557-pdf",
+   "numero": 5557,
+   "tipo": "pdf",
+   "referencia": "5557 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5557 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5558-pdf",
+   "numero": 5558,
+   "tipo": "pdf",
+   "referencia": "5558 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5558 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5559-pdf",
+   "numero": 5559,
+   "tipo": "pdf",
+   "referencia": "5559 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5559 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5560-pdf",
+   "numero": 5560,
+   "tipo": "pdf",
+   "referencia": "5560 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5560 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5561-pdf",
+   "numero": 5561,
+   "tipo": "pdf",
+   "referencia": "5561 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5561 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5562-pdf",
+   "numero": 5562,
+   "tipo": "pdf",
+   "referencia": "5562 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5562 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5563-pdf",
+   "numero": 5563,
+   "tipo": "pdf",
+   "referencia": "5563 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5563 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5564-pdf",
+   "numero": 5564,
+   "tipo": "pdf",
+   "referencia": "5564 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5564 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5565-pdf",
+   "numero": 5565,
+   "tipo": "pdf",
+   "referencia": "5565 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5565 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5566-pdf",
+   "numero": 5566,
+   "tipo": "pdf",
+   "referencia": "5566 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5566 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5567-pdf",
+   "numero": 5567,
+   "tipo": "pdf",
+   "referencia": "5567 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5567 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5568-pdf",
+   "numero": 5568,
+   "tipo": "pdf",
+   "referencia": "5568 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5568 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5569-pdf",
+   "numero": 5569,
+   "tipo": "pdf",
+   "referencia": "5569 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5569 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5570-pdf",
+   "numero": 5570,
+   "tipo": "pdf",
+   "referencia": "5570 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5570 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5571-pdf",
+   "numero": 5571,
+   "tipo": "pdf",
+   "referencia": "5571 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5571 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5572-pdf",
+   "numero": 5572,
+   "tipo": "pdf",
+   "referencia": "5572 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5572 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5573-pdf",
+   "numero": 5573,
+   "tipo": "pdf",
+   "referencia": "5573 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5573 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5574-pdf",
+   "numero": 5574,
+   "tipo": "pdf",
+   "referencia": "5574 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5574 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5575-pdf",
+   "numero": 5575,
+   "tipo": "pdf",
+   "referencia": "5575 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5575 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5576-pdf",
+   "numero": 5576,
+   "tipo": "pdf",
+   "referencia": "5576 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5576 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5577-pdf",
+   "numero": 5577,
+   "tipo": "pdf",
+   "referencia": "5577 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5577 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5578-pdf",
+   "numero": 5578,
+   "tipo": "pdf",
+   "referencia": "5578 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5578 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5580-pdf",
+   "numero": 5580,
+   "tipo": "pdf",
+   "referencia": "5580 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5580 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 2
+  },
+  {
+   "id": "5581-pdf",
+   "numero": 5581,
+   "tipo": "pdf",
+   "referencia": "5581 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5581 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5582-pdf",
+   "numero": 5582,
+   "tipo": "pdf",
+   "referencia": "5582 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "titulo": "5582 - PDF - VIOLÃO - The Royal Conservatory - Bridges - Guitar Repertoire and Studies - Preparatory",
+   "quantidade": 1
+  },
+  {
+   "id": "5988-pdf",
+   "numero": 5988,
+   "tipo": "pdf",
+   "referencia": "5988 - PDF - PIANO - Mayron Cole - The Mayron Cole Piano Method vol1",
+   "titulo": "5988 - PDF - PIANO - Mayron Cole - The Mayron Cole Piano Method vol1",
+   "quantidade": 62
+  },
+  {
+   "id": "5989-pdf",
+   "numero": 5989,
+   "tipo": "pdf",
+   "referencia": "5989 - PDF - PIANO - Mayron Cole - The Mayron Cole Piano Method vol2",
+   "titulo": "5989 - PDF - PIANO - Mayron Cole - The Mayron Cole Piano Method vol2",
+   "quantidade": 54
+  },
+  {
+   "id": "6936-pdf",
+   "numero": 6936,
+   "tipo": "pdf",
+   "referencia": "6936 - PDF - PIANO - John W. Schaum - Piano Course - Blue book",
+   "titulo": "6936 - PDF - PIANO - John W. Schaum - Piano Course - Blue book",
+   "quantidade": 32
+  },
+  {
+   "id": "6937-pdf",
+   "numero": 6937,
+   "tipo": "pdf",
+   "referencia": "6937 - PDF - PIANO - John W. Schaum - Piano Course - Purple  book",
+   "titulo": "6937 - PDF - PIANO - John W. Schaum - Piano Course - Purple  book",
+   "quantidade": 32
+  },
+  {
+   "id": "6971-pdf",
+   "numero": 6971,
+   "tipo": "pdf",
+   "referencia": "6971 - PDF - PIANO - Alfred's - Premier Piano Course - Lesson Book 1A",
+   "titulo": "6971 - PDF - PIANO - Alfred's - Premier Piano Course - Lesson Book 1A",
+   "quantidade": 4,
+   "referencias": [
+    "6971 - PDF - PIANO - Alfred's - Premier Piano Course - Lesson Book 1A",
+    "6971 - PDF - PIANO - Alfred's"
+   ]
+  },
+  {
+   "id": "6983-pdf",
+   "numero": 6983,
+   "tipo": "pdf",
+   "referencia": "6983 - PDF - PIANO - Faber - Piano Adventures - Lesson - Level 1",
+   "titulo": "6983 - PDF - PIANO - Faber - Piano Adventures - Lesson - Level 1",
+   "quantidade": 54
+  },
+  {
+   "id": "7019-pdf",
+   "numero": 7019,
+   "tipo": "pdf",
+   "referencia": "7019 - PDF - PIANO - James Bastien - PIANO BASICO DE BASTIEN - Nivel-0 - Elemental",
+   "titulo": "7019 - PDF - PIANO - James Bastien - PIANO BASICO DE BASTIEN - Nivel-0 - Elemental",
+   "quantidade": 56
+  },
+  {
+   "id": "7030-pdf",
+   "numero": 7030,
+   "tipo": "pdf",
+   "referencia": "7030 - PDF - PIANO - James Bastien - PIANO BASICO DE BASTIEN - NIVEL 4",
+   "titulo": "7030 - PDF - PIANO - James Bastien - PIANO BASICO DE BASTIEN - NIVEL 4",
+   "quantidade": 24
+  },
+  {
+   "id": "7130-pdf",
+   "numero": 7130,
+   "tipo": "pdf",
+   "referencia": "7130 - PDF – PIANO – Keith Snell - Essential Piano Repertoire - Preparatory Level",
+   "titulo": "7130 - PDF – PIANO – Keith Snell - Essential Piano Repertoire - Preparatory Level",
+   "quantidade": 18
+  },
+  {
+   "id": "7333-pdf",
+   "numero": 7333,
+   "tipo": "pdf",
+   "referencia": "7333 - PDF - VIOLÃO - ABRSM - Guitar exam pieces 2019 - grade 1",
+   "titulo": "7333 - PDF - VIOLÃO - ABRSM - Guitar exam pieces 2019 - grade 1",
+   "quantidade": 9
+  },
+  {
+   "id": "7363-pdf",
+   "numero": 7363,
+   "tipo": "pdf",
+   "referencia": "7363 - PDF - PIANO - James Bastien - Piano Basics Performance - Level 4",
+   "titulo": "7363 - PDF - PIANO - James Bastien - Piano Basics Performance - Level 4",
+   "quantidade": 18
+  },
+  {
+   "id": "7369-piano",
+   "numero": 7369,
+   "tipo": "piano",
+   "referencia": "7369 - PIANO - John Thompson - Modern Course For Piano - 2",
+   "titulo": "7369 - PIANO - John Thompson - Modern Course For Piano - 2",
+   "quantidade": 50
+  },
+  {
+   "id": "8266-pdf",
+   "numero": 8266,
+   "tipo": "pdf",
+   "referencia": "8266 - PDF - VIOLÃO - Delcamp_volume_D02_classical_guitar",
+   "titulo": "8266 - PDF - VIOLÃO - Delcamp_volume_D02_classical_guitar",
+   "quantidade": 60
+  },
+  {
+   "id": "1-transcription-arrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "1 Transcription, arrangement, chords:Mike Long",
+   "titulo": "1 Transcription, arrangement, chords:Mike Long",
+   "quantidade": 5
+  },
+  {
+   "id": "1-transcription-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "1 Transcription, chords:Mike Long",
+   "titulo": "1 Transcription, chords:Mike Long",
+   "quantidade": 2,
+   "referencias": [
+    "1 Transcription, chords:Mike Long",
+    "1 Transcription:? :chords:Mike Long"
+   ]
+  },
+  {
+   "id": "1-transcription-mike-long-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "1 Transcription:Mike Long?, Chords:Mike Long",
+   "titulo": "1 Transcription:Mike Long?, Chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "1-transcription-mike-long-the-pubscouts-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "1 Transcription:Mike Long & the Pubscouts, Chords:Mike Long",
+   "titulo": "1 Transcription:Mike Long & the Pubscouts, Chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "1-transcription-slight-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "1 Transcription, slight arr., chords:Mike Long",
+   "titulo": "1 Transcription, slight arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "1-transcription-trish-o-neill-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "1 Transcription:Trish O'Neill, minor arr., chords:Mike Long",
+   "titulo": "1 Transcription:Trish O'Neill, minor arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "albertino-moura",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Albertino Moura",
+   "titulo": "Albertino Moura",
+   "quantidade": 4
+  },
+  {
+   "id": "albertinomoura",
+   "numero": null,
+   "tipo": null,
+   "referencia": "AlbertinoMoura",
+   "titulo": "AlbertinoMoura",
+   "quantidade": 1
+  },
+  {
+   "id": "b-music-from-ireland-vol-3",
+   "numero": null,
+   "tipo": null,
+   "referencia": "B:Music from Ireland Vol. 3",
+   "titulo": "B:Music from Ireland Vol. 3",
+   "quantidade": 1
+  },
+  {
+   "id": "coleccion-de-abcs-de-la-taberna-g",
+   "numero": null,
+   "tipo": null,
+   "referencia": "- Colección de ABCs de  la Taberna - g",
+   "titulo": "- Colección de ABCs de  la Taberna - g",
+   "quantidade": 1
+  },
+  {
+   "id": "composicao-albertino-grupo-3-02-09-24",
+   "numero": null,
+   "tipo": null,
+   "referencia": "composição Albertino - Grupo 3 - 02/09/24",
+   "titulo": "composição Albertino - Grupo 3 - 02/09/24",
+   "quantidade": 1
+  },
+  {
+   "id": "f",
+   "numero": null,
+   "tipo": null,
+   "referencia": "F",
+   "titulo": "F",
+   "quantidade": 1
+  },
+  {
+   "id": "gervasio",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Gervásio",
+   "titulo": "Gervásio",
+   "quantidade": 1
+  },
+  {
+   "id": "hinario-adventista",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Hinário Adventista",
+   "titulo": "Hinário Adventista",
+   "quantidade": 1
+  },
+  {
+   "id": "https-musescore-com-user-385716-scores-5961776",
+   "numero": null,
+   "tipo": null,
+   "referencia": "https://musescore.com/user/385716/scores/5961776",
+   "titulo": "https://musescore.com/user/385716/scores/5961776",
+   "quantidade": 36
+  },
+  {
+   "id": "my-slight-variation-mdl",
+   "numero": null,
+   "tipo": null,
+   "referencia": "My slight variation, mdl",
+   "titulo": "My slight variation, mdl",
+   "quantidade": 1
+  },
+  {
+   "id": "outros",
+   "numero": null,
+   "tipo": null,
+   "referencia": "outros",
+   "titulo": "outros",
+   "quantidade": 5
+  },
+  {
+   "id": "repertorio-ibea",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Repertório - IBEA",
+   "titulo": "Repertório - IBEA",
+   "quantidade": 1
+  },
+  {
+   "id": "retranscription-arrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "ReTranscription, arrangement, chords:Mike Long",
+   "titulo": "ReTranscription, arrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "songbook-caetano-veloso-vol1",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Songbook Caetano Veloso Vol1",
+   "titulo": "Songbook Caetano Veloso Vol1",
+   "quantidade": 1
+  },
+  {
+   "id": "this-abc-transcription-is-for-personal-use-only",
+   "numero": null,
+   "tipo": null,
+   "referencia": "This abc transcription is for personal use only,",
+   "titulo": "This abc transcription is for personal use only,",
+   "quantidade": 1
+  },
+  {
+   "id": "transcribed-by-bob-safranek",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcribed by Bob Safranek",
+   "titulo": "Transcribed by Bob Safranek",
+   "quantidade": 1
+  },
+  {
+   "id": "transcribed-by-tom-keays-htkeays-mailbox-syr-edu",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcribed by Tom Keays (htkeays@mailbox.syr.edu)",
+   "titulo": "Transcribed by Tom Keays (htkeays@mailbox.syr.edu)",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-a-lee-worman-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:A.LEE WORMAN, chords:Mike Long",
+   "titulo": "Transcription:A.LEE WORMAN, chords:Mike Long",
+   "quantidade": 2,
+   "referencias": [
+    "Transcription:A.LEE WORMAN, chords:Mike Long",
+    "Transcription:A. LEE WORMAN, chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-alan-ng-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Alan Ng, chords:Mike Long",
+   "titulo": "Transcription:Alan Ng, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, Arr., chords:Mike Long",
+   "titulo": "Transcription, Arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-arrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, arrangement, chords:Mike Long",
+   "titulo": "Transcription, arrangement, chords:Mike Long",
+   "quantidade": 131,
+   "referencias": [
+    "Transcription, arrangement, chords:Mike Long",
+    "Transcription, arrangement(?), chords:Mike Long",
+    "Transcription,arrangement, chords:Mike Long",
+    "Transcription, arrangement, chords: Mike Long",
+    "Transcription, arrangement (?), chords:Mike Long",
+    "Transcription (?), arrangement (?), chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-bernie-stocks-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Bernie Stocks, chords:Mike Long",
+   "titulo": "Transcription:Bernie Stocks, chords:Mike Long",
+   "quantidade": 3
+  },
+  {
+   "id": "transcription-bernie-stocks-slight-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Bernie Stocks?,slight arr.,  chords:Mike Long",
+   "titulo": "Transcription:Bernie Stocks?,slight arr.,  chords:Mike Long",
+   "quantidade": 2,
+   "referencias": [
+    "Transcription:Bernie Stocks?,slight arr.,  chords:Mike Long",
+    "Transcription:Bernie Stocks, slight arr., chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-bob-safranek-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Bob Safranek, arr.,chords:Mike Long",
+   "titulo": "Transcription:Bob Safranek, arr.,chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-bob-safranek-arrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Bob Safranek, arrangement, chords:Mike Long",
+   "titulo": "Transcription:Bob Safranek, arrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-bob-safranek-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Bob Safranek, chords:Mike Long",
+   "titulo": "Transcription:Bob Safranek, chords:Mike Long",
+   "quantidade": 17,
+   "referencias": [
+    "Transcription:Bob Safranek, chords:Mike Long",
+    "Transcription:Bob Safranek, Chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-bob-safranek-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Bob Safranek, minor arr., chords:Mike Long",
+   "titulo": "Transcription:Bob Safranek, minor arr., chords:Mike Long",
+   "quantidade": 4,
+   "referencias": [
+    "Transcription:Bob Safranek, minor arr., chords:Mike Long",
+    "Transcription:Bob Safranek, Minor arr., chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-bob-safranek-slight-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Bob Safranek, slight arr., chords:Mike Long",
+   "titulo": "Transcription:Bob Safranek, slight arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, chords:Mike Long",
+   "titulo": "Transcription, chords:Mike Long",
+   "quantidade": 243,
+   "referencias": [
+    "Transcription, chords:Mike Long",
+    "Transcription:??, chords:Mike Long",
+    "Transcription:???, chords:Mike Long",
+    "Transcription:?, chords:Mike Long",
+    "Transcription:?, Chords:Mike Long",
+    "Transcription, chords: Mike Long",
+    "Transcription:? , Chords:Mike Long",
+    "Transcription,chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-corrections-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:??, corrections, chords:Mike Long",
+   "titulo": "Transcription:??, corrections, chords:Mike Long",
+   "quantidade": 2,
+   "referencias": [
+    "Transcription:??, corrections, chords:Mike Long",
+    "Transcription, corrections,chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-corrections-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, corrections, minor arr., chords:Mike Long",
+   "titulo": "Transcription, corrections, minor arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-dan-g-petersen-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Dan G. Petersen, chords:Mike Long",
+   "titulo": "Transcription:Dan G. Petersen, chords:Mike Long",
+   "quantidade": 3
+  },
+  {
+   "id": "transcription-david-james-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:David James?, chords:Mike Long",
+   "titulo": "Transcription:David James?, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-denis-brooks-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Denis Brooks?, minor arr., chords:Mike Long",
+   "titulo": "Transcription:Denis Brooks?, minor arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-dwight-muller-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Dwight Muller,chords:Mike Long",
+   "titulo": "Transcription:Dwight Muller,chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-han-speek-arrangement-conor-keane-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription: Han Speek(?), arrangement:Conor Keane, chords:Mike Long",
+   "titulo": "Transcription: Han Speek(?), arrangement:Conor Keane, chords:Mike Long",
+   "quantidade": 2,
+   "referencias": [
+    "Transcription: Han Speek(?), arrangement:Conor Keane, chords:Mike Long",
+    "Transcription:Han Speek(?), arrangement:Conor Keane, chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-henrik-norbeck-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Henrik Norbeck(?), Arr., chords:Mike Long",
+   "titulo": "Transcription:Henrik Norbeck(?), Arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-henrik-norbeck-arrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Henrik Norbeck(?), arrangement, chords:Mike Long",
+   "titulo": "Transcription:Henrik Norbeck(?), arrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-henrik-norbeck-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Henrik Norbeck(?), chords:Mike Long",
+   "titulo": "Transcription:Henrik Norbeck(?), chords:Mike Long",
+   "quantidade": 13,
+   "referencias": [
+    "Transcription:Henrik Norbeck(?), chords:Mike Long",
+    "Transcription:Henrik Norbeck?, chords:Mike Long",
+    "Transcription: Henrik Norbeck, chords:Mike Long",
+    "Transcription:Henrik Norbeck, chords:Mike Long",
+    "Transcription: henrik.norbeck, chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-henrik-norbeck-major-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Henrik Norbeck(?), major rearrangement, chords:Mike Long",
+   "titulo": "Transcription:Henrik Norbeck(?), major rearrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-henrik-norbeck-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription: Henrik Norbeck, minor arr., chords:Mike Long",
+   "titulo": "Transcription: Henrik Norbeck, minor arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-henrik-norbeck-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Henrik Norbeck, rearrangement, Chords:Mike Long",
+   "titulo": "Transcription:Henrik Norbeck, rearrangement, Chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-henrik-norbeck-slight-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Henrik Norbeck?, slight arr., chords:Mike Long",
+   "titulo": "Transcription:Henrik Norbeck?, slight arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-henrik-norbeck-slight-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Henrik Norbeck (?),slight rearrangement, chords:Mike Long",
+   "titulo": "Transcription:Henrik Norbeck (?),slight rearrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-hester-meadowes-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Hester Meadowes(?),chords:Mike Long",
+   "titulo": "Transcription:Hester Meadowes(?),chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-j-walsh-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:J. Walsh,chords:Mike Long",
+   "titulo": "Transcription:J. Walsh,chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-jerome-colburn-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Jerome Colburn, chords:Mike Long",
+   "titulo": "Transcription:Jerome Colburn, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-john-b-walsh-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:John B. Walsh, arr., chords:Mike Long",
+   "titulo": "Transcription:John B. Walsh, arr., chords:Mike Long",
+   "quantidade": 2,
+   "referencias": [
+    "Transcription:John B. Walsh, arr., chords:Mike Long",
+    "Transcription:John B. Walsh, arr. chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-john-b-walsh-arrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:John B. Walsh, arrangement, chords:Mike Long",
+   "titulo": "Transcription:John B. Walsh, arrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-john-b-walsh-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:John B. Walsh, chords:Mike Long",
+   "titulo": "Transcription:John B. Walsh, chords:Mike Long",
+   "quantidade": 7,
+   "referencias": [
+    "Transcription:John B. Walsh, chords:Mike Long",
+    "Transcription:John B. Walsh, Chords:Mike Long",
+    "Transcription:John B. Walsh ?,chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-john-b-walsh-slight-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:John B. Walsh, slight arr., chords:Mike Long",
+   "titulo": "Transcription:John B. Walsh, slight arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-john-b-walsh-slight-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:John B. Walsh, slight rearrangement, chords:Mike Long",
+   "titulo": "Transcription:John B. Walsh, slight rearrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-john-chambers-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:John Chambers?, chords:Mike Long",
+   "titulo": "Transcription:John Chambers?, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-jorgen-fischer-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Jorgen Fischer(?), chords:Mike Long",
+   "titulo": "Transcription:Jorgen Fischer(?), chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-juergen-gier-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Juergen.Gier,chords:Mike Long",
+   "titulo": "Transcription:Juergen.Gier,chords:Mike Long",
+   "quantidade": 2,
+   "referencias": [
+    "Transcription:Juergen.Gier,chords:Mike Long",
+    "Transcription:Juergen Gier ?, chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-lorna-laverne-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Lorna LaVerne?, chords:Mike Long",
+   "titulo": "Transcription:Lorna LaVerne?, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-m-euritt-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:m euritt, minor arr., chords:Mike Long",
+   "titulo": "Transcription:m euritt, minor arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-mark-boronkay-mike-long-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Mark Boronkay, Mike Long, Chords:Mike Long",
+   "titulo": "Transcription:Mark Boronkay, Mike Long, Chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription: Mike Long",
+   "titulo": "Transcription: Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-mike-long-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:?? & Mike Long, chords:Mike Long",
+   "titulo": "Transcription:?? & Mike Long, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-mike-long-chords-the-portland-collection",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Mike Long , chords:The Portland Collection",
+   "titulo": "Transcription:Mike Long , chords:The Portland Collection",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, minor arr., chords:Mike Long",
+   "titulo": "Transcription, minor arr., chords:Mike Long",
+   "quantidade": 30,
+   "referencias": [
+    "Transcription, minor arr., chords:Mike Long",
+    "Transcription:?, minor arr., chords:Mike Long",
+    "Transcription:??, minor arr., chords:Mike Long",
+    "Transcription, minor arr.,chords:Mike Long",
+    "Transcription:?, Minor arr., chords:Mike Long",
+    "Transcription, minor arr.,chords: Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-modifications-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, modifications, chords:Mike Long",
+   "titulo": "Transcription, modifications, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-n-ishii-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:N. Ishii, chords:Mike Long",
+   "titulo": "Transcription:N. Ishii, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-nick-terhorst-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Nick Terhorst, chords:Mike Long",
+   "titulo": "Transcription:Nick Terhorst, chords:Mike Long",
+   "quantidade": 3
+  },
+  {
+   "id": "transcription-norbeck-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Norbeck?, minor arr., chords:Mike Long",
+   "titulo": "Transcription:Norbeck?, minor arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-paul-stewart-cranford-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Paul Stewart Cranford, chords:Mike Long",
+   "titulo": "Transcription:Paul Stewart Cranford, chords:Mike Long",
+   "quantidade": 3
+  },
+  {
+   "id": "transcription-philippe-varlet-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Philippe Varlet?, chords:Mike Long",
+   "titulo": "Transcription:Philippe Varlet?, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, rearrangement, chords:Mike Long",
+   "titulo": "Transcription, rearrangement, chords:Mike Long",
+   "quantidade": 5,
+   "referencias": [
+    "Transcription, rearrangement, chords:Mike Long",
+    "Transcription:??, rearrangement, chords:Mike Long",
+    "Transcription:rearrangement, chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-richard-robinson-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Richard Robinson(?), Chords:Mike Long",
+   "titulo": "Transcription:Richard Robinson(?), Chords:Mike Long",
+   "quantidade": 18,
+   "referencias": [
+    "Transcription:Richard Robinson(?), Chords:Mike Long",
+    "Transcription:Richard Robinson?,chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-richard-robinson-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Richard Robinson(?),rearrangement, chords:Mike Long",
+   "titulo": "Transcription:Richard Robinson(?),rearrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-robert-thorpe-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Robert Thorpe, chords:Mike Long",
+   "titulo": "Transcription:Robert Thorpe, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-simplification-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, simplification, chords:Mike Long",
+   "titulo": "Transcription, simplification, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-slight-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, slight arr., chords:Mike Long",
+   "titulo": "Transcription, slight arr., chords:Mike Long",
+   "quantidade": 12,
+   "referencias": [
+    "Transcription, slight arr., chords:Mike Long",
+    "Transcription, Slight arr., chords:Mike Long",
+    "Transcription, slight arr. chords:Mike Long",
+    "Transcription:??, slight arr., chords:Mike Long",
+    "Transcription, slight arr., chords: Mike Long",
+    "Transcription:?, slight arr., Chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-slight-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, slight rearrangement, chords:Mike Long",
+   "titulo": "Transcription, slight rearrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-stephen-foy-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Stephen Foy, chords:Mike Long",
+   "titulo": "Transcription:Stephen Foy, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-tildes-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription, tildes, chords:Mike Long",
+   "titulo": "Transcription, tildes, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-tom-keays-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Tom Keays, minor arr., chords:Mike Long",
+   "titulo": "Transcription:Tom Keays, minor arr., chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-tommy-mccarthy-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Tommy McCarthy ?, chords:Mike Long",
+   "titulo": "Transcription:Tommy McCarthy ?, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-trish-o-nei-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Trish O'Nei, chords:Mike Long",
+   "titulo": "Transcription:Trish O'Nei, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-trish-o-neil-arrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Trish O'Neil, arrangement, chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neil, arrangement, chords:Mike Long",
+   "quantidade": 5,
+   "referencias": [
+    "Transcription:Trish O'Neil, arrangement, chords:Mike Long",
+    "Transcription:Trish O'Neil,arrangement, chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-trish-o-neil-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Trish O'Neil, chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neil, chords:Mike Long",
+   "quantidade": 15,
+   "referencias": [
+    "Transcription:Trish O'Neil, chords:Mike Long",
+    "Transcription:Trish O'Neil, Chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-trish-o-neil-mike-long-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Trish O'Neil & Mike Long, Chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neil & Mike Long, Chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-trish-o-neil-minor-arr-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Trish O'Neil, minor arr., chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neil, minor arr., chords:Mike Long",
+   "quantidade": 9,
+   "referencias": [
+    "Transcription:Trish O'Neil, minor arr., chords:Mike Long",
+    "Transcription:Trish O'Neil, minor arr.,chords:Mike Long",
+    "Transcription:Trish O'Neil, minor arr.(?), chords:Mike Long"
+   ]
+  },
+  {
+   "id": "transcription-trish-o-neil-rearrangement-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Trish O'Neil, rearrangement, chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neil, rearrangement, chords:Mike Long",
+   "quantidade": 1
+  },
+  {
+   "id": "transcription-trish-o-neill-chords-mike-long",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription:Trish O'Neill, chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neill, chords:Mike Long",
+   "quantidade": 2
+  },
+  {
+   "id": "transcription-wm-aug-1997-from-a-sheet-from-sandy-s-old-book",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Transcription: WM Aug 1997 from a sheet from Sandy's old book",
+   "titulo": "Transcription: WM Aug 1997 from a sheet from Sandy's old book",
+   "quantidade": 1
+  },
+  {
+   "id": "web",
+   "numero": null,
+   "tipo": null,
+   "referencia": "web",
+   "titulo": "web",
+   "quantidade": 1
+  }
+ ]
 }
