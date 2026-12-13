@@ -69,6 +69,7 @@ small{color:#5c5478}
     <p class="meta" id="alunoProxima"></p>
 
     <h3>Repertório</h3>
+    <div id="filtroSituacao" style="margin:0 0 10px"></div>
     <div class="rolagem"><table>
       <thead><tr><th>Nº</th><th>Música</th><th>Modalidade · Dificuldade</th><th>Situação</th><th>Data / observação</th><th>Ações</th></tr></thead>
       <tbody id="corpoRepertorio"></tbody>
@@ -141,7 +142,7 @@ let indice = new Map(), modalidades = new Map(), dificuldades = new Map();
 let dados = { alunos: [] };            // {id,nome,instrumento,turma,repertorio:[{numero,situacao,data,obs}]}
 let alunoAtualId = null, editandoId = null, previaNums = [];
 let fbDoc = null, fbOk = false, salvando = null;
-let bibliotecaPronta = null, livrosDisponiveis = [];
+let bibliotecaPronta = null, livrosDisponiveis = [], filtroSituacao = 'todas';
 
 function status(msg, tipo='info'){ const el=$('status'); el.className='aviso '+tipo; el.textContent=msg; }
 function alunoAtual(){ return dados.alunos.find(a=>a.id===alunoAtualId) || null; }
@@ -352,7 +353,14 @@ function renderAluno(){
   $('alunoBarra').style.width = p.pct+'%';
   $('alunoProxima').textContent = p.proxima ? `Próxima música: nº ${p.proxima.numero} — ${infoMusica(p.proxima.numero)||''}` : (p.total?'Repertório todo concluído. 🎉':'');
   $('repertorioVazio').classList.toggle('oculto', p.total>0);
-  $('corpoRepertorio').innerHTML = a.repertorio.map((r,i)=>`<tr>
+  const cont = {todas:a.repertorio.length, concluida:0, estudar:0, estudando:0};
+  a.repertorio.forEach(r=>{ if(cont[r.situacao]!=null) cont[r.situacao]++; });
+  const rotulos = [['todas','Todas'],['concluida','Concluída'],['estudar','Para estudar'],['estudando','Estudando']];
+  $('filtroSituacao').innerHTML = rotulos.map(([v,rot])=>
+    `<button class="peq ${filtroSituacao===v?'':'sec'}" data-filtro="${v}" style="margin:0 6px 6px 0">${rot} (${cont[v]})</button>`).join('');
+  $('filtroSituacao').querySelectorAll('[data-filtro]').forEach(b=>b.onclick=()=>{ filtroSituacao=b.dataset.filtro; renderAluno(); });
+  const visiveis = a.repertorio.map((r,i)=>({r,i})).filter(x=>filtroSituacao==='todas' || x.r.situacao===filtroSituacao);
+  $('corpoRepertorio').innerHTML = (visiveis.length ? visiveis.map(({r,i})=>`<tr>
     <td><strong>${r.numero}</strong></td>
     <td>${esc(infoMusica(r.numero)||'(título não encontrado)')}</td>
     <td class="meta">${esc(metaMusica(r.numero))}</td>
@@ -370,7 +378,7 @@ function renderAluno(){
       <button class="peq sec" data-mover="${i}:-1" ${i===0?'disabled':''}>↑</button>
       <button class="peq sec" data-mover="${i}:1" ${i===a.repertorio.length-1?'disabled':''}>↓</button>
       <button class="peq perigo" data-tirar="${i}">Tirar</button>
-    </div></td></tr>`).join('');
+    </div></td></tr>`).join('') : `<tr><td colspan="6" class="meta">Nenhuma música nesta situação.</td></tr>`);
   const corpo = $('corpoRepertorio');
   corpo.querySelectorAll('[data-sit]').forEach(b=>b.onclick=()=>{
     const [i,s] = b.dataset.sit.split(':'); const r = a.repertorio[+i];
