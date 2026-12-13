@@ -111,17 +111,17 @@ small{color:#5c5478}
 
   <section class="card">
     <h2>☁ Salvar na planilha Google</h2>
-    <p class="meta">Os dados ficam na planilha <a href="https://docs.google.com/spreadsheets/d/1xm-BpvAomCBI4Iyjqwn0fy9Ifv248CxMl36mCLR7LLE/edit" target="_blank" rel="noopener"><strong>Alunos - Acompanhamento</strong></a> e também neste aparelho. Cole uma vez o endereço do aplicativo da Web e a chave; depois cada alteração salva automaticamente.</p>
-    <div id="statusNuvem" class="aviso info">Planilha ainda não ligada neste aparelho: por enquanto os dados ficam só aqui. Exporte o backup para não perder nada.</div>
+    <p class="meta">Os dados ficam na planilha <a href="https://docs.google.com/spreadsheets/d/1xm-BpvAomCBI4Iyjqwn0fy9Ifv248CxMl36mCLR7LLE/edit" target="_blank" rel="noopener"><strong>Alunos - Acompanhamento</strong></a> e também neste aparelho. O endereço já vem pronto na página: em cada aparelho novo, digite só a chave uma vez e toque em “Ligar e carregar da planilha”; depois cada alteração salva automaticamente.</p>
+    <div id="statusNuvem" class="aviso info">Neste aparelho falta só a chave: digite a chave da planilha e toque em “Ligar e carregar da planilha”. O endereço já vem pronto.</div>
     <div class="linha">
-      <div style="flex:2"><label for="planilhaUrl">Endereço do aplicativo da Web (/exec)</label><input id="planilhaUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
+      <div style="flex:2"><label for="planilhaUrl">Endereço do aplicativo da Web (já vem pronto)</label><input id="planilhaUrl" value="https://script.google.com/macros/s/AKfycbyg1-uBx0hvpY0I7LIog80pObRR2bdf_SXDSXqAanirZQq_ldcjrx2vQ5ol3DM4Gbpq/exec" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
       <div><label for="planilhaChave">Chave do aplicativo</label><input id="planilhaChave" type="password" placeholder="A mesma chave da planilha" autocomplete="off"></div>
     </div>
     <div class="linha" style="margin-top:10px">
       <div class="fixo"><button id="btnLigarPlanilha">Ligar e carregar da planilha</button></div>
       <div class="fixo"><button class="sec" id="btnSalvarPlanilha">Salvar agora na planilha</button></div>
     </div>
-    <p class="meta">Primeira vez: na planilha, Extensões → Apps Script, cole o código de <strong>automacao/alunos-planilha.gs</strong>, configure a chave pelo menu Alunos, implante como aplicativo da Web (executar como você, acesso “Qualquer pessoa”) e cole aqui o endereço e a chave.</p>
+    <p class="meta">A chave é a mesma criada na planilha pelo menu Alunos e fica guardada só neste aparelho — ela não está na página. O endereço acima só muda se o aplicativo da Web for reimplantado um dia; nesse caso, cole o endereço novo aqui.</p>
   </section>
 
   <section class="card">
@@ -185,10 +185,13 @@ async function carregarBiblioteca(){
 const LS = 'biblioteca-abc:alunos:v1';
 const LS_URL = 'biblioteca-abc:alunos:planilha-url';
 const LS_CHAVE = 'biblioteca-abc:alunos:planilha-chave';
+/* Endereço do aplicativo da Web já implantado na planilha "Alunos - Acompanhamento":
+   vem pronto na página; só a chave é digitada, uma vez por aparelho. */
+const URL_PLANILHA_PADRAO = 'https://script.google.com/macros/s/AKfycbyg1-uBx0hvpY0I7LIog80pObRR2bdf_SXDSXqAanirZQq_ldcjrx2vQ5ol3DM4Gbpq/exec';
 function salvarLocal(){ try{ localStorage.setItem(LS, JSON.stringify(dados)); }catch(e){} }
 function lerLocal(){ try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && Array.isArray(d.alunos)) return d; }catch(e){} return null; }
 function cfgPlanilha(){
-  return { url:(localStorage.getItem(LS_URL)||'').trim(), chave:(localStorage.getItem(LS_CHAVE)||'').trim() };
+  return { url:(localStorage.getItem(LS_URL)||'').trim() || URL_PLANILHA_PADRAO, chave:(localStorage.getItem(LS_CHAVE)||'').trim() };
 }
 function statusNuvem(msg, tipo='info'){ const el=$('statusNuvem'); if(el){ el.className='aviso '+tipo; el.textContent=msg; } }
 function horaAgora(){ return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
