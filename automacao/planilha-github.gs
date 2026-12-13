@@ -31,6 +31,7 @@ function onOpen() {
     .addItem('Sincronizar linha atual com o GitHub', 'sincronizarLinhaAtualGitHub')
     .addItem('Baixar linha atual do GitHub para a planilha', 'baixarLinhaAtualGitHub')
     .addItem('Configurar token do GitHub', 'configurarTokenGitHub')
+    .addItem('Configurar chave do aplicativo', 'configurarChaveAplicativo')
     .addItem('Instalar gatilho automático', 'instalarGatilhoGitHub')
     .addToUi();
 }
@@ -221,4 +222,72 @@ function baixarLinhaAtualGitHub() {
   aba.getRange(linha, GHABC_COLUNA_LINK).setValue(urlDoArquivoGitHub(caminho));
   aba.getRange(linha, GHABC_COLUNA_LINK).setNote(null);
   ui.alert('Linha ' + linha + ' atualizada a partir de ' + caminho + '.');
+}
+
+/* ===== Aplicativo Biblioteca ABC -> coluna H (salvar nos dois) =====
+ * O botão "Salvar GitHub + planilha" do aplicativo envia {linha, abc,
+ * chave} para cá. A chave fica nas propriedades do script (menu
+ * "Biblioteca ABC" > "Configurar chave do aplicativo"), nunca no código.
+ * Implantação (uma vez, pelo dono da planilha): no editor do Apps Script,
+ * Implantar > Nova implantação > Aplicativo da Web, executar como você,
+ * acesso "Qualquer pessoa". Cole o endereço /exec e a mesma chave no
+ * aplicativo (botão GitHub), uma vez, em cada aparelho.
+ */
+const GHABC_PLANILHA_ID = '1znn4G-Nogi4Ff8gefTWvTpltivVuZv1y22ETHkOL95U';
+
+function configurarChaveAplicativo() {
+  const ui = SpreadsheetApp.getUi();
+  const resposta = ui.prompt(
+    'Chave do aplicativo',
+    'Crie uma chave longa e difícil de adivinhar (ex.: 20+ caracteres ' +
+    'misturando letras e números). Ela autoriza o aplicativo Biblioteca ' +
+    'ABC a gravar na coluna H. Cole a mesma chave no aplicativo.',
+    ui.ButtonSet.OK_CANCEL
+  );
+  if (resposta.getSelectedButton() !== ui.Button.OK) return;
+  const chave = resposta.getResponseText().trim();
+  if (chave.length < 12) {
+    ui.alert('Chave curta demais (mínimo 12 caracteres); nada foi salvo.');
+    return;
+  }
+  PropertiesService.getScriptProperties().setProperty('PLANILHA_CHAVE', chave);
+  ui.alert('Chave salva. Agora implante como Aplicativo da Web e cole o ' +
+    'endereço e esta chave no aplicativo Biblioteca ABC (botão GitHub).');
+}
+
+function doPost(e) {
+  const responder = obj => ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+  try {
+    const dados = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const chaveCerta = PropertiesService.getScriptProperties()
+      .getProperty('PLANILHA_CHAVE');
+    if (!chaveCerta || !dados.chave || String(dados.chave) !== chaveCerta) {
+      return responder({ ok: false, erro: 'chave inválida ou não configurada' });
+    }
+    const linha = Number(dados.linha);
+    const abc = String(dados.abc || '').trim();
+    if (!Number.isInteger(linha) || linha < 2) {
+      return responder({ ok: false, erro: 'linha inválida' });
+    }
+    if (!abc) return responder({ ok: false, erro: 'ABC vazio' });
+
+    const trava = LockService.getScriptLock();
+    trava.waitLock(20000);
+    try {
+      const planilha = SpreadsheetApp.getActiveSpreadsheet() ||
+        SpreadsheetApp.openById(GHABC_PLANILHA_ID);
+      const aba = planilha.getSheetByName(GHABC_ABA);
+      aba.getRange(linha, GHABC_COLUNA_ABC).setValue(abc);
+      aba.getRange(linha, GHABC_COLUNA_LINK)
+        .setValue(urlDoArquivoGitHub('musicas/' + linha + '.abc'));
+      aba.getRange(linha, GHABC_COLUNA_LINK).setNote(null);
+    } finally {
+      trava.releaseLock();
+    }
+    return responder({ ok: true, linha: linha });
+  } catch (err) {
+    return responder({ ok: false, erro: String(err && err.message || err) });
+  }
 }

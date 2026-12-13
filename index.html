@@ -1554,7 +1554,7 @@
       <span id="abcModalMetaStatus" style="margin-right:auto;font-size:12px;color:#46584f;">Compassos: 0 · Alterações não salvas</span>
 
 
-      <button id="abcModalSaveGitHubBtn" type="button" title="Salvar esta música direto no GitHub (musicas/&lt;número&gt;.abc)" style="background:#176b43;color:#fff;border-color:#176b43;font-weight:600;">Salvar no GitHub</button>
+      <button id="abcModalSaveGitHubBtn" type="button" title="Salvar esta música no GitHub (musicas/&lt;número&gt;.abc) e na coluna H da planilha" style="background:#176b43;color:#fff;border-color:#176b43;font-weight:600;">Salvar GitHub + planilha</button>
       <button id="abcModalAddTuneBtn" type="button">Add Tune</button>
       <button id="abcModalPrevBtn" type="button">Anterior</button>
       <button id="abcModalNextBtn" type="button">Próximo</button>
@@ -1659,6 +1659,14 @@
       <button id="ghFetchBtn" type="button">Buscar do GitHub</button>
       <button id="ghRenameBtn" type="button">Renomear</button>
       <button id="ghDeleteBtn" type="button">Excluir</button>
+    </div>
+    <div style="margin-top:14px;border-top:1px solid #d7e0d9;padding-top:10px;">
+      <div style="font-weight:650;margin-bottom:6px;">Planilha (coluna H)</div>
+      <label for="planilhaUrl">Endereço do aplicativo da Web (Apps Script)</label>
+      <input id="planilhaUrl" type="text" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" style="margin-bottom:8px;">
+      <label for="planilhaChave">Chave do aplicativo</label>
+      <input id="planilhaChave" type="password" placeholder="a mesma chave da planilha" autocomplete="off">
+      <div class="lessonHint">Com endereço e chave, o botão de salvar grava no GitHub <b>e</b> na coluna H da planilha. Ficam salvos só neste navegador.</div>
     </div>
     <div class="lessonCloseRow"><button id="ghCloseBtn" type="button">Fechar</button></div>
     <div id="ghStatus" class="lessonHint" style="text-align:center;margin-top:8px;"></div>
@@ -4752,12 +4760,54 @@ function ghCurrentPath() {
 function ghLoadConfig() {
   GH.token = localStorage.getItem('gh_token') || '';
   $gh('ghToken').value = GH.token;
+  const pc = planilhaConfig();
+  if ($gh('planilhaUrl')) $gh('planilhaUrl').value = pc.url;
+  if ($gh('planilhaChave')) $gh('planilhaChave').value = pc.chave;
   ghShowTarget();
 }
 
 function ghSaveConfig() {
-  GH.token = $gh('ghToken').value.trim();
-  localStorage.setItem('gh_token', GH.token);
+  const digitado = $gh('ghToken').value.trim();
+  if (digitado) GH.token = digitado;
+  if (GH.token) localStorage.setItem('gh_token', GH.token);
+  planilhaSalvarConfigDoModal();
+}
+
+const PLANILHA_URL_KEY = 'biblioteca-abc:planilha-url';
+const PLANILHA_CHAVE_KEY = 'biblioteca-abc:planilha-chave';
+
+function planilhaConfig() {
+  return {
+    url: (localStorage.getItem(PLANILHA_URL_KEY) || '').trim(),
+    chave: (localStorage.getItem(PLANILHA_CHAVE_KEY) || '').trim()
+  };
+}
+
+function planilhaSalvarConfigDoModal() {
+  const url = $gh('planilhaUrl')?.value.trim() || '';
+  const chave = $gh('planilhaChave')?.value.trim() || '';
+  if (url) localStorage.setItem(PLANILHA_URL_KEY, url);
+  if (chave) localStorage.setItem(PLANILHA_CHAVE_KEY, chave);
+}
+
+/* Grava o ABC na coluna H via aplicativo da Web do Apps Script.
+   Devolve {ok} ou {ok:false, motivo}; nunca lança. */
+async function salvarNaPlanilha(linha, content) {
+  const { url, chave } = planilhaConfig();
+  if (!url || !chave) return { ok: false, motivo: 'nao-configurada' };
+  if (!/^\d+$/.test(String(linha || ''))) return { ok: false, motivo: 'sem-numero' };
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ linha: Number(linha), abc: content, chave })
+    });
+    const j = await r.json().catch(() => null);
+    if (j && j.ok) return { ok: true };
+    return { ok: false, motivo: (j && j.erro) || ('resposta ' + r.status) };
+  } catch (e) {
+    return { ok: false, motivo: e.message || String(e) };
+  }
 }
 
 function ghCurrentABC() {
@@ -4824,7 +4874,11 @@ async function ghDoSave() {
     if (!(await ghConfirmOverwrite(p, content))) { ghStatus('Salvamento cancelado.'); return; }
     await GH.put(p, content, `Atualiza ${p} pelo aplicativo Biblioteca ABC`);
     ghLoadedContent = content;
-    ghStatus('✅ Salvo no GitHub!');
+    const linhaPlanilha = (p.match(/(\d+)\.abc$/i) || [])[1];
+    const plan = await salvarNaPlanilha(linhaPlanilha, content);
+    if (plan.ok) ghStatus('✅ Salvo no GitHub e na planilha!');
+    else if (plan.motivo === 'nao-configurada') ghStatus('✅ Salvo no GitHub! Planilha não configurada: cole endereço e chave acima.');
+    else ghStatus('✅ Salvo no GitHub! Planilha falhou: ' + plan.motivo, false);
   } catch (e) { ghStatus('❌ ' + e.message, false); }
 }
 
@@ -5219,8 +5273,8 @@ function updateABCModalStatusBar() {
   const text = $('abcModalText')?.value || '';
   const measures = countABCMeasures(text);
   const saveState = abcHasUnsavedChanges
-    ? 'Alterações não salvas no GitHub'
-    : (abcLastSavedGitHubLabel ? `Salvo no GitHub às ${abcLastSavedGitHubLabel}` : 'Sem alterações pendentes');
+    ? 'Alterações não salvas'
+    : (abcLastSavedGitHubLabel || 'Sem alterações pendentes');
 
   statusEl.textContent = `Compassos: ${measures} · ${saveState}`;
   statusEl.style.color = abcHasUnsavedChanges ? '#9a4b00' : '#176b43';
@@ -5231,9 +5285,9 @@ function markABCEditedState() {
   updateABCModalStatusBar();
 }
 
-function markABCSavedToGitHubState() {
-  const now = new Date();
-  abcLastSavedGitHubLabel = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+function markABCSavedToGitHubState(texto) {
+  const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  abcLastSavedGitHubLabel = texto || `Salvo no GitHub às ${hora}`;
   abcHasUnsavedChanges = false;
   updateABCModalStatusBar();
 }
@@ -5310,7 +5364,20 @@ async function saveCurrentTuneOrBookQuickToGitHub() {
     if (!(await ghConfirmOverwrite(path, content))) { if ($('abcModalMetaStatus')) $('abcModalMetaStatus').textContent = 'Salvamento cancelado (conflito).'; return; }
     await GH.put(path, content, `Atualiza ${path} pelo aplicativo Biblioteca ABC`);
     ghLoadedContent = content;
-    markABCSavedToGitHubState();
+    const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    const linhaPlanilha = (currentFileName.match(/^(\d+)\.abc$/i) || [])[1] || ghLoadedNumber;
+    if ($('abcModalMetaStatus')) $('abcModalMetaStatus').textContent = 'Salvo no GitHub; enviando para a planilha…';
+    const plan = await salvarNaPlanilha(linhaPlanilha, content);
+    if (plan.ok) {
+      markABCSavedToGitHubState(`Salvo no GitHub e na planilha às ${hora}`);
+    } else if (plan.motivo === 'nao-configurada') {
+      markABCSavedToGitHubState(`Salvo no GitHub às ${hora} · planilha não configurada (botão GitHub: endereço + chave)`);
+    } else if (plan.motivo === 'sem-numero') {
+      markABCSavedToGitHubState(`Salvo no GitHub às ${hora} · sem número, não foi para a planilha`);
+    } else {
+      markABCSavedToGitHubState(`Salvo no GitHub às ${hora} · planilha falhou: ${plan.motivo}`);
+      if ($('abcModalMetaStatus')) $('abcModalMetaStatus').style.color = '#b00';
+    }
   } catch (err) {
     if ($('abcModalMetaStatus')) {
       $('abcModalMetaStatus').textContent = `${prevText} · Erro: ${err?.message || err}`;
