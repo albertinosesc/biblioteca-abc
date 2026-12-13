@@ -110,7 +110,22 @@ small{color:#5c5478}
   </section>
 
   <section class="card">
-    <h2>Backup e planilha</h2>
+    <h2>☁ Salvar na planilha Google</h2>
+    <p class="meta">Os dados ficam na planilha <a href="https://docs.google.com/spreadsheets/d/1xm-BpvAomCBI4Iyjqwn0fy9Ifv248CxMl36mCLR7LLE/edit" target="_blank" rel="noopener"><strong>Alunos - Acompanhamento</strong></a> e também neste aparelho. Cole uma vez o endereço do aplicativo da Web e a chave; depois cada alteração salva automaticamente.</p>
+    <div id="statusNuvem" class="aviso info">Planilha ainda não ligada neste aparelho: por enquanto os dados ficam só aqui. Exporte o backup para não perder nada.</div>
+    <div class="linha">
+      <div style="flex:2"><label for="planilhaUrl">Endereço do aplicativo da Web (/exec)</label><input id="planilhaUrl" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off"></div>
+      <div><label for="planilhaChave">Chave do aplicativo</label><input id="planilhaChave" type="password" placeholder="A mesma chave da planilha" autocomplete="off"></div>
+    </div>
+    <div class="linha" style="margin-top:10px">
+      <div class="fixo"><button id="btnLigarPlanilha">Ligar e carregar da planilha</button></div>
+      <div class="fixo"><button class="sec" id="btnSalvarPlanilha">Salvar agora na planilha</button></div>
+    </div>
+    <p class="meta">Primeira vez: na planilha, Extensões → Apps Script, cole o código de <strong>automacao/alunos-planilha.gs</strong>, configure a chave pelo menu Alunos, implante como aplicativo da Web (executar como você, acesso “Qualquer pessoa”) e cole aqui o endereço e a chave.</p>
+  </section>
+
+  <section class="card">
+    <h2>Backup</h2>
     <p class="meta">Exporte o acompanhamento para guardar ou colar na sua planilha. O backup JSON permite restaurar tudo depois.</p>
     <div class="linha">
       <div class="fixo"><button class="sec" id="btnCsv">⬇ Exportar CSV</button></div>
@@ -118,16 +133,9 @@ small{color:#5c5478}
       <div class="fixo"><label style="display:inline-block;background:#ece7f7;color:var(--roxo);font-weight:700;border-radius:10px;padding:11px 16px;cursor:pointer;min-height:46px">⬆ Importar backup<input type="file" id="arqBackup" accept=".json,application/json" class="oculto"></label></div>
     </div>
   </section>
-  <p><small>Os dados ficam guardados na nuvem (Firebase do professor) e também neste aparelho. Exporte o backup de vez em quando.</small></p>
+  <p><small>Os dados ficam guardados na planilha Google “Alunos - Acompanhamento” e também neste aparelho. Exporte o backup de vez em quando.</small></p>
 </main>
 
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
-import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js';
-import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js';
-window.__fb = { initializeApp, getFirestore, doc, getDoc, setDoc, getAuth, signInAnonymously };
-window.dispatchEvent(new Event('fb-pronto'));
-</script>
 <script>
 'use strict';
 window.addEventListener('error', e=>{ try{ const el=document.getElementById('status'); if(el){ el.className='aviso erro'; el.textContent='Algo falhou ao carregar ('+(e.message||'erro')+'). Recarregue a página; seus dados salvos não se perdem.'; } }catch(_){} });
@@ -141,7 +149,7 @@ const SIT = {estudar:'Para estudar', estudando:'Estudando', concluida:'Concluíd
 let indice = new Map(), modalidades = new Map(), dificuldades = new Map();
 let dados = { alunos: [] };            // {id,nome,instrumento,turma,repertorio:[{numero,situacao,data,obs}]}
 let alunoAtualId = null, editandoId = null, previaNums = [];
-let fbDoc = null, fbOk = false, salvando = null;
+let salvando = null, conflitoNuvem = false;
 let bibliotecaPronta = null, livrosDisponiveis = [], filtroSituacao = 'todas';
 
 function status(msg, tipo='info'){ const el=$('status'); el.className='aviso '+tipo; el.textContent=msg; }
@@ -173,40 +181,90 @@ async function carregarBiblioteca(){
   }).catch(()=>{});
 }
 
-/* ---------- persistência: Firebase + localStorage ---------- */
+/* ---------- persistência: planilha Google + localStorage ---------- */
 const LS = 'biblioteca-abc:alunos:v1';
+const LS_URL = 'biblioteca-abc:alunos:planilha-url';
+const LS_CHAVE = 'biblioteca-abc:alunos:planilha-chave';
 function salvarLocal(){ try{ localStorage.setItem(LS, JSON.stringify(dados)); }catch(e){} }
 function lerLocal(){ try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && Array.isArray(d.alunos)) return d; }catch(e){} return null; }
-async function salvar(){
-  salvarLocal();
-  if(!fbOk || !fbDoc) return;
-  clearTimeout(salvando);
-  salvando = setTimeout(async ()=>{
-    try{ await window.__fb.setDoc(fbDoc, { dados: JSON.stringify(dados), atualizadoEm: new Date().toISOString() }); }
-    catch(e){ status('Não consegui salvar na nuvem agora; ficou salvo neste aparelho. Exporte o backup por segurança.','erro'); }
-  }, 400);
+function cfgPlanilha(){
+  return { url:(localStorage.getItem(LS_URL)||'').trim(), chave:(localStorage.getItem(LS_CHAVE)||'').trim() };
 }
-async function ligarFirebase(){
-  const cfg = {apiKey: "AIzaSyCpUmcn9PCwOhEIvkbfjcn5SGjs51Vde8E",
-    authDomain: "musicatrilha-5079a.firebaseapp.com",
-    projectId: "musicatrilha-5079a",
-    storageBucket: "musicatrilha-5079a.firebasestorage.app",
-    messagingSenderId: "180424725803",
-    appId: "1:180424725803:web:90fce72d2690dcc23ee16e",
-    measurementId: "G-FGGZDJ569V"};
-  const fb = window.__fb;
-  const app = fb.initializeApp(cfg);
-  const auth = fb.getAuth(app);
-  await fb.signInAnonymously(auth);
-  const db = fb.getFirestore(app);
-  fbDoc = fb.doc(db, 'alunos', 'acompanhamento');
-  const snap = await fb.getDoc(fbDoc);
-  fbOk = true;
-  if(snap.exists() && snap.data().dados){
-    const remoto = JSON.parse(snap.data().dados);
-    if(remoto && Array.isArray(remoto.alunos)) return remoto;
+function statusNuvem(msg, tipo='info'){ const el=$('statusNuvem'); if(el){ el.className='aviso '+tipo; el.textContent=msg; } }
+function horaAgora(){ return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function estadoParaPlanilha(){
+  const copia = JSON.parse(JSON.stringify(dados));
+  for(const a of copia.alunos) for(const r of a.repertorio) r.titulo = infoMusica(r.numero) || '';
+  return copia;
+}
+async function enviarPlanilha(){
+  const {url, chave} = cfgPlanilha();
+  if(!url || !chave) throw new Error('nao-configurada');
+  const r = await fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify({chave, dados: estadoParaPlanilha()})});
+  const d = await r.json().catch(()=>null);
+  if(!d || !d.ok) throw new Error((d && d.erro) || ('HTTP '+r.status));
+  dados.atualizadoEm = d.atualizadoEm || dados.atualizadoEm;
+  salvarLocal();
+  return d;
+}
+async function salvarAgoraPlanilha(){
+  const {url, chave} = cfgPlanilha();
+  if(!url || !chave){
+    statusNuvem('Planilha ainda não ligada neste aparelho: cole o endereço do aplicativo da Web e a chave acima. Por enquanto os dados ficam só aqui — exporte o backup.','erro');
+    return false;
   }
-  return null;
+  statusNuvem('Salvando na planilha Google…');
+  try{
+    await enviarPlanilha();
+    conflitoNuvem = false;
+    statusNuvem(`Salvo na planilha Google às ${horaAgora()} — e também neste aparelho.`,'ok');
+    return true;
+  }catch(e){
+    statusNuvem('Não consegui salvar na planilha agora ('+e.message+'); ficou salvo só neste aparelho. Confira endereço/chave ou exporte o backup.','erro');
+    return false;
+  }
+}
+async function carregarPlanilha(forcar){
+  const {url, chave} = cfgPlanilha();
+  if(!url || !chave) return false;
+  statusNuvem('Carregando da planilha Google…');
+  const sep = url.includes('?') ? '&' : '?';
+  const r = await fetch(url+sep+'chave='+encodeURIComponent(chave));
+  const d = await r.json().catch(()=>null);
+  if(!d || !d.ok) throw new Error((d && d.erro) || ('HTTP '+r.status));
+  const remoto = d.dados;
+  if(!remoto || !Array.isArray(remoto.alunos)) throw new Error('resposta invalida');
+  const igual = JSON.stringify(remoto.alunos)===JSON.stringify(dados.alunos);
+  if(igual){
+    dados.atualizadoEm = remoto.atualizadoEm || dados.atualizadoEm; salvarLocal();
+    statusNuvem(`Planilha ligada: dados conferidos às ${horaAgora()}.`,'ok');
+    return true;
+  }
+  if(!remoto.alunos.length && dados.alunos.length){
+    await salvarAgoraPlanilha(); // primeira ligacao: sobe o que ja estava neste aparelho
+    return true;
+  }
+  const tRemoto = Date.parse(remoto.atualizadoEm||'') || 0;
+  const tLocal = Date.parse(dados.atualizadoEm||'') || 0;
+  if(forcar || (tRemoto && tRemoto>=tLocal) || !dados.alunos.length){
+    dados = remoto; alunoAtualId=null; $('secaoAluno').classList.add('oculto');
+    salvarLocal(); renderAlunos();
+    statusNuvem(`Dados carregados da planilha Google às ${horaAgora()} (${dados.alunos.length} aluno(s)).`,'ok');
+    return true;
+  }
+  if(tLocal && tLocal>tRemoto){ await salvarAgoraPlanilha(); return true; }
+  conflitoNuvem = true;
+  statusNuvem('A planilha e este aparelho têm dados diferentes. Nada foi apagado: use “Ligar e carregar da planilha” para trazer os da planilha, ou “Salvar agora na planilha” para enviar os deste aparelho.','erro');
+  return false;
+}
+async function salvar(){
+  dados.atualizadoEm = new Date().toISOString();
+  salvarLocal();
+  const {url, chave} = cfgPlanilha();
+  if(!url || !chave) return;
+  clearTimeout(salvando);
+  salvando = setTimeout(()=>{ salvarAgoraPlanilha(); }, 600);
 }
 
 /* ---------- leitura de números (textarea / txt) ---------- */
@@ -498,6 +556,20 @@ $('btnBuscarAvulsa').onclick = ()=>{
   });
 };
 $('buscaAvulsa').addEventListener('keydown', e=>{ if(e.key==='Enter') $('btnBuscarAvulsa').click(); });
+$('btnLigarPlanilha').onclick = async ()=>{
+  const url = $('planilhaUrl').value.trim(), chave = $('planilhaChave').value.trim();
+  if(!url || !chave){ statusNuvem('Cole o endereço do aplicativo da Web e a chave para ligar a planilha.','erro'); return; }
+  if(conflitoNuvem && !confirm('Trazer os dados da planilha e substituir os deste aparelho?')) return;
+  localStorage.setItem(LS_URL, url); localStorage.setItem(LS_CHAVE, chave);
+  try{ await carregarPlanilha(conflitoNuvem); }
+  catch(e){ statusNuvem('Não consegui ligar na planilha ('+e.message+'). Confira se o aplicativo da Web foi implantado e se endereço e chave estão certos; os dados seguem salvos neste aparelho.','erro'); }
+};
+$('btnSalvarPlanilha').onclick = async ()=>{
+  const url = $('planilhaUrl').value.trim(), chave = $('planilhaChave').value.trim();
+  if(url && chave){ localStorage.setItem(LS_URL, url); localStorage.setItem(LS_CHAVE, chave); }
+  if(conflitoNuvem && !confirm('Enviar os dados deste aparelho e substituir os da planilha?')) return;
+  await salvarAgoraPlanilha();
+};
 $('btnCsv').onclick = exportarCsv;
 $('btnBackup').onclick = ()=>baixar('backup-alunos.json', JSON.stringify(dados,null,2), 'application/json');
 $('arqBackup').onchange = async e=>{
@@ -523,29 +595,17 @@ $('arqBackup').onchange = async e=>{
   bibliotecaPronta = carregarBiblioteca();
   bibliotecaPronta.then(()=>{
     renderAlunos(); if(alunoAtualId) renderAluno();
-    status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis. Conectando à nuvem…`,'ok');
+    status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis.`,'ok');
   }).catch(()=>{
     status('Não consegui carregar o índice da Biblioteca ABC (internet?). Você ainda pode cadastrar alunos; recarregue para conferir números de músicas.','erro');
   });
-  let ligou=false;
-  const ligar = async ()=>{
-    if(ligou) return; ligou=true;
-    try{
-      const remoto = await Promise.race([ligarFirebase(),
-        new Promise((_,rej)=>setTimeout(()=>rej(new Error('prazo')),12000))]);
-      if(remoto && JSON.stringify(remoto)!==JSON.stringify(dados)){
-        dados = remoto; salvarLocal(); renderAlunos(); if(alunoAtualId) renderAluno();
-      }else if(!remoto && dados.alunos.length){ salvar(); }
-      if(indice.size) status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis; dados guardados na nuvem e neste aparelho.`,'ok');
-    }catch(e){
-      fbOk=false;
-      status('Sem acesso à nuvem agora: os dados ficam salvos só neste aparelho. Exporte o backup para não perder nada.','erro');
-    }
-  };
-  if(window.__fb) ligar();
-  else{
-    window.addEventListener('fb-pronto', ligar, {once:true});
-    setTimeout(()=>{ if(!window.__fb) ligar(); }, 8000); // modulo do Firebase nao veio: avisa e segue local
+  const cfg = cfgPlanilha();
+  $('planilhaUrl').value = cfg.url;
+  $('planilhaChave').value = cfg.chave;
+  if(cfg.url && cfg.chave){
+    carregarPlanilha(false).catch(e=>{
+      statusNuvem('Sem acesso à planilha agora ('+e.message+'): os dados ficam salvos só neste aparelho. Exporte o backup para não perder nada.','erro');
+    });
   }
 })();
 </script>
