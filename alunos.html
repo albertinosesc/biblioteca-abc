@@ -123,6 +123,7 @@ window.dispatchEvent(new Event('fb-pronto'));
 </script>
 <script>
 'use strict';
+window.addEventListener('error', e=>{ try{ const el=document.getElementById('status'); if(el){ el.className='aviso erro'; el.textContent='Algo falhou ao carregar ('+(e.message||'erro')+'). Recarregue a página; seus dados salvos não se perdem.'; } }catch(_){} });
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -153,14 +154,15 @@ async function carregarBiblioteca(){
     const r = await fetch('https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/dados/'+nome);
     return r.json();
   };
-  const [idx, mod, dif] = await Promise.all([
-    pegar('indice.json'),
-    pegar('modalidades.json').catch(()=>({musicas:[]})),
-    pegar('dificuldade.json').catch(()=>({musicas:[]}))
-  ]);
+  const idx = await pegar('indice.json');
   (idx.musicas||[]).forEach(m=>indice.set(+m.linha, m.titulo));
-  (mod.musicas||[]).forEach(m=>modalidades.set(+m.linha, m.modalidade_inferida));
-  (dif.musicas||[]).forEach(m=>dificuldades.set(+m.linha, m));
+  // modalidade/dificuldade sao so enfeite da previa: carregam depois, sem travar a tela
+  Promise.all([pegar('modalidades.json').catch(()=>({musicas:[]})),
+               pegar('dificuldade.json').catch(()=>({musicas:[]}))]).then(([mod,dif])=>{
+    (mod.musicas||[]).forEach(m=>modalidades.set(+m.linha, m.modalidade_inferida));
+    (dif.musicas||[]).forEach(m=>dificuldades.set(+m.linha, m));
+    if(alunoAtualId) renderAluno();
+  }).catch(()=>{});
 }
 
 /* ---------- persistência: Firebase + localStorage ---------- */
@@ -418,25 +420,38 @@ $('arqBackup').onchange = async e=>{
 };
 
 /* ---------- início ---------- */
-(async ()=>{
-  try{ await carregarBiblioteca(); }
-  catch(e){ status('Não consegui carregar o índice da Biblioteca ABC. Confira a internet e recarregue.','erro'); return; }
+(function(){
+  // A tela aparece de imediato, com o que houver salvo neste aparelho.
   const local = lerLocal();
   if(local) dados = local;
   renderAlunos();
+  status('Carregando o índice da Biblioteca ABC…');
+  carregarBiblioteca().then(()=>{
+    renderAlunos(); if(alunoAtualId) renderAluno();
+    status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis. Conectando à nuvem…`,'ok');
+  }).catch(()=>{
+    status('Não consegui carregar o índice da Biblioteca ABC (internet?). Você ainda pode cadastrar alunos; recarregue para conferir números de músicas.','erro');
+  });
+  let ligou=false;
   const ligar = async ()=>{
+    if(ligou) return; ligou=true;
     try{
-      const remoto = await ligarFirebase();
+      const remoto = await Promise.race([ligarFirebase(),
+        new Promise((_,rej)=>setTimeout(()=>rej(new Error('prazo')),12000))]);
       if(remoto && JSON.stringify(remoto)!==JSON.stringify(dados)){
         dados = remoto; salvarLocal(); renderAlunos(); if(alunoAtualId) renderAluno();
       }else if(!remoto && dados.alunos.length){ salvar(); }
-      status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis; dados guardados na nuvem e neste aparelho.`,'ok');
+      if(indice.size) status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis; dados guardados na nuvem e neste aparelho.`,'ok');
     }catch(e){
       fbOk=false;
       status('Sem acesso à nuvem agora: os dados ficam salvos só neste aparelho. Exporte o backup para não perder nada.','erro');
     }
   };
-  if(window.__fb) ligar(); else window.addEventListener('fb-pronto', ligar, {once:true});
+  if(window.__fb) ligar();
+  else{
+    window.addEventListener('fb-pronto', ligar, {once:true});
+    setTimeout(()=>{ if(!window.__fb) ligar(); }, 8000); // modulo do Firebase nao veio: avisa e segue local
+  }
 })();
 </script>
 </body>
