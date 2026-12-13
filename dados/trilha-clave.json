@@ -1,5 +1,5 @@
 {
- "versao": 2,
+ "versao": 3,
  "fonte": "Biblioteca ABC (biblioteca-abc)",
  "descricao": "Trilha do Clave curada: cantigas brasileiras/portuguesas, temas infantis e clássicos reconhecíveis e folk inglês, selecionados por dificuldade calculada e modalidade.",
  "total": 73,
@@ -235,12 +235,12 @@
   {
    "file": "11698.abc",
    "url": "https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/musicas/11698.abc",
-   "difficulty": 1,
+   "difficulty": 3,
    "title": "Foxhunter's Reel, The",
    "composer": "",
    "modalidade": "Melodia",
-   "dificuldade_abc": 3,
-   "perfil": "E1·N1·F1",
+   "dificuldade_abc": 7,
+   "perfil": "E3·N2·F2",
    "linha": 11698,
    "order": 2019
   },
@@ -343,12 +343,12 @@
   {
    "file": "21833.abc",
    "url": "https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/musicas/21833.abc",
-   "difficulty": 2,
+   "difficulty": 4,
    "title": "Humors of Max, The",
    "composer": "Matt Molloy",
    "modalidade": "Melodia",
-   "dificuldade_abc": 4,
-   "perfil": "E1·N1·F2",
+   "dificuldade_abc": 8,
+   "perfil": "E3·N3·F2",
    "linha": 21833,
    "order": 2028
   },
@@ -439,12 +439,12 @@
   {
    "file": "7377.abc",
    "url": "https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/musicas/7377.abc",
-   "difficulty": 2,
+   "difficulty": 4,
    "title": "Big Reel of Ballynacally",
    "composer": "",
    "modalidade": "Melodia",
-   "dificuldade_abc": 5,
-   "perfil": "E1·N2·F2",
+   "dificuldade_abc": 9,
+   "perfil": "E3·N3·F3",
    "linha": 7377,
    "order": 2036
   },
@@ -463,12 +463,12 @@
   {
    "file": "9485.abc",
    "url": "https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/musicas/9485.abc",
-   "difficulty": 2,
+   "difficulty": 4,
    "title": "Crock of Gold, The",
    "composer": "Vincent Broderick",
    "modalidade": "Melodia",
-   "dificuldade_abc": 5,
-   "perfil": "E2·N1·F2",
+   "dificuldade_abc": 8,
+   "perfil": "E4·N2·F2",
    "linha": 9485,
    "order": 2038
   },
@@ -655,12 +655,12 @@
   {
    "file": "21701.abc",
    "url": "https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/musicas/21701.abc",
-   "difficulty": 3,
+   "difficulty": 4,
    "title": "Home Ruler, The",
    "composer": "",
    "modalidade": "Melodia",
-   "dificuldade_abc": 7,
-   "perfil": "E2·N2·F3",
+   "dificuldade_abc": 8,
+   "perfil": "E3·N2·F3",
    "linha": 21701,
    "order": 2054
   },
