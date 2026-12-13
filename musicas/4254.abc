@@ -1,0 +1,12 @@
+X:4254
+T:4254 - Ev'rybody, Clap Your Hands! - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] E _E =E F | z4 | E _E =E F | D D D2 | E _E =E F | !fermata!F F F F | E E D D | D D C2 |]
+[V:2] z4 | C C B,2 | z4 | B, B, A,2 | z4 | !fermata!C C _B, _B, | C C C C | z _B, G,2 |]

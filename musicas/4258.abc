@@ -1,0 +1,14 @@
+X:4258
+T:4258 - London Bridge - Folk Song, arranged by Mayron Cole
+C:Folk Song, arranged by Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] D E D C | z2 D2 | z2 C2 | z2 D2 | D E D C | z2 D2 | z2 D2 | z4 |
+[V:2] z4 | B, C z2 | A, B, z2 | B, C z2 | z4 | B, C z2 | A,2 z2 | B, A,3 |
+[V:1] D E D C | z2 D2 | z2 C2 | z2 D2 | D E D C | z2 D2 | z2 D2 | z4 |]
+[V:2] z4 | B, C z2 | A, B, z2 | B, C z2 | z4 | B, C z2 | A,2 z2 | B, A,3 |]

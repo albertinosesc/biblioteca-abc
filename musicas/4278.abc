@@ -1,0 +1,12 @@
+X:4278
+T:4278 - Yankee Doodle - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z2 D E | z E D2 | z2 D E | z4 | z2 D E | F E D z | z4 | z4 | z4 | z2 C2 | z4 | z4 | z4 | z2 D z | z C z D | C2 C2 |
+[V:2] B, B, z2 | B, z z2 | B, B, z2 | B,2 A, G, | B, B, z2 | z z2 B, | A, G, A, B, | B,2 B,2 | A,3/2 B,/2 A, G, | A, B, z2 | A,3/2 B,/2 A, G, | E,2 F,2 | A,3/2 B,/2 A, G, | A, B, z A, | A, z B, z | z4 |

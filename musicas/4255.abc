@@ -1,0 +1,10 @@
+X:4255
+T:4255 - A Dark Night - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1}
+V:1 clef=bass 
+K:C
+[V:1] G, A, _B, A, | G,4 | G, A, _B, A, | G,4 | G, A, _B,2 | G, A, _B,2 | G, A, _B, A, | G, G, !fermata!A,2 |]

@@ -1,0 +1,12 @@
+X:4271
+T:4271 - Bingo - Folk Song, arr. Mayron Cole
+C:Folk Song, arr. Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z4 | C C z2 | z4 | C C D D | E2 C2 | E2 E2 | F F F2 | D2 D2 | E E E2 | C2 C2 | D D D z | z4 | z4 |
+[V:2] z3 G, | z2 G, G, | A, A, G, G, | z4 | z4 | G,2 G,2 | G, G, G,2 | G,2 G,2 | G, G, G,2 | G,2 G,2 | G, G, G, C | B, G, A, B, | C2 B, z |

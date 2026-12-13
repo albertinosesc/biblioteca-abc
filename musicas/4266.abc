@@ -1,0 +1,14 @@
+X:4266
+T:4266 - The Viking - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] "^Slowly"z | C2 z | C2 z | C3- | C3 | D z2 | z2 C | z3 | z3 |
+[V:2] F, | z2 F, | z2 F, | z3 | z3 | z _B, A, | _B,2 z | B,3- | B,2 F, |
+[V:1] C2 z | C2 z | C3- | C3 | C z2 | z3 | z2 C | z2 |]
+[V:2] z2 F, | z2 F, | z3 | z3 | z _B, A, | _B, A, G, | F,2 z | !fermata!F,2 |]

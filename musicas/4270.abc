@@ -1,0 +1,12 @@
+X:4270
+T:4270 - Little Liza Jane - Folk Song, arr. Mayron Cole
+C:Folk Song, arr. Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z4 | z D D2 | E D2 z | C4 | z4 | z D D2 | D D2 D | C4 | G3 D | E2 D2 | D D2 D | C4 | G3 D | E2 D2 | D D2 D | C4 |
+[V:2] B, B, A, G, | B, z3 | B, C2 A, | z4 | B, B, A, G, | B, z3 | B, C2 A, | G,4 | z4 | z4 | B, C2 A, | B,4 | z4 | z4 | B, C2 A, | B,4 |

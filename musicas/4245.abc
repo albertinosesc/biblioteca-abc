@@ -1,0 +1,10 @@
+X:4245
+T:4245 - Hot Summer Day - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5988 - PDF
+L:1/4
+%%score {1}
+V:1 clef=bass 
+K:C
+[V:1] B, C B, | C3 | B, C B, | C3 | B, C B, | B,3 | B, C B, | B,3 | B, C B, | C3 | B, C B, | C3 | A, A, A, | C C B, | A,3 | !fermata!A,3 |]

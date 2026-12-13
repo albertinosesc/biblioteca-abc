@@ -1,0 +1,14 @@
+X:4260
+T:4260 - March of the Penguins - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] "^Penguin Speed"z3 E | z3 E | C C z2 | z [^CD] [^C2D2] |
+[V:2] G, A, _B, z | G, A, _B, z | z2 _B, _B, | A, z3 |
+[V:1] z3 E | z3 E | C C z2 | z [^CD] !accent!F2 |]
+[V:2] G, A, _B, z | G, A, _B, z | z2 _B, A, | A, z3 |]

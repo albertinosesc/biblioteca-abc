@@ -1,0 +1,10 @@
+X:4256
+T:4256 - A Cowboy's Song - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5988 - PDF
+L:1/4
+%%score {1}
+V:1 clef=bass 
+K:C
+[V:1] B,3 | A,3 | B,3 | A,3 | A, B, C | A,3 | A, B, C | A,3 | B,3 | A,3 | B, C B, | A,3 | A, A, A, | B, B, B, | A,3- | A,3 |]

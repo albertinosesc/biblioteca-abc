@@ -1,0 +1,12 @@
+X:4231
+T:4231 - Mountain Echo - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z E z E | z4 | z E z E | z4 | z E z2 | z E z2 | z E D z | E4 |
+[V:2] C z C z | C4 | ^C z ^C z | ^C4 | C z C2 | ^C z ^C2 | C z2 C | z4 |]

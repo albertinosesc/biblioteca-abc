@@ -1,0 +1,12 @@
+X:4272
+T:4272 - Quiet Music - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z4 | z2 C2 | z4 | z2 C2 | _D _D _D _D | C z3 | _D _D _D _D | E z3 | z4 | z2 C2 | D D E E | F2 z2 |
+[V:2] _A, _A, G, G, | G,2 z2 | _A, _A, G, G, | G,2 z2 | _B, _B, _B, _B, | z _A, G,2 | _B, _B, _B, _B, | z C C2 | _A, _A, G, G, | G,2 z2 | _B, _B, _B, _B, | z2 G,2 |

@@ -1,0 +1,12 @@
+X:4268
+T:4268 - County Fair - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z3 | z E z | z E z | z E z | z3 | z E z | z E z | z F F | F D C | z F z | z F z | z F z | z F z | z F z | z F z | z E C | z3 | z E z | z E z | z E z | z3 | z E z | z E z | z F F | F z z | z F z | z F z | z E C | z3 | z F z | z F z | z E D | F3 |
+[V:2] G, A, B, | C z C | B, z B, | A, z B, | G, A, B, | C z C | B, z B, | A, z z | z3 | B, z B, | A, z B, | B, z B, | A, z A, | B, z B, | A, z ^F, | G, z z | G, A, B, | C z C | B, z B, | A, z A, | G, A, B, | C z C | _B, z _B, | A, z z | z A, B, | C z C | B, z A, | G, z z | G, A, B, | A, z A, | B, z G, | B,3- | B,3 |

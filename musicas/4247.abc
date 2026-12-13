@@ -1,0 +1,10 @@
+X:4247
+T:4247 - Morning Music - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5988 - PDF
+L:1/4
+%%score {1}
+V:1 clef=bass 
+K:C
+[V:1] C2 B, | A,2 B, | C2 B, | A,3 | B,3 | C2 A, | A,3 | C2 A, | C2 B, | A,2 B, | C2 B, | A,3 | B,2 A, | C2 A, | A,3 | !accent![A,C]3 |]

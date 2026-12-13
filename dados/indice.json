@@ -1,5 +1,5 @@
 {
- "total": 21949,
+ "total": 22011,
  "musicas": [
   {
    "linha": 2,
@@ -14907,6 +14907,16 @@
    "arquivo": "musicas/4031.abc"
   },
   {
+   "linha": 4049,
+   "titulo": "4049 - Kimmie's Tune - Mayron Cole",
+   "arquivo": "musicas/4049.abc"
+  },
+  {
+   "linha": 4050,
+   "titulo": "4050 - Yukky Waltz! - Mayron Cole",
+   "arquivo": "musicas/4050.abc"
+  },
+  {
    "linha": 4051,
    "titulo": "4051 - Tricky Melody",
    "arquivo": "musicas/4051.abc"
@@ -15017,9 +15027,19 @@
    "arquivo": "musicas/4072.abc"
   },
   {
+   "linha": 4073,
+   "titulo": "4073 - Indian Drums - Mayron Cole",
+   "arquivo": "musicas/4073.abc"
+  },
+  {
    "linha": 4074,
    "titulo": "4074 - Minuet 1 - Bach - Piano acompanhamento",
    "arquivo": "musicas/4074.abc"
+  },
+  {
+   "linha": 4075,
+   "titulo": "4075 - The Broken Clock - Mayron Cole",
+   "arquivo": "musicas/4075.abc"
   },
   {
    "linha": 4076,
@@ -15080,6 +15100,16 @@
    "linha": 4087,
    "titulo": "4087 - Four Little Pieces - 4.Carefree",
    "arquivo": "musicas/4087.abc"
+  },
+  {
+   "linha": 4088,
+   "titulo": "4088 - Spring Fever - Mayron Cole",
+   "arquivo": "musicas/4088.abc"
+  },
+  {
+   "linha": 4089,
+   "titulo": "4089 - Four O'Clock in the Morning - Mayron Cole",
+   "arquivo": "musicas/4089.abc"
   },
   {
    "linha": 4090,
@@ -15175,6 +15205,11 @@
    "linha": 4108,
    "titulo": "4108 - Waltz Op.39",
    "arquivo": "musicas/4108.abc"
+  },
+  {
+   "linha": 4109,
+   "titulo": "4109 - Little Mice - Mayron Cole",
+   "arquivo": "musicas/4109.abc"
   },
   {
    "linha": 4110,
@@ -15572,6 +15607,11 @@
    "arquivo": "musicas/4188.abc"
   },
   {
+   "linha": 4189,
+   "titulo": "4189 - Tiptoe - Mayron Cole",
+   "arquivo": "musicas/4189.abc"
+  },
+  {
    "linha": 4190,
    "titulo": "4190 - Goodbye, Old Paint",
    "arquivo": "musicas/4190.abc"
@@ -15742,9 +15782,44 @@
    "arquivo": "musicas/4223.abc"
   },
   {
+   "linha": 4224,
+   "titulo": "4224 - Running Around - Mayron Cole",
+   "arquivo": "musicas/4224.abc"
+  },
+  {
+   "linha": 4225,
+   "titulo": "4225 - Lazy Days - Mayron Cole",
+   "arquivo": "musicas/4225.abc"
+  },
+  {
+   "linha": 4226,
+   "titulo": "4226 - Swinging - Mayron Cole",
+   "arquivo": "musicas/4226.abc"
+  },
+  {
+   "linha": 4227,
+   "titulo": "4227 - Summer Is Over - Mayron Cole",
+   "arquivo": "musicas/4227.abc"
+  },
+  {
+   "linha": 4228,
+   "titulo": "4228 - Skipping Rocks - Mayron Cole",
+   "arquivo": "musicas/4228.abc"
+  },
+  {
+   "linha": 4229,
+   "titulo": "4229 - The Squeaky Gate - Mayron Cole",
+   "arquivo": "musicas/4229.abc"
+  },
+  {
    "linha": 4230,
    "titulo": "4230 - MASH",
    "arquivo": "musicas/4230.abc"
+  },
+  {
+   "linha": 4231,
+   "titulo": "4231 - Mountain Echo - Mayron Cole",
+   "arquivo": "musicas/4231.abc"
   },
   {
    "linha": 4232,
@@ -15752,9 +15827,244 @@
    "arquivo": "musicas/4232.abc"
   },
   {
+   "linha": 4233,
+   "titulo": "4233 - A Sharp Piece - Mayron Cole",
+   "arquivo": "musicas/4233.abc"
+  },
+  {
+   "linha": 4234,
+   "titulo": "4234 - Running in Circles - Mayron Cole",
+   "arquivo": "musicas/4234.abc"
+  },
+  {
+   "linha": 4235,
+   "titulo": "4235 - Fourteen Birds - Mayron Cole",
+   "arquivo": "musicas/4235.abc"
+  },
+  {
+   "linha": 4236,
+   "titulo": "4236 - Indian Campfires - Mayron Cole",
+   "arquivo": "musicas/4236.abc"
+  },
+  {
+   "linha": 4237,
+   "titulo": "4237 - Little Church Bells - Mayron Cole",
+   "arquivo": "musicas/4237.abc"
+  },
+  {
+   "linha": 4238,
+   "titulo": "4238 - Ring Those Bells! - Mayron Cole",
+   "arquivo": "musicas/4238.abc"
+  },
+  {
+   "linha": 4239,
+   "titulo": "4239 - Autumn Bells - Mayron Cole",
+   "arquivo": "musicas/4239.abc"
+  },
+  {
+   "linha": 4240,
+   "titulo": "4240 - Blue Skies and Gray Skies - Mayron Cole",
+   "arquivo": "musicas/4240.abc"
+  },
+  {
+   "linha": 4241,
+   "titulo": "4241 - Country Morning - Mayron Cole",
+   "arquivo": "musicas/4241.abc"
+  },
+  {
    "linha": 4242,
    "titulo": "4242 - Ciranda, Cirandinha",
    "arquivo": "musicas/4242.abc"
+  },
+  {
+   "linha": 4243,
+   "titulo": "4243 - Back to B.C. - Mayron Cole",
+   "arquivo": "musicas/4243.abc"
+  },
+  {
+   "linha": 4244,
+   "titulo": "4244 - Skip to My Lou - Folk Song (arr. Mayron Cole)",
+   "arquivo": "musicas/4244.abc"
+  },
+  {
+   "linha": 4245,
+   "titulo": "4245 - Hot Summer Day - Mayron Cole",
+   "arquivo": "musicas/4245.abc"
+  },
+  {
+   "linha": 4246,
+   "titulo": "4246 - Night Music - Mayron Cole",
+   "arquivo": "musicas/4246.abc"
+  },
+  {
+   "linha": 4247,
+   "titulo": "4247 - Morning Music - Mayron Cole",
+   "arquivo": "musicas/4247.abc"
+  },
+  {
+   "linha": 4248,
+   "titulo": "4248 - Little Snowflakes - Mayron Cole",
+   "arquivo": "musicas/4248.abc"
+  },
+  {
+   "linha": 4249,
+   "titulo": "4249 - Return of Robin - Mayron Cole",
+   "arquivo": "musicas/4249.abc"
+  },
+  {
+   "linha": 4250,
+   "titulo": "4250 - Spring Breeze - Mayron Cole",
+   "arquivo": "musicas/4250.abc"
+  },
+  {
+   "linha": 4251,
+   "titulo": "4251 - Distant Drums - Mayron Cole",
+   "arquivo": "musicas/4251.abc"
+  },
+  {
+   "linha": 4252,
+   "titulo": "4252 - My Daughter Ellisa - Mayron Cole",
+   "arquivo": "musicas/4252.abc"
+  },
+  {
+   "linha": 4253,
+   "titulo": "4253 - The Last Leaf - Mayron Cole",
+   "arquivo": "musicas/4253.abc"
+  },
+  {
+   "linha": 4254,
+   "titulo": "4254 - Ev'rybody, Clap Your Hands! - Mayron Cole",
+   "arquivo": "musicas/4254.abc"
+  },
+  {
+   "linha": 4255,
+   "titulo": "4255 - A Dark Night - Mayron Cole",
+   "arquivo": "musicas/4255.abc"
+  },
+  {
+   "linha": 4256,
+   "titulo": "4256 - A Cowboy's Song - Mayron Cole",
+   "arquivo": "musicas/4256.abc"
+  },
+  {
+   "linha": 4257,
+   "titulo": "4257 - The Coffee Pot - Mayron Cole",
+   "arquivo": "musicas/4257.abc"
+  },
+  {
+   "linha": 4258,
+   "titulo": "4258 - London Bridge - Folk Song, arranged by Mayron Cole",
+   "arquivo": "musicas/4258.abc"
+  },
+  {
+   "linha": 4259,
+   "titulo": "4259 - Shadow Birds - Mayron Cole",
+   "arquivo": "musicas/4259.abc"
+  },
+  {
+   "linha": 4260,
+   "titulo": "4260 - March of the Penguins - Mayron Cole",
+   "arquivo": "musicas/4260.abc"
+  },
+  {
+   "linha": 4261,
+   "titulo": "4261 - Lucky Duck - Mayron Cole",
+   "arquivo": "musicas/4261.abc"
+  },
+  {
+   "linha": 4262,
+   "titulo": "4262 - Colleen's Waltz - Mayron Cole",
+   "arquivo": "musicas/4262.abc"
+  },
+  {
+   "linha": 4263,
+   "titulo": "4263 - The Eyes of F - Mayron Cole",
+   "arquivo": "musicas/4263.abc"
+  },
+  {
+   "linha": 4264,
+   "titulo": "4264 - Going West - Mayron Cole",
+   "arquivo": "musicas/4264.abc"
+  },
+  {
+   "linha": 4265,
+   "titulo": "4265 - Old MacDonald - Folk Song, arranged by Mayron Cole",
+   "arquivo": "musicas/4265.abc"
+  },
+  {
+   "linha": 4266,
+   "titulo": "4266 - The Viking - Mayron Cole",
+   "arquivo": "musicas/4266.abc"
+  },
+  {
+   "linha": 4267,
+   "titulo": "4267 - The Wandering Gypsy - Mayron Cole",
+   "arquivo": "musicas/4267.abc"
+  },
+  {
+   "linha": 4268,
+   "titulo": "4268 - County Fair - Mayron Cole",
+   "arquivo": "musicas/4268.abc"
+  },
+  {
+   "linha": 4269,
+   "titulo": "4269 - Lazy Dog Blues - Mayron Cole",
+   "arquivo": "musicas/4269.abc"
+  },
+  {
+   "linha": 4270,
+   "titulo": "4270 - Little Liza Jane - Folk Song, arr. Mayron Cole",
+   "arquivo": "musicas/4270.abc"
+  },
+  {
+   "linha": 4271,
+   "titulo": "4271 - Bingo - Folk Song, arr. Mayron Cole",
+   "arquivo": "musicas/4271.abc"
+  },
+  {
+   "linha": 4272,
+   "titulo": "4272 - Quiet Music - Mayron Cole",
+   "arquivo": "musicas/4272.abc"
+  },
+  {
+   "linha": 4273,
+   "titulo": "4273 - Brahms' Lullaby - Johannes Brahms, arr. Mayron Cole",
+   "arquivo": "musicas/4273.abc"
+  },
+  {
+   "linha": 4274,
+   "titulo": "4274 - Autumn Sounds - Mayron Cole",
+   "arquivo": "musicas/4274.abc"
+  },
+  {
+   "linha": 4275,
+   "titulo": "4275 - Hot Potato Polka! - Mayron Cole",
+   "arquivo": "musicas/4275.abc"
+  },
+  {
+   "linha": 4276,
+   "titulo": "4276 - Boogie Bear - Mayron Cole",
+   "arquivo": "musicas/4276.abc"
+  },
+  {
+   "linha": 4277,
+   "titulo": "4277 - Oh, Mindy Lou! - Mayron Cole",
+   "arquivo": "musicas/4277.abc"
+  },
+  {
+   "linha": 4278,
+   "titulo": "4278 - Yankee Doodle - Mayron Cole",
+   "arquivo": "musicas/4278.abc"
+  },
+  {
+   "linha": 4279,
+   "titulo": "4279 - Celebration Day - Mayron Cole",
+   "arquivo": "musicas/4279.abc"
+  },
+  {
+   "linha": 4280,
+   "titulo": "4280 - Ring the News! - Mayron Cole",
+   "arquivo": "musicas/4280.abc"
   },
   {
    "linha": 4418,

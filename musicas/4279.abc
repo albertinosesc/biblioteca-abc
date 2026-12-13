@@ -1,0 +1,12 @@
+X:4279
+T:4279 - Celebration Day - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] F D F D | F D F D | F D F D | E4 | F D F D | F D F D | F E D F | G4 | E4 | D4 | D4 | D4 | E4 | D4 | D E F G | F4 |
+[V:2] B,4 | _B,4 | A,4 | z G, A, _B, | A,4 | _B,4 | G,4 | G, _B, A,2 | _B, G, A, G, | B, A, B, A, | _B, A, B, A, | B, A, B, A, | _B, G, B, G, | B, G, B, G, | A,4 | C _B, A, G, |

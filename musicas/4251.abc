@@ -1,0 +1,12 @@
+X:4251
+T:4251 - Distant Drums - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z D z2 | z D z2 | C C D C | z D D2 | z D z2 | z D z2 | C C z2 | D D !fermata!D2 |]
+[V:2] B, z A,2 | B, z A,2 | z4 | B, z3 | B, z A,2 | B, z A,2 | z2 B, B, | B, B, !fermata!A,2 |]

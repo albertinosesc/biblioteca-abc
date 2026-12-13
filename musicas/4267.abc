@@ -1,0 +1,12 @@
+X:4267
+T:4267 - The Wandering Gypsy - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] "^Not Fast"z | D D D/2 D/2 | D z2 | C C z | z3 | C C C/2 C/2 | C z2 | z3 | !fermata!C2 |]
+[V:2] F,/2 _A,/2 | z3 | z _A, G,/2 _A,/2 | z2 _B,/2 _A,/2 | G,2 F,/2 _A,/2 | z3 | z _A, G,/2 _A,/2 | "^ritardando"_B, A, _B,/2 A,/2 | !fermata!G,2 |]

@@ -1,0 +1,12 @@
+X:4275
+T:4275 - Hot Potato Polka! - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z2 z D | z2 z D | D D C2 | D D C2 | z2 z D | z2 z D | z4 | z2 C2 | z2 z D | z2 z D | D D C2 | D D C2 | D z z2 | D z z2 | C2 C2 | C4 |
+[V:2] F, G, A, z | F, G, A, z | _B, A, G,2 | _B, A, G,2 | F, G, A, z | F, G, A, z | _B,2 A,2 | A,2 z2 | F, G, A, z | F, G, A, z | _B, A, G,2 | _B, A, G,2 | z _B, A, G, | z _B, A, G, | F,2 G,2 | F,4 |

@@ -1,0 +1,12 @@
+X:4269
+T:4269 - Lazy Dog Blues - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5988 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble 
+V:2 clef=bass 
+K:C
+[V:1] z4 | C2 z2 | D2 z2 | C2 E2 | C2 z2 | C2 z2 | D2 z2 | E2 D2 | C2 z2 | z2 G2 | E2 D E | F2 D2 | C2 z2 | z2 G2 | E2 D E | F2 z2 | z4 |
+[V:2] z2 F, A, | z2 F, A, | z2 F, A, | z4 | z2 F, A, | z2 F, A, | z2 G, _B, | z4 | z2 G, A, | _B,2 z2 | z4 | z4 | z2 G, A, | _B,2 z2 | z4 | z2 A, G, | [F,A,]2 z2 |
