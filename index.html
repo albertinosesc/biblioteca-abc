@@ -1548,6 +1548,7 @@
       <span id="abcModalMetaStatus" style="margin-right:auto;font-size:12px;color:#46584f;">Compassos: 0 · Alterações não salvas</span>
 
 
+      <button id="abcModalSaveGitHubBtn" type="button" title="Salvar esta música direto no GitHub (musicas/&lt;número&gt;.abc)" style="background:#176b43;color:#fff;border-color:#176b43;font-weight:600;">Salvar no GitHub</button>
       <button id="abcModalAddTuneBtn" type="button">Add Tune</button>
       <button id="abcModalPrevBtn" type="button">Anterior</button>
       <button id="abcModalNextBtn" type="button">Próximo</button>
@@ -5160,20 +5161,26 @@ function insertABCSnippet(snippet) {
 
 async function saveCurrentTuneOrBookQuickToGitHub() {
   commitABCEdit();
-  if (typeof ghSaveConfig === 'function') ghSaveConfig();
+  const tokenInput = $gh('ghToken');
+  if (tokenInput && tokenInput.value.trim() && typeof ghSaveConfig === 'function') ghSaveConfig();
 
   const token = (typeof GH !== 'undefined' && GH.token) ? GH.token : (localStorage.getItem('gh_token') || '');
   const fileNameInput = $gh('ghFileName');
   const savedFileName = localStorage.getItem(ABC_LAST_GH_FILE_KEY) || '';
-  const currentFileName = (fileNameInput?.value || '').trim() || savedFileName;
+  const currentFileName = (fileNameInput?.value || '').trim() || (typeof ghLoadedNumber !== 'undefined' && ghLoadedNumber ? ghLoadedNumber + '.abc' : '') || savedFileName;
 
   if (!token) {
     if (typeof ghOpen === 'function') ghOpen();
-    ghStatus('Informe o token do GitHub para salvar com Ctrl+S.', false);
+    ghStatus('Informe o token do GitHub para salvar.', false);
+    if ($('abcModalMetaStatus')) $('abcModalMetaStatus').textContent = 'Informe o token do GitHub para salvar.';
     return;
   }
 
   if (!currentFileName) {
+    if ($('abcModalMetaStatus')) {
+      $('abcModalMetaStatus').textContent = 'Esta música não tem número conhecido: abra pelo número ou informe o nome do arquivo no botão GitHub.';
+      $('abcModalMetaStatus').style.color = '#b00';
+    }
     if (typeof ghOpen === 'function') ghOpen();
     ghStatus('Escolha ou informe o nome do arquivo .abc no GitHub.', false);
     return;
@@ -5217,6 +5224,16 @@ document.querySelectorAll('#abcQuickInsertBar .abcInsertBtn').forEach(btn => {
 $('abcModalText')?.addEventListener('input', () => {
   markABCEditedState();
   updateABCModalStatusBar();
+});
+
+$('abcModalSaveGitHubBtn')?.addEventListener('click', async event => {
+  const btn = event.currentTarget;
+  if (btn.disabled) return;
+  btn.disabled = true;
+  const rotulo = btn.textContent;
+  btn.textContent = 'Salvando…';
+  try { await saveCurrentTuneOrBookQuickToGitHub(); }
+  finally { btn.disabled = false; btn.textContent = rotulo; }
 });
 
 $('abcModalText')?.addEventListener('keydown', event => {
