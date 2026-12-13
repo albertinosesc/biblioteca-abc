@@ -80,7 +80,7 @@ a{color:#9fd8ff}
 </section>
 
 <section class="card">
-  <h3 style="margin-top:0">Transposição</h3>
+  <h3 style="margin-top:0">Transpor partitura e som</h3>
   <div class="row">
     <div style="flex:0 1 90px;align-self:end"><button id="btnTranspMenos" class="big" style="width:100%" title="Descer um semitom">−</button></div>
     <div style="flex:2 1 200px"><label for="tonalidadeDestino">Tonalidade de destino</label>
@@ -89,6 +89,15 @@ a{color:#9fd8ff}
     <div style="align-self:end"><button id="btnTranspOriginal" class="big" style="width:100%">Original</button></div>
   </div>
   <p id="transpInfo" style="color:var(--mut);margin-bottom:0">Abra uma música para transpor.</p>
+  <h3 style="margin:16px 0 8px">Transpor só o som <span style="color:var(--mut);font-weight:400;font-size:.9rem">(a partitura não muda)</span></h3>
+  <div class="row">
+    <div style="flex:0 1 90px;align-self:end"><button id="btnSomMenos" class="big" style="width:100%" title="Som um semitom abaixo">−</button></div>
+    <div style="flex:2 1 200px"><label for="transpSomValor">Deslocamento do som (semitons)</label>
+      <input id="transpSomValor" type="number" min="-12" max="12" step="1" value="0"></div>
+    <div style="flex:0 1 90px;align-self:end"><button id="btnSomMais" class="big" style="width:100%" title="Som um semitom acima">+</button></div>
+    <div style="align-self:end"><button id="btnSomOriginal" class="big" style="width:100%">Som original</button></div>
+  </div>
+  <p id="transpSomInfo" style="color:var(--mut);margin-bottom:0">Ex.: −12 faz soar uma oitava abaixo, mantendo a escrita.</p>
 </section>
 
 <section class="card">
@@ -357,7 +366,8 @@ if(typeof module!=="undefined"&&module.exports)module.exports={parseABC,expandRa
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
 let indice=[],song=null,abcText="",chaveAtual=null,arquivoNome="",musicasLocais=[];
-let transposicao=0; // semitons escolhidos na página (som + partitura)
+let transposicao=0; // semitons da partitura+som
+let transpSom=0; // semitons só do som (partitura intacta)
 let actx=null,master=null,bus=null,playing=false,paused=false,schedTimer=null,raf=null;
 let geracao=0;const fontes=new Set(); // cada execução tem seu barramento; parar desconecta e mata tudo agendado
 let timeline=[]; // {t0,t1,tipo,compasso,rep,bpm}
@@ -402,6 +412,7 @@ function carregarMusica(texto,tituloPadrao,chave){
   $("status").textContent="";
   let cfg=null;try{cfg=JSON.parse(localStorage.getItem(settingsKey()));}catch(e){}
   transposicao=Math.max(-12,Math.min(12,cfg?.transp||0));
+  transpSom=Math.max(-12,Math.min(12,cfg?.transpSom||0));
   renderPartitura();atualizarTransposicaoUI();
   const bpmPadrao=song.qBpm?Math.round(song.qBpm):80;
   $("loopDe").value=cfg?.de||1;
@@ -474,7 +485,7 @@ $("btnVoltarBiblioteca").onclick=()=>{
   $("status").textContent="Busque uma música da biblioteca pelo número ou título.";
 };
 /* ============ Transposição (som + partitura) ============ */
-function deslocamentoSom(){return transposicao+(song?song.head.transposicaoBase||0:0);}
+function deslocamentoSom(){return transposicao+transpSom+(song?song.head.transposicaoBase||0:0);}
 function renderPartitura(){
   if(!song)return;
   const params={responsive:"resize",staffwidth:900};
@@ -490,7 +501,7 @@ function renderPartitura(){
 }
 function atualizarTransposicaoUI(){
   const sel=$("tonalidadeDestino");sel.innerHTML="";
-  if(!song){$("transpInfo").textContent="Abra uma música para transpor.";return;}
+  if(!song){$("transpInfo").textContent="Abra uma música para transpor.";$("transpSomInfo").textContent="";return;}
   const orig=parseTonalidade(song.head.K||"C");
   for(let pc=0;pc<12;pc++){
     const op=document.createElement("option");
@@ -507,10 +518,18 @@ function atualizarTransposicaoUI(){
   const sinal=transposicao>0?"+"+transposicao:String(transposicao);
   const base=song.head.transposicaoBase||0;
   $("transpInfo").textContent = transposicao===0
-    ? "Tonalidade original: "+orig.rotulo+(base?". Som "+base+" semitons (clave/MIDI da peça).":".")
+    ? "Tonalidade original: "+orig.rotulo+"."
     : "De "+orig.rotulo+" para "+nomeTonalidade(song.head.K||"C",transposicao)+
-      " ("+sinal+(Math.abs(transposicao)===1?" semitom":" semitons")+")"+
-      (base?". Som total "+deslocamentoSom()+" semitons, somando o "+base+" da peça.":".");
+      " ("+sinal+(Math.abs(transposicao)===1?" semitom":" semitons")+").";
+  $("transpSomValor").value=transpSom;
+  const partes=[];
+  if(transposicao)partes.push("partitura "+(transposicao>0?"+":"")+transposicao);
+  if(transpSom)partes.push("só som "+(transpSom>0?"+":"")+transpSom);
+  if(base)partes.push("peça "+base);
+  $("transpSomInfo").textContent = deslocamentoSom()===0
+    ? "Som na altura escrita. Ex.: −12 faz soar uma oitava abaixo, mantendo a escrita."
+    : "Som total "+(deslocamentoSom()>0?"+":"")+deslocamentoSom()+" semitons"+
+      (partes.length>1?" ("+partes.join(" · ")+")":"")+". A partitura exibida não muda com este controle.";
 }
 function definirTransposicao(nova){
   nova=Math.max(-12,Math.min(12,nova));
@@ -523,12 +542,23 @@ $("btnTranspMenos").onclick=()=>definirTransposicao(transposicao-1);
 $("btnTranspMais").onclick=()=>definirTransposicao(transposicao+1);
 $("btnTranspOriginal").onclick=()=>definirTransposicao(0);
 $("tonalidadeDestino").addEventListener("change",ev=>definirTransposicao(+ev.target.value));
+function definirTranspSom(nova){
+  nova=Math.max(-12,Math.min(12,Math.round(nova)||0));
+  if(!song||nova===transpSom){atualizarTransposicaoUI();return;}
+  parar(false);
+  transpSom=nova;
+  atualizarTransposicaoUI();salvarCfg();precarregarSons();
+}
+$("btnSomMenos").onclick=()=>definirTranspSom(transpSom-1);
+$("btnSomMais").onclick=()=>definirTranspSom(transpSom+1);
+$("btnSomOriginal").onclick=()=>definirTranspSom(0);
+$("transpSomValor").addEventListener("change",ev=>definirTranspSom(+ev.target.value));
 function salvarCfg(){
   if(!chaveAtual)return;
   const cfg={de:+$("loopDe").value,ate:+$("loopAte").value,reps:+$("repeticoes").value,
     bpm0:+$("bpmInicial").value,passo:+$("bpmPasso").value,meta:+$("bpmMeta").value,
     contagem:+$("contagem").value,respiro:+$("respiro").value,vozes:$("vozes").value,
-    metro:$("metronomo").checked,subdiv:$("subdivisao").checked,transp:transposicao};
+    metro:$("metronomo").checked,subdiv:$("subdivisao").checked,transp:transposicao,transpSom:transpSom};
   try{localStorage.setItem(settingsKey(),JSON.stringify(cfg));}catch(e){}
   $("bpmMetaStat").textContent=cfg.meta;
 }
