@@ -1,0 +1,18 @@
+X:3139
+T:3139 - Petit Boogie - Jean-François Delcamp
+C:Jean-François Delcamp
+M:12/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/8=132
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:E
+[V:1] e/2 c B/2 |: e3 z3 | z3 z e/2 c B/2 | e3 z3 | z3 z e/2 c B/2 |
+[V:1] =g3 z3 | z3 z e/2 c e/2 | e3 z3 | z3 z B/2 G A/2 | B3 z3/2 B/2 [AB] | B/2 |
+[V:1] =G3 z G/2 [EG] G/2 | E3 z3 | z3 z e/2 c B/2 :| "^allargando molto"e/2 =d/2 B/2 A/2 G/2 !fermata!E/2- | !fermata!E3 |]
+[V:2] z/2 z3/2 |: E, E,/2 G, G,/2 B, B,/2 C C/2 | E E/2 C C/2 B,3/2 z3/2 | E, E,/2 G, G,/2 B, B,/2 C C/2 | E E/2 C C/2 B,3/2 z3/2 |
+[V:2] A, A,/2 C C/2 E E/2 F F/2 | A A/2 F F/2 E,3/2 z3/2 | E, E,/2 G, G,/2 B, B,/2 C C/2 | E E/2 C C/2 B,3/2 z3/2 | B, B,/2 D D/2 F3/2 z3/2 | z/2 |
+[V:2] A, A,/2 C C/2 E3/2 z3/2 | E, E,/2 G, G,/2 B, B,/2 C C/2 | E E/2 C C/2 B,3/2 z3/2 :| E,3 | !fermata!E,3 |]

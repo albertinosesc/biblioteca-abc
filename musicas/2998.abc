@@ -1,0 +1,14 @@
+X:2998
+T:2998 - Choral - Hans Judenkönig
+C:Hans Judenkönig
+M:2/2
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=63
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Amin
+[V:1] A2 [Ae]2 | B2 d2 | c2 B2 | HA4 | e2 ^f2 | g2 =f2 | e2 ^f2 | e2 z1 e1 | g2 =f2 | g2 e2 | d2 c2 | HB4 | A2 e2 | B2 d2 | c2 B2 | HA4 | G2 A2 | HB4 | c2 e2 | d1 c1 B2 | HA4 |
+[V:2] A,2 A2 | G2 G2 | A2 E2 | HA,4 | A2 D2 | G2 ^d2 | c2 B2 | E2 z1 E1 | A,2 ^d2 | G2 c2 | G2 A2 | HE4 | A,2 C2 | G2 G2 | A2 E2 | HA,4 | E2 F2 | HE4 | A,2 C2 | G1 A1 E2 | HA,4 |

@@ -1,0 +1,14 @@
+X:3117
+T:3117 - Sauteuse opus 59 - Matteo Carcassi
+C:Matteo Carcassi
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=116
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:G
+[V:1] d/2 | B/2 c/2 =c/2 d/2 | [ce]/2 [ce]/2 d | e/2 d/2 c/2 A/2 | [GB]/2 [GB]/2 B | B/2 c/2 =c/2 d/2 | [ce]/2 [ce]/2 d | e/2 d/2 c/2 A/2 | G z/2 :| |: g'/2 | e/2 G/2 e/2 G/2 | d/2 G/2 d/2 B/2 | A/2 B/2 c/2 =c/2 | e/2 d/2 B/2 g'/2 | e/2 G/2 e/2 G/2 | d/2 G/2 d/2 B/2 | e/2 d/2 c/2 A/2 | G z/2 :| |: G/2 | e/2 G/2 c | g'/2 G/2 c | =f/2 G/2 B | =f/2 G/2 B | e/2 G/2 c | g'/2 G/2 c | =f/2 d/2 B | c z/2 :|
+[V:2] z/2 | z2 | D2 | D2 | G,2 | z2 | D2 | D2 | G, z/2 :| |: z/2 | C C | B, B, | D2 | G2 | C C | B, B, | D2 | G, z/2 :| |: z/2 | C2 | E2 | D2 | G,2 | C2 | E2 | G,2 | C z/2 :|

@@ -1,0 +1,14 @@
+X:3000
+T:3000 - Leccion 8b - Dionisio Aguado
+C:Dionisio Aguado
+M:4/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] "^Moderato" C/2 c/2 E/2 e/2 G/2 g/2 E/2 e/2 | F/2 f/2 D/2 d/2 B,/2 B/2 G,/2 G/2 | C/2 c/2 E/2 e/2 G/2 g/2 E/2 e/2 | F/2 f/2 D/2 d/2 B,/2 B/2 G,/2 G/2 | C/2 c/2 E/2 e/2 G/2 g/2 G,/2 G/2 | C/2 c/2 E/2 e/2 G/2 g/2 G,/2 G/2 | C/2 c/2 z z z |]
+[V:2] z4 | z4 | z4 | z4 | z4 | z4 | z4 |]

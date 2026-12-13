@@ -1,0 +1,14 @@
+X:3109
+T:3109 - Gigue - John Anton Logy
+C:John Anton Logy
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=168
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] G | c3/2 B/2 c | d3/2 e/2 f | e3/2 d/2 c | z d G | d3/2 e/2 f | e3 | c2 :| |: G | e3/2 f/2 e | d3/2 e/2 d | c3/2 B/2 A | z B G | d3/2 c/2 B | A3/2 A/2 ^F/2 z/2 | G3- | G2 G | c3/2 B/2 c | d3/2 e/2 f | e3/2 d/2 c | z d2 | e3/2 f/2 e | d3/2 c/2 B | c3 | (E/2 G/2 c2) :|]
+[V:2] z | C3 | B,3 | C3 | B,3 | B,3 | [CE] [CG] C- | C2 :| |: z | C3 | B,3 | A,3 | G,3 | ^F,2 G, | D3 | z B, D | G,2 z | C3 | B,3 | C3 | G, A,2 | B,2 C | G2 G, | C3 | z C2 :|]

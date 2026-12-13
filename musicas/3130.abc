@@ -1,0 +1,18 @@
+X:3130
+T:3130 - Écossaise Op.168 N°16 - Joseph Küffner
+C:Joseph Küffner
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:G
+[V:1] D B/2 G/2 | D B/2 G/2 | D c/2 A/2 | .G/2 .F/2 .E/2 .D/2 | D B/2 G/2 |
+[V:1] D B/2 G/2 | [F,,D]/2 c/2 [F,,A]/2 F/2 | [G,,G] z :|: f e/2 d/2 | g d |
+[V:1] (d/2 c/2) .A/2 .d/2 | B z | f e/2 d/2 | g d | [F,,d]/2 c/2 .A/2 .[F,,B]/2 | [G,,G] z :|
+[V:2] !arpeggio![G,,DGB] z | !arpeggio![G,,DGB] z | !arpeggio![F,,DAc] z | !arpeggio![F,,DAc] z | !arpeggio![G,,DGB] z |
+[V:2] !arpeggio![G,,DGB] z | !arpeggio![D,A,c]/2 z/2 !arpeggio![D,A,c]/2 z/2 | !arpeggio![G,,GB] z :|: !arpeggio![D,A,c] z | !arpeggio![G,,GB] z |
+[V:2] !arpeggio![F,,DAc] z | G,/2 D/2 [GB] | !arpeggio![D,A,c] z | !arpeggio![G,,GB] z | !arpeggio![D,A,c] !arpeggio![D,A,c] | !arpeggio![G,,GB] z :|

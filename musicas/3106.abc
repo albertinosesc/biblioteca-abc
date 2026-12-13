@@ -1,0 +1,14 @@
+X:3106
+T:3106 - Andantino - Ferdinand Carulli
+C:Ferdinand Carulli
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:G
+[V:1] B/4 G/4 B/4 G/4 c/4 G/4 c/4 G/4 | d/4 G/4 d/4 G/4 B/2 e/4 f/4 | g/4 G/4 e/4 G/4 f/4 G/4 e/4 G/4 | e/4 G/4 e/4 G/4 d/2 z/2 | [Ac]/4 D/4 [Ac]/4 D/4 [Ac]/4 D/4 e/4 d/4 | [GB]/4 D/4 [GB]/4 D/4 [GB]/4 D/4 g/4 f/4 | C/2 c/4 [B,d]/4 A,/4 c/4 G,/4 B/4 | B/4 c/4 ^c/4 d/4 A/2 z/2 :| |: D/4 A/4 d/4 A/4 D/4 A/4 d/4 A/4 | G,/4 g/4 G,/4 d/4 G,/4 B/4 G,/4 d/4 | D/4 A/4 d/4 A/4 D/4 A/4 d/4 A/4 | G,/4 g/4 G,/4 d/4 G,/4 B/4 G,/4 d/4 | C/4 G/4 c/4 C/4 B,/4 G/4 d/4 B,/4 | D/4 c/4 d/4 D/4 E/4 B/4 e/4 E/4 | C/4 c/4 A/4 F/4 d/4 B/4 c/4 A/4 | G,/4 G/4 D/4 B,/4 G,/2 z/2 :|]
+[V:2] G,/2 G,/2 A,/2 A,/2 | B,/2 B,/2 B,/2 z/2 | E/2 D/2 D/2 D/2 | C/2 C/2 B,/2 z/2 | z/4 D/2 D/2 D/4 z/2 | z/4 D/2 D/2 D/4 z/2 | C/2 B,/2 A,/2 G,/2 | D D/2 z/2 :| |: D D | G,/2 G,/2 G,/2 G,/2 | D D | G,/2 G,/2 G,/2 G,/2 | C3/4 C/4 B,3/4 B,/4 | D3/4 D/4 E3/4 E/4 | C D/2 D/2 | G,3/4 B,/4 G,/2 z/2 :|]

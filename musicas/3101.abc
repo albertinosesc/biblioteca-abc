@@ -1,0 +1,14 @@
+X:3101
+T:3101 - Pavane - Anonyme
+C:Anonyme
+M:4/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=104
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Amin
+[V:1] A3/2 ^G/2 A1 B1 | c3/2 d/2 c1 e1 | d1 c1 c1 B1 | c2 c2 | A1 A/2 ^G/2 A1 B1 | c3/2 B/2 c/2 d/2 e1 | d1 c1 c1 B1 | c3 e1 | d3/2 c/2 B1 d1 | c3/2 B/2 A1 c1 | B1 A1 A1 ^G1 | A3 e1 | d3/2 c/2 B1 d1 | c3/2 B/2 A1 c1 | B1 A1 A1 ^G1 | A2 !arpeggio![A^c]2 |
+[V:2] A,3 G,1 | C3 C1 | G,1 A,1 G,2 | C2 C2 | A,3 G,1 | C3 C1 | G,1 A,1 G,2 | C2 C2 | G,3 G,1 | A,3 A,1 | E,1 F,1 E,2 | A,2 A,1 C1 | G,3 G,1 | A,3 A,1 | E,1 F,1 E,2 | A,2 !arpeggio![E,A,]2 |

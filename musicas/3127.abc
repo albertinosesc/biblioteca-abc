@@ -1,0 +1,22 @@
+X:3127
+T:3127 - Leçon X opus 60 - Fernando Sor
+C:Fernando Sor
+M:4/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=126
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] G | g e c G | z/2 D/2 G/2 B/2 d f | e/2 c/2 G/2 E/2 z/2 G/2 c/2 e/2 |
+[V:1] d/2 B/2 G/2 D/2 G, G | g e c G | z/2 D/2 G/2 B/2 d f | e/2 c/2 E,/2 G/2 F,/2 A/2 G,/2 B/2 |
+[V:1] C/2 c/2 E/2 G/2 z :|: G | g/2 e/2 ^c/2 e/2 A/2 c/2 A,/2 g/2- | g/2 f/2 e/2 f/2 d B,/2 d/2 |
+[V:1] C/2 e/2 E/2 g/2 D/2 f/2 C/2 e/2 | B,/2 d/2 c/2 ^f/2 [B,g]/2 z/2 =F,/2 B/2 | z/2 G/2 c/2 e/2 g/2 g/2 g/2 g/2 |
+[V:1] z/2 A/2 B/2 ^c/2 e d | z/2 G/2 c/2 e/2 z/2 d/2 f/2 B/2 | z/2 c/2 G/2 e/2 z :|
+[V:2] z | g/2 c/2 e/2 G/2 c/2 E/2 G/2 C/2 | B,2 z2 | z2 C2 |
+[V:2] z4 | g/2 c/2 e/2 G/2 c/2 E/2 G/2 C/2 | B,2 d/2 G/2 f/2 G/2 | z E, F, G, |
+[V:2] C E C :|: z | z2 A A, | D3 B, |
+[V:2] C E D C | B, A, G,/2 z/2 =F, | E,4 |
+[V:2] F,4 | G,2 G,2 | C2 C :|

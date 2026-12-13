@@ -1,0 +1,38 @@
+X:2990
+T:2990 - Soleares - Jean-François Delcamp
+C:Jean-François Delcamp
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=132
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] "^Solea" z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 ^G/2 B/2 e :| F/2 G/2 A/2 B/2 c/2 e/2 | C/2 D/2 E/2 F/2 G/2 A/2 |
+[V:1] G/2 A/2 G/2 F/2 D/2 F/2 | z/2 e/2 ^G/2 B/2 e |] "^Falseta 1" |: F,/2 A,/2 C/2 D/2 E/2 F/2 | z/2 e/2 ^G/2 B/2 e :|
+[V:1] F,/2 A,/2 C/2 D/2 E/2 F/2 | G F/2 E/2 D | C,/2 B,/2 A, G,/2 F,/2 | z/2 e/2 ^G/2 B/2 e |]
+[V:1] "^Falseta 2" |: z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 ^G/2 B/2 e :| z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 |
+[V:1] z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 ^G/2 B/2 e |] "^Falseta 3" z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 |
+[V:1] z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 ^G/2 B/2 e | (3z/2 e/2 e/2 (3z/2 e/2 e/2 (3z/2 e/2 e/2 | (3z/2 e/2 e/2 (3z/2 e/2 e/2 (3z/2 e/2 e/2 |
+[V:1] (3z/2 e/2 e/2 (3z/2 e/2 e/2 (3z/2 e/2 e/2 | z/2 e/2 ^G/2 B/2 e |] "^Falseta 4" |: z/2 c/2 z/2 B/2 z/2 A/2 | z/2 e/2 ^G/2 B/2 e :|
+[V:1] z/2 c/2 z/2 B/2 z/2 A/2 | z/2 ^G/2 z/2 A/2 z/2 B/2 | z/2 c/2 z/2 B/2 z/2 A/2 | z/2 e/2 ^G/2 B/2 e |]
+[V:1] "^Falseta 5" |: F,/2 G,/2 A,/2 B,/2 ^D/2 F/2 | z/2 e/2 ^G/2 B/2 e :| F,/2 G,/2 A,/2 B,/2 ^D/2 F/2 | F,/2 G,/2 A,/2 B,/2 ^D/2 F/2 |
+[V:1] F,/2 G,/2 A,/2 B,/2 ^D/2 F/2 | z/2 e/2 ^G/2 B/2 e |] "^Falseta 6" A G F | z/2 e/2 ^G/2 B/2 e | A G F | z/2 e/2 ^G/2 B/2 e |
+[V:1] A ^G F | E F G | A G F | z/2 e/2 ^G/2 B/2 e |] "^Final" F/2 G/2 A/2 B/2 c/2 B/2 | C/2 D/2 E/2 G/2 B/2 c/2 |
+[V:1] F/2 A/2 B/2 f/2 e/2 d/2 | z/2 e/2 ^G/2 B/2 e |] G F E | G F E | F G A | z/2 e/2 ^G/2 B/2 e |
+[V:1] E/2 ^G/2 D F | z/2 e/2 B/2 ^G/2 E | "^rit." z/2 e/2 z/2 e/2 z/2 e/2 | "^golpe" [E^GBe]3 |]
+[V:2] A,/2 z/2 C/2 z/2 F/2 z/2 | E,3 :| z3 | z3 |
+[V:2] z3 | E,3 |] |: z3 | E,3 :|
+[V:2] z3 | z3 | z3 | E,3 |]
+[V:2] |: A,/2 z/2 C/2 z/2 F/2 z/2 | E,3 :| A,/2 z/2 B,/2 z/2 D/2 z/2 | C/2 z/2 E/2 z/2 G/2 z/2 |
+[V:2] F/2 z/2 E/2 z/2 F/2 z/2 | E,3 |] A/2 z/2 B/2 z/2 A/2 z/2 | B/2 z/2 c/2 z/2 B/2 z/2 |
+[V:2] A/2 z/2 G/2 z/2 F/2 z/2 | E,3 | (3A/2 z/2 z/2 (3B/2 z/2 z/2 (3A/2 z/2 z/2 | (3B/2 z/2 z/2 (3c/2 z/2 z/2 (3B/2 z/2 z/2 |
+[V:2] (3A/2 z/2 z/2 (3G/2 z/2 z/2 (3F/2 z/2 z/2 | E,3 |] |: A/2 z/2 G/2 z/2 F/2 z/2 | E,3 :|
+[V:2] A/2 z/2 G/2 z/2 F/2 z/2 | E/2 z/2 F/2 z/2 =G/2 z/2 | A/2 z/2 G/2 z/2 F/2 z/2 | E,3 |]
+[V:2] |: z3 | E,3 :| z3 | z3 |
+[V:2] z3 | E,3 |] z3 | E,3 | z3 | E,3 |
+[V:2] z3 | z3 | z3 | E,3 |] z3 | z3 |
+[V:2] z3 | E,3 |] z3 | z3 | z3 | E,3 |
+[V:2] z3 | E,3 | F/2 z/2 E/2 z/2 F/2 z/2 | [E,B,]3 |]

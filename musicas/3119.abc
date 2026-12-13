@@ -1,0 +1,14 @@
+X:3119
+T:3119 - 2 Villanos - Gaspar Sanz
+C:Gaspar Sanz
+M:2/2
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=104
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:D
+[V:1] "^Villano" "^D" [Adf] [Adf] | [Adf] [Adf] "^G" [GBg] [GBg] | "^D" [Adf]2 [Adf] [Adf] | [Adf] [Adf] "^A" [EAce] [EAce] | [Adf]2 :| "^Otro [Villano]" "^A" [EAce] [EAce] | [EAce] [EAce] "^D" [Adf] [Adf] | "^A" [EAce]2 [EAce] [EAce] | [EAce] [EAce] "^E" [^GBe] [EAce] | [EAce]2 :|
+[V:2] D D | D D D D | D2 D D | D D A, A, | D2 :| A, A, | A, A, D D | A,2 A, A, | A, A, E A, | A,2 :|

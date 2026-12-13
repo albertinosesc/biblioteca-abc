@@ -1,0 +1,32 @@
+X:2989
+T:2989 - Leçon V opus 60 - Fernando Sor
+C:Fernando Sor
+M:6/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/8=76
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] z/2 A/2 B/2 c/2 d/2 e/2 | z/2 d/2 e/2 f/2 d/2 B/2 | z/2 ^G/2 B/2 z/2 e/2 d/2 | z/2 c/2 B/2 (d/2 c/2) B/2 |
+[V:1] z/2 A/2 B/2 c/2 d/2 e/2 | z/2 d/2 e/2 f/2 d/2 B/2 | z/2 ^G/2 B/2 A/2 E/2 c/2 | B/2 ^G/2 e3/2 z/2 :|
+[V:1] |: z/2 ^G/2 B/2 e/2 d/2 B/2 | c/2 A/2 c/2 e/2 c/2 A/2 | z/2 ^G/2 B/2 e/2 d/2 B/2 | z/2 c/2 B/2 A/2 c/2 e/2 |
+[V:1] z/2 f/2 f/2 z/2 B/2 B/2 | z/2 e/2 e/2 z/2 A/2 A/2 | z/2 B/2 B/2 z/2 ^G/2 G/2 | "^Fine" A/2 E/2 z3/2 z/2 :|
+[V:1] [K:D] |: z/2 c/2 A/2 e3/2 | z/2 d/2 c/2 B3/2 | z/2 c/2 B/2 A/2 B/2 c/2 | B/2 e/2 ^d/2 (e/2 d/2) =d/2 |
+[V:1] z/2 c/2 d/2 e3/2 | z/2 d/2 c/2 B3/2 | z/2 c/2 e/2 d/2 B/2 G/2 | A/2 c/2 z3/2 z/2 :|
+[V:1] |: z/2 G/2 B/2 d3/2 | z/2 c/2 e/2 g3/2 | z/2 f/2 e/2 d/2 c/2 B/2 | c/2 d/2 ^d/2 e/2 c/2 A/2 |
+[V:1] z/2 G/2 B/2 d3/2 | z/2 c/2 e/2 g3/2- | g/2 f/2 ^d/2 B/2 A/2 F/2 | z/2 G/2 B/2 e/2 d/2 B/2 |
+[V:1] z/2 c/2 A/2 e3/2 | z/2 d/2 c/2 B3/2 | z/2 c/2 B/2 F/2 G/2 c/2 | B/2 e/2 ^d/2 (f/2 e/2) =d/2 |
+[V:1] z/2 c/2 d/2 e3/2- | e/2 d/2 c/2 g3/2- | g/2 e/2 c/2- c/2 d/2 B/2 | "^D.C. al Fine" A/2 E/2 c3/2 z/2 :|
+[V:2] A,3 | D3 | B,3/2 E,3/2 | A,3 |
+[V:2] A,3 | D3 | B,3 | z3/2 E,3/2 :|
+[V:2] |: B,3- | B,3 | E,3 | A,3 |
+[V:2] D3/2 G3/2 | C3/2 F3/2 | D3/2 B,3/2 | z1 A,3/2 z/2 :|
+[V:2] [K:D] |: A,3 | E,3 | E,3 | E,3 |
+[V:2] A,3 | E,3 | E,3 | z1 A,3/2 z/2 :|
+[V:2] |: E,3 | E,3 | E,3- | E,3 |
+[V:2] E,3 | E,3 | E,3 | B,3 |
+[V:2] A,3 | E,3 | A,3 | E,3 |
+[V:2] A,3 | D3 | E3/2 E,3/2 | A,3/2 A,1 z/2 :|

@@ -1,0 +1,20 @@
+X:3132
+T:3132 - Dans les jardins d'mon père - Anonyme
+C:Anonyme
+M:6/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:G
+[V:1] B/2 | B c/2 B A/2 | G3/2 G G/2 | d d/2 e e/2 | d3/2- d B/2 |
+[V:1] B c/2 B A/2 | G3/2 G G/2 | d d/2 e e/2 | d3/2- d d/2 | e e/2 e B/2 |
+[V:1] c3/2 c c/2 | d d/2 d A/2 | B3 | G3/2 A/2 B/2 c/2 | B3/2 d3/2 | A c/2 B A/2 |
+[V:1] G E/2 D3/2 | G3/2 A/2 B/2 c/2 | B3/2 d3/2 | A c/2 B A/2 | G3 |]
+[V:2] z/2 | G,3/2 G,3/2 | [B,,D]3 | [B,,G]3/2 [C,G]3/2 | [B,,G]3 |
+[V:2] G,3/2 G,3/2 | [B,,D]3 | [B,,G]3/2 [C,G]3/2 | [B,,G]3 | [B,,^G]3/2 [B,,^G]3/2 |
+[V:2] [A,,A]3 | [F,,A]3/2 F,3/2 | [G,,G]3 | [G,,D]3/2 [F,,D]3/2 | [G,,D]3 | C3/2 D3/2 |
+[V:2] G,3 | [G,,D]3/2 [F,,D]3/2 | [G,,D]3 | C3/2 D3/2 | [G,,D]3 |]

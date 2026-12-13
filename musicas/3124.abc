@@ -1,0 +1,24 @@
+X:3124
+T:3124 - Andante n°1 opus 44 - Fernando Sor
+C:Fernando Sor
+M:4/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=76
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] e | c G E C | B,/2 D/2 G/2 B/2 d f | d B G F | E/2 G/2 c/2 e/2 g G |
+[V:1] A c d f | G B c e | d A d c | c/2 B/2 A/2 G/2 G, e | c G E C |
+[V:1] B,/2 D/2 G/2 B/2 d f | d B G F | E/2 G/2 c/2 e/2 g G | A F, B G, | c A, d B, | [Ce] [Ec] [Fd] [GB] |
+[V:1] [Cc] G C e | d G g B | c e A c | ^F A D d | c [GB] G, d | B G B, g |
+[V:1] e G C e/2 c/2 | [DB] d c A | G D G, e | c G E C | B,/2 D/2 G/2 B/2 d f | d B G F |
+[V:1] E/2 G/2 c/2 e/2 g G | A F, B G, | c A, d B, | [Ce] [Ec] [Fd] [GB] | c [EG] C2 |]
+[V:2] z | z4 | z4 | z4 | z4 |
+[V:2] z4 | z4 | z4 | z4 | z4 |
+[V:2] z4 | z4 | z4 | z4 | z4 | z4 |
+[V:2] z4 | z4 | z4 | z4 | z4 | z4 |
+[V:2] z4 | z4 | z4 | z4 | z4 | z4 |
+[V:2] z4 | z4 | z4 | z4 | C2 C2 |]

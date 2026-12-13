@@ -1,0 +1,22 @@
+X:3136
+T:3136 - Carnet de notes n°2 - Jean-François Delcamp
+C:Jean-François Delcamp
+M:6/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/8=52
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] e/2 | f/2 A/2 c/2 B/2 G/2 D/2 | E F,/2 A,/2 D/2 C/2 | "^rall."B, A,/2 A,/2 B,/2 C/2 | B,3/2- B, e/2 |
+[V:1] "^a tempo"g/2 A/2 c/2 f/2 e3/4 d/4 | e c/2 A G/2 | F/2 A/2 c/2 e/2 d3/4 c/4 | B c/2 A3/2 |
+[V:1] e e/2 g g/2 | [F,c] [F,c]/2 [G,e] [G,e]/2 | A A/2 c c/2 | B B/2 c3/2 |
+[V:1] C/2 G/2 e/2 D/2 B/2 g/2 | A,/2 A/2 e/2 E,/2 c/2 G/2 | z D/2 z/2 G/2 B/2 | z/2 e/2 A/2 B/2 c |
+[V:1] e/2 c/2 e/2 g/2 B/2 g/2 | c/2 A/2 c/2 e/2 E/2 G/2 | F,/2 A,/2 D/2 B,/2 G/2 D/2 | "^rall."E/2 G/2 c/2 G/2 c/2 B/2 | c3/2 z3/2 |]
+[V:2] z/2 | D3/2 E,3/2 | A,,3 | z3 | z3 |
+[V:2] D3/2 G3/2 | A,3/2 z3/2 | A,3/2 [A,,F]3/2 | [E,,G]3/2 A, A,/2 |
+[V:2] c c/2 B B/2 | A, A,/2 E, E,/2 | A, A,/2 D D/2 | G G/2 G3/2 |
+[V:2] C3/2 D3/2 | A,3/2 E,3/2 | F,3/2 G,3/2 | C3/2 z3/2 |
+[V:2] z3 | z3 | z3 | z3 | C3/2 z3/2 |]

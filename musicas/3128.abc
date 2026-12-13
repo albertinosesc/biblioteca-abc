@@ -1,0 +1,22 @@
+X:3128
+T:3128 - Andante opus 59 - Matteo Carcassi
+C:Matteo Carcassi
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=104
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] !p!e/2 | A/2 c/2 B/2 A/2 | [^GB] z/2 e/2 | B/2 d/2 c/2 B/2 | [A,c] z/2 !mf!e/2 | [df] [ce] |
+[V:1] [df]3/2- [ce]/2 | [Bd] [Ac] | [^GB] z/2 !f!e/2 | c/2 B/2 c/2 e/2 | A/2 B/2 c/2 ^c/2 | d/2 f/2 d/2 c/2 | B/2 c/2 d/2 ^d/2 |
+[V:1] e/2 f/2 e/2 d/2 | c/2 e/2 F/2 A/2 | D/2 B/2 E/2 ^G/2 | A/2 B/2 c/2 A/2 | z/2 ^G/2 B/2 d/2 | z/2 c/2 B/2 A/2 |
+[V:1] z/2 B/2 A/2 ^G/2 | A/2 B/2 c/2 e/2 | z/2 ^G/2 B/2 c/2 | A/2 F/2 F/2 A/2 | D/2 B/2 E/2 ^G/2 | A/2 F/2 F/2 A/2 |
+[V:1] D/2 B/2 E/2 ^G/2 | "^dim."C/2 e/2 F/2 A/2 | D/2 f/2 E/2 ^G/2 | !pp!A,/2 A/2 B/2 c/2 | A/2 B/2 c/2 A/2 | A3/2 |]
+[V:2] z/2 | A,2 | z/2 E,/2 E,/2 z/2 | E,2 | z/2 A,/2 A,/2 z/2 | z/2 A,/2 z/2 A,/2 |
+[V:2] z/2 A,/2 A,/2 z/2 | z/2 E,/2 z/2 A,/2 | E, z | E2 | F2 | D2 | G2 |
+[V:2] E,2 | A, F | D E | A,2 | E,2 | A,2 |
+[V:2] E,2 | A,2 | E,2 | A, F | D E | A, F |
+[V:2] D E | C F | D E | A,2 | A,2 | A,3/2 |]

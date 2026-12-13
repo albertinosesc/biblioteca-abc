@@ -1,0 +1,14 @@
+X:3114
+T:3114 - Poco Allegretto opus 241 - Ferdinando Carulli
+C:Ferdinando Carulli
+M:6/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/8=80
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:A
+[V:1] A c/2 | [ce] [ce]/2 [df] ^d/2 | [ce] [ce]/2 [Ac] [Ac]/2 | [Bd] [Bd]/2 [Ac] [Ac]/2 | [GB] [GB]/2 A c/2 | [ce] [ce]/2 [df] ^d/2 | [ce] [ce]/2 [Ac] [ce]/2 | [Bd] [Bd]/2 [GB] [GB]/2 | A z/2 :| |: E G/2 | [GB] [GB]/2 [Bd] [Bd]/2 | [Ac] [Ac]/2 [ce] [ce]/2 | [Bd] [Bd]/2 [Ac] [Ac]/2 | [GB] [GB]/2 E G/2 | [GB] [GB]/2 [Bd] [Bd]/2 | [Ac] [Ac]/2 [ce] [ce]/2 | [Bd] [Bd]/2 [GB] [GB]/2 | A z/2 :|
+[V:2] z3/2 | A,3/2 A,3/2 | A,3/2 A,3/2 | E,3/2 E,3/2 | E,3/2 z z/2 | A,3/2 A,3/2 | A,3/2 A,3/2 | E,3/2 E,3/2 | A, z/2 :| |: z z/2 | E,3/2 E,3/2 | E,3/2 E,3/2 | E,3/2 E,3/2 | E,3/2 z z/2 | E,3/2 E,3/2 | E,3/2 E,3/2 | E,3/2 E,3/2 | A, z/2 :|

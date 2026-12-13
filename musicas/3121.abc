@@ -1,0 +1,14 @@
+X:3121
+T:3121 - Leçon I opus 31 - Fernando Sor
+C:Fernando Sor
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=184
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] G | e2 c | G c e | g' f d | B2 G | G2 c | c B c | d3 | G G G | e2 c | G c e | g' ^f =f | d B G | c2 e | A d B | c2 e | c z :| |: G | f G f | e G e | d G d | c G c | B G d | c G e | d3 | G G G | e2 c | G c e | g' ^f =f | d B G | c e c | A d B | c3- | c z :|
+[V:2] z | C3 | E3 | D3 | F3 | E3 | E D C | B,3 | z3 | C3 | E3 | D3 | F3 | E G C | F2 G | C E G | [CE] z :| |: z | D3 | C3 | F3 | E3 | D2 F | E2 C | B,3 | z3 | C3 | E3 | D3 | F3 | E C E | F2 G | C E G | C z :|

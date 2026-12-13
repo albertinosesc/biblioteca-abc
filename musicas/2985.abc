@@ -1,0 +1,26 @@
+X:2985
+T:2985 - Leçon IV opus 60 - Fernando Sor
+C:Fernando Sor
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=76
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] G | _E3/4 D/4 C, c | B3/4 c/4 d G | c3/4 d/4 _e/2 =e/2 f/2 ^f/2 |
+[V:1] g G G | c3/4 d/4 _e d3/4 c/4 | _B3/4 _A/4 G/2 F/2 _E/2 D/2 | C, _A F3/4 D/4 |
+[V:1] _E z :| |: _B | g3/4 f/4 e c | _a3/4 g/4 f _e |
+[V:1] _d/2 c/2 =d/2 _a/2 f/2 d/2 | c B G | f3/4 d/4 B G | c3/4 d/4 _e/2 d/2 c/2 _B/2 |
+[V:1] _A/2 G/2 F/2 _E/2 D/2 C,/2 | G G, G | _E3/4 D/4 C, c | B3/4 c/4 d G |
+[V:1] c3/4 d/4 _e/2 =e/2 f/2 ^f/2 | g G g3/4 f/4 | e/2 g/2 e/2 c/2 _B/2 G/2 | F3/4 G/4 _A G/2 ^F/2 |
+[V:1] G3/4 c/4 _e d3/4 B/4 | c C, :|
+[V:2] z | z3 | z3 | z3 |
+[V:2] z3 | z3 | z3 | z3 |
+[V:2] z2 :| |: z | z3 | z3 |
+[V:2] z3 | z3 | z3 | z3 |
+[V:2] z3 | z3 | z3 | z3 |
+[V:2] z3 | z3 | z3 | z3 |
+[V:2] z3 | z2 :|

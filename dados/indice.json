@@ -1,5 +1,5 @@
 {
- "total": 22065,
+ "total": 22125,
  "musicas": [
   {
    "linha": 2,
@@ -14502,6 +14502,101 @@
    "arquivo": "musicas/2981.abc"
   },
   {
+   "linha": 2982,
+   "titulo": "2982 - Troisyesme Bransle de Poictou - Adrian Le Roy",
+   "arquivo": "musicas/2982.abc"
+  },
+  {
+   "linha": 2983,
+   "titulo": "2983 - Danse d'Avila - Anonyme",
+   "arquivo": "musicas/2983.abc"
+  },
+  {
+   "linha": 2984,
+   "titulo": "2984 - Oh! Susanna - Stephen Collins Foster",
+   "arquivo": "musicas/2984.abc"
+  },
+  {
+   "linha": 2985,
+   "titulo": "2985 - Leçon IV opus 60 - Fernando Sor",
+   "arquivo": "musicas/2985.abc"
+  },
+  {
+   "linha": 2986,
+   "titulo": "2986 - Atoye - Anonyme",
+   "arquivo": "musicas/2986.abc"
+  },
+  {
+   "linha": 2987,
+   "titulo": "2987 - Danse Polonaise - Juan Bobrowitz",
+   "arquivo": "musicas/2987.abc"
+  },
+  {
+   "linha": 2988,
+   "titulo": "2988 - Malagueña - Jean-François Delcamp",
+   "arquivo": "musicas/2988.abc"
+  },
+  {
+   "linha": 2989,
+   "titulo": "2989 - Leçon V opus 60 - Fernando Sor",
+   "arquivo": "musicas/2989.abc"
+  },
+  {
+   "linha": 2990,
+   "titulo": "2990 - Soleares - Jean-François Delcamp",
+   "arquivo": "musicas/2990.abc"
+  },
+  {
+   "linha": 2991,
+   "titulo": "2991 - Quatre Accords - Jean-François Delcamp",
+   "arquivo": "musicas/2991.abc"
+  },
+  {
+   "linha": 2992,
+   "titulo": "2992 - Que ne suis-je la fougère - Anonyme",
+   "arquivo": "musicas/2992.abc"
+  },
+  {
+   "linha": 2993,
+   "titulo": "2993 - Allegretto - Ferdinando Carulli",
+   "arquivo": "musicas/2993.abc"
+  },
+  {
+   "linha": 2994,
+   "titulo": "2994 - La Sautillante - Ferdinando Carulli",
+   "arquivo": "musicas/2994.abc"
+  },
+  {
+   "linha": 2995,
+   "titulo": "2995 - Arpeggi di tre note - Ferdinando Carulli",
+   "arquivo": "musicas/2995.abc"
+  },
+  {
+   "linha": 2996,
+   "titulo": "2996 - Escozzese N°13 opus 24 - Mauro Giuliani",
+   "arquivo": "musicas/2996.abc"
+  },
+  {
+   "linha": 2997,
+   "titulo": "2997 - Andante Affettuoso - Joseph Meissonnier",
+   "arquivo": "musicas/2997.abc"
+  },
+  {
+   "linha": 2998,
+   "titulo": "2998 - Choral - Hans Judenkönig",
+   "arquivo": "musicas/2998.abc"
+  },
+  {
+   "linha": 2999,
+   "titulo": "2999 - Leccion 8a - Dionisio Aguado",
+   "arquivo": "musicas/2999.abc"
+  },
+  {
+   "linha": 3000,
+   "titulo": "3000 - Leccion 8b - Dionisio Aguado",
+   "arquivo": "musicas/3000.abc"
+  },
+  {
    "linha": 3001,
    "titulo": "3001 - Caitlin Triall",
    "arquivo": "musicas/3001.abc"
@@ -14560,6 +14655,11 @@
    "linha": 3012,
    "titulo": "3012 - Castles in the Air",
    "arquivo": "musicas/3012.abc"
+  },
+  {
+   "linha": 3013,
+   "titulo": "3013 - Leccion 9a - Dionisio Aguado",
+   "arquivo": "musicas/3013.abc"
   },
   {
    "linha": 3014,
@@ -14995,6 +15095,206 @@
    "linha": 3100,
    "titulo": "3100 - Foul Weather Call",
    "arquivo": "musicas/3100.abc"
+  },
+  {
+   "linha": 3101,
+   "titulo": "3101 - Pavane - Anonyme",
+   "arquivo": "musicas/3101.abc"
+  },
+  {
+   "linha": 3102,
+   "titulo": "3102 - Andante Op.168 N°1 - Joseph Küffner",
+   "arquivo": "musicas/3102.abc"
+  },
+  {
+   "linha": 3103,
+   "titulo": "3103 - Pavane - Thoinot Arbeau",
+   "arquivo": "musicas/3103.abc"
+  },
+  {
+   "linha": 3104,
+   "titulo": "3104 - Chaconne - Nicolas Derosiers",
+   "arquivo": "musicas/3104.abc"
+  },
+  {
+   "linha": 3105,
+   "titulo": "3105 - Andante Op. 168 N°2 (duo) - Joseph Küffner",
+   "arquivo": "musicas/3105.abc"
+  },
+  {
+   "linha": 3106,
+   "titulo": "3106 - Andantino - Ferdinand Carulli",
+   "arquivo": "musicas/3106.abc"
+  },
+  {
+   "linha": 3107,
+   "titulo": "3107 - Irish Tune - Anonyme",
+   "arquivo": "musicas/3107.abc"
+  },
+  {
+   "linha": 3108,
+   "titulo": "3108 - Menuet - Johann-Philipp Krieger",
+   "arquivo": "musicas/3108.abc"
+  },
+  {
+   "linha": 3109,
+   "titulo": "3109 - Gigue - John Anton Logy",
+   "arquivo": "musicas/3109.abc"
+  },
+  {
+   "linha": 3110,
+   "titulo": "3110 - Menuet Z. 649 - Henry Purcell",
+   "arquivo": "musicas/3110.abc"
+  },
+  {
+   "linha": 3111,
+   "titulo": "3111 - Écossaise n°10 opus 33 - Mauro Giuliani",
+   "arquivo": "musicas/3111.abc"
+  },
+  {
+   "linha": 3112,
+   "titulo": "3112 - Ländler Op. 168 N°11 (duo) - Joseph Küffner",
+   "arquivo": "musicas/3112.abc"
+  },
+  {
+   "linha": 3113,
+   "titulo": "3113 - Valse Variée Opus 241 - Ferdinando Carulli",
+   "arquivo": "musicas/3113.abc"
+  },
+  {
+   "linha": 3114,
+   "titulo": "3114 - Poco Allegretto opus 241 - Ferdinando Carulli",
+   "arquivo": "musicas/3114.abc"
+  },
+  {
+   "linha": 3115,
+   "titulo": "3115 - La Tarentela - Gaspar Sanz",
+   "arquivo": "musicas/3115.abc"
+  },
+  {
+   "linha": 3116,
+   "titulo": "3116 - Rondo Opus 241 - Ferdinando Carulli",
+   "arquivo": "musicas/3116.abc"
+  },
+  {
+   "linha": 3117,
+   "titulo": "3117 - Sauteuse opus 59 - Matteo Carcassi",
+   "arquivo": "musicas/3117.abc"
+  },
+  {
+   "linha": 3118,
+   "titulo": "3118 - Dance de las Hachas - Gaspar Sanz",
+   "arquivo": "musicas/3118.abc"
+  },
+  {
+   "linha": 3119,
+   "titulo": "3119 - 2 Villanos - Gaspar Sanz",
+   "arquivo": "musicas/3119.abc"
+  },
+  {
+   "linha": 3120,
+   "titulo": "3120 - Valse - Ferdinand Carulli",
+   "arquivo": "musicas/3120.abc"
+  },
+  {
+   "linha": 3121,
+   "titulo": "3121 - Leçon I opus 31 - Fernando Sor",
+   "arquivo": "musicas/3121.abc"
+  },
+  {
+   "linha": 3122,
+   "titulo": "3122 - Leçon VIII opus 60 - Fernando Sor",
+   "arquivo": "musicas/3122.abc"
+  },
+  {
+   "linha": 3123,
+   "titulo": "3123 - Leçon IX opus 60 - Fernando Sor",
+   "arquivo": "musicas/3123.abc"
+  },
+  {
+   "linha": 3124,
+   "titulo": "3124 - Andante n°1 opus 44 - Fernando Sor",
+   "arquivo": "musicas/3124.abc"
+  },
+  {
+   "linha": 3125,
+   "titulo": "3125 - Leçon VI opus 60 - Fernando Sor",
+   "arquivo": "musicas/3125.abc"
+  },
+  {
+   "linha": 3126,
+   "titulo": "3126 - Allegretto n°2 opus 44 - Fernando Sor",
+   "arquivo": "musicas/3126.abc"
+  },
+  {
+   "linha": 3127,
+   "titulo": "3127 - Leçon X opus 60 - Fernando Sor",
+   "arquivo": "musicas/3127.abc"
+  },
+  {
+   "linha": 3128,
+   "titulo": "3128 - Andante opus 59 - Matteo Carcassi",
+   "arquivo": "musicas/3128.abc"
+  },
+  {
+   "linha": 3129,
+   "titulo": "3129 - Amusement Op.18 No.10 - Felix Horetzky",
+   "arquivo": "musicas/3129.abc"
+  },
+  {
+   "linha": 3130,
+   "titulo": "3130 - Écossaise Op.168 N°16 - Joseph Küffner",
+   "arquivo": "musicas/3130.abc"
+  },
+  {
+   "linha": 3131,
+   "titulo": "3131 - Ejercicio n°6 - José Ferrer y Esteve",
+   "arquivo": "musicas/3131.abc"
+  },
+  {
+   "linha": 3132,
+   "titulo": "3132 - Dans les jardins d'mon père - Anonyme",
+   "arquivo": "musicas/3132.abc"
+  },
+  {
+   "linha": 3133,
+   "titulo": "3133 - A Canoa Virou - Anonyme",
+   "arquivo": "musicas/3133.abc"
+  },
+  {
+   "linha": 3134,
+   "titulo": "3134 - Leçon XV opus 60 - Fernando Sor",
+   "arquivo": "musicas/3134.abc"
+  },
+  {
+   "linha": 3135,
+   "titulo": "3135 - Red River Valley - Anonyme",
+   "arquivo": "musicas/3135.abc"
+  },
+  {
+   "linha": 3136,
+   "titulo": "3136 - Carnet de notes n°2 - Jean-François Delcamp",
+   "arquivo": "musicas/3136.abc"
+  },
+  {
+   "linha": 3137,
+   "titulo": "3137 - Torneo - Gaspar Sanz",
+   "arquivo": "musicas/3137.abc"
+  },
+  {
+   "linha": 3138,
+   "titulo": "3138 - Batalla - Gaspar Sanz",
+   "arquivo": "musicas/3138.abc"
+  },
+  {
+   "linha": 3139,
+   "titulo": "3139 - Petit Boogie - Jean-François Delcamp",
+   "arquivo": "musicas/3139.abc"
+  },
+  {
+   "linha": 3140,
+   "titulo": "3140 - Dos Palomas - Anonyme",
+   "arquivo": "musicas/3140.abc"
   },
   {
    "linha": 3244,

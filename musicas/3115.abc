@@ -1,0 +1,14 @@
+X:3115
+T:3115 - La Tarentela - Gaspar Sanz
+C:Gaspar Sanz
+M:3/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/8=108
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] "^A min" z/2 [EAce]/2 [EAce]/2 | [EAce] [EAce]/2 | "^G" [GBg] [GBg]/2 | "^C" [EGce] [EGce]/2 | [EGce]/2 [EGce]/2 [EGce]/2 | "^D min" [Adf]/2 [Adf]/2 [Adf]/2 | "^E" [^GBe] [^GBe]/2 | "^A min" [EAce] [EAce]/2 :|
+[V:2] z/2 A,/2 A,/2 | A, A,/2 | D D/2 | C C/2 | C/2 C/2 C/2 | D/2 D/2 D/2 | E E/2 | A, A,/2 :|

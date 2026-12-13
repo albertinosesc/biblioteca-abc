@@ -1,0 +1,14 @@
+X:3112
+T:3112 - Ländler Op. 168 N°11 (duo) - Joseph Küffner
+C:Joseph Küffner
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] e/2 f/2 | e d/2 G/2 d/2 G/2 | c e/2 G/2 e/2 f/2 | g d/2 G/2 d/2 G/2 | g e/2 G/2 e/2 f/2 | e d/2 G/2 d/2 G/2 | c e/2 G/2 e/2 f/2 | g d/2 G/2 f/2 G/2 | c2 :| (^c/2 d/2) | d c/2 D/2 A/2 D/2 | e d/2 G/2 B/2 G/2 | d c/2 D/2 A/2 D/2 | G/2 (^c/2 d/2) f/2 e | e d/2 G/2 d/2 G/2 | c e/2 G/2 e/2 f/2 | g d/2 G/2 f/2 G/2 | c2 :|]
+[V:2] z | G, [FGB] [FGB] | C [EGc] [EGc] | G, [FGB] [FGB] | C [EGc] [EGc] | G, [FGB] [FGB] | C [EGc] [EGc] | G, [FGB] [FGB] | C [EGc] :| z | !arpeggio![DA^c^f] z !arpeggio![DA^c^f] | !arpeggio![E,GBe] z !arpeggio![E,GBe] | !arpeggio![DA^c^f] z !arpeggio![DA^c^f] | !arpeggio![E,GBe] z2 | G, [FGB] [FGB] | C [EGc] [EGc] | G, [FGB] [FGB] | C [EGc] :|]

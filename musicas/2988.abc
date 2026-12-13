@@ -1,0 +1,40 @@
+X:2988
+T:2988 - Malagueña - Jean-François Delcamp
+C:Jean-François Delcamp
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=168
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] z A/2 B/2 c | z B A | z A/2 B/2 c | z B A |
+[V:1] z G A/2 B/2 | z A G | z F/2 G/2 A | z G F |
+[V:1] z E/2 F/2 E | z ^D F | z E/2 F/2 E | z ^D F |
+[V:1] E ^G B | E ^G B | A B c | d e f |
+[V:1] z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 |
+[V:1] z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 | z/2 e/2 z/2 e/2 z/2 e/2 |
+[V:1] z ^G/2 B/2 e | z ^G/2 B/2 e | A c B | A G F |
+[V:1] z ^G/2 B/2 e | z ^G/2 B/2 e | A B c | d e f |
+[V:1] z E/2 F/2 E | z ^D F | z E/2 F/2 E | z ^D F |
+[V:1] z/2 B/2 ^G/2 E/2 B | z/2 c/2 A/2 E/2 c | z/2 B/2 A/2 G/2 A/2 F/2 | z [^GBe] [^GBe] |
+[V:1] E/2 ^G/2 B/2 d/2 B/2 d/2 | c/2 A/2 B/2 c/2 B/2 A/2 | G/2 B/2 G/2 F/2 A/2 ^G/2 | z/2 e/2 ^G/2 B/2 e |
+[V:1] E ^G F | E F E | ^D E F | z ^G/2 B/2 e |
+[V:1] z E/2 F/2 E | z B e | z [^GBe]2- | [^GBe]3 |
+[V:1] !fermata!!arpeggio![^GBe]3 |]
+[V:2] A,3 | A,3 | A,3 | A,3 |
+[V:2] G,3 | G,3 | F,3 | F,3 |
+[V:2] E,3 | E,3 | E,3 | E,3 |
+[V:2] z3 | z3 | z3 | z3 |
+[V:2] E,/2 z/2 ^G,/2 z/2 B,/2 z/2 | E,/2 z/2 ^G,/2 z/2 B,/2 z/2 | A,/2 z/2 C/2 z/2 B,/2 z/2 | A,/2 z/2 G,/2 z/2 F,/2 z/2 |
+[V:2] E,/2 z/2 ^G,/2 z/2 B,/2 z/2 | E,/2 z/2 ^G,/2 z/2 B,/2 z/2 | A,/2 z/2 B,/2 z/2 C/2 z/2 | D/2 z/2 E/2 z/2 F/2 z/2 |
+[V:2] E3 | E3 | z3 | z3 |
+[V:2] E3 | E3 | z3 | z3 |
+[V:2] E,3 | E, z2 | E,3 | E, z2 |
+[V:2] E3 | A,3 | F,3 | E3 |
+[V:2] z3 | z3 | z3 | E,3 |
+[V:2] z3 | z3 | z3 | E3 |
+[V:2] E,3 | ^G3 | E,3- | E,3 |
+[V:2] !arpeggio![E,B,E]3 |]

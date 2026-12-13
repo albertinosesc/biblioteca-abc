@@ -1,0 +1,18 @@
+X:2991
+T:2991 - Quatre Accords - Jean-François Delcamp
+C:Jean-François Delcamp
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] "^C" !arpeggio![EGce]3 | "^A min" !arpeggio![EAce]3 | "^D min" !arpeggio![Adf]3 | "^G7" !arpeggio![DGBf]3 |]
+[V:1] "^arpeggio" |: !arpeggio![EGce]3 | !arpeggio![EAce]3 | !arpeggio![Adf]3 | !arpeggio![DGBf]3 :|
+[V:1] |: z [EGc] [EGc] | z [EAc] [EAc] | z [Adf] [Adf] | z [GBf] [GBf] :| !arpeggio![EGce]3 |]
+[V:2] C3 | A,3 | D3 | [G,B,]3 |]
+[V:2] |: C3 | A,3 | D3 | [G,B,]3 :|
+[V:2] |: C3 | A,3 | D3 | G,3 :| C3 |]

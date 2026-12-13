@@ -1,0 +1,14 @@
+X:3120
+T:3120 - Valse - Ferdinand Carulli
+C:Ferdinand Carulli
+M:3/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/8=63
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:A
+[V:1] A/2 c/2 e/2 | e/2 c/2 A/2 | d/2 B/2 G/2 | A/2 c/2 e/2 | A/2 c/2 e/2 | e/2 c/2 A/2 | d/2 B/2 G/2 | A z/2 :| |: [GB]/2 e/2 e/2 | [Ac]/2 e/2 e/2 | [Bd]/2 e/2 e/2 | [Ac]/2 e/2 e/2 | [GB]/2 e/2 e/2 | [Ac]/2 e/2 e/2 | d/2 B/2 G/2 | A z/2 :| |: A,/2 g'/2 a'/2 | D/2 f/2 e/2 | E,/2 d/2 B/2 | A,/2 c/2 e/2 | A,/2 g'/2 a'/2 | D/2 f/2 e/2 | E,/2 d/2 B/2 | A z/2 :|
+[V:2] A,3/2 | A,3/2 | E,3/2 | A,3/2 | A,3/2 | A,3/2 | E,3/2 | A, z/2 :| |: E,3/2 | E,3/2 | E,3/2 | E,3/2 | E,3/2 | E,3/2 | E,3/2 | A, z/2 :| |: A,3/2 | D3/2 | E,3/2 | A,3/2 | A,3/2 | D3/2 | E,3/2 | A, z/2 :|

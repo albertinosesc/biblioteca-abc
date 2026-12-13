@@ -1,0 +1,24 @@
+X:2983
+T:2983 - Danse d'Avila - Anonyme
+C:Anonyme
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=160
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:A
+[V:1] A/2 c/2 | e e e | e d f | e c e |
+[V:1] e d f | e c e | e d f | e3 |
+[V:1] z A/2 A/2 A/2 B/2 | c c c | e d B | A2 e |
+[V:1] e c e | e d f | e c e | e d f |
+[V:1] e c e | e d f | e3 | z A/2 A/2 A/2 B/2 |
+[V:1] c c c | e d B | A2 z | z2 |]
+[V:2] z | A,3 | E,3 | A,3 |
+[V:2] E,3 | A,3 | E,3 | A,2 E, |
+[V:2] A, z2 | A,3 | E,3 | A,2 z |
+[V:2] A,3 | E,3 | A,3 | E,3 |
+[V:2] A,3 | E,3 | A,2 E, | A, z2 |
+[V:2] A,3 | E,3 | A,2 E, | A,2 |]

@@ -1,0 +1,26 @@
+X:2993
+T:2993 - Allegretto - Ferdinando Carulli
+C:Ferdinando Carulli
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=120
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] z/2 e/2 z/2 e/2 | z/2 f/2 z/2 f/2 | z/2 e/2 z/2 e/2 | z/2 g/2 z/2 g/2 | z/2 e/2 z/2 e/2 | z/2 f/2 z/2 f/2 |
+[V:1] e/2 z/2 d/2 z/2 | c z :| |: d/2 z/2 B/2 z/2 | c/2 z/2 A/2 z/2 | B/2 z/2 G/2 z/2 | A/2 B/2 c/2 =c/2 |
+[V:1] d/2 z/2 B/2 z/2 | c/2 z/2 A/2 z/2 | B/2 z/2 A/2 z/2 | G z | z/2 e/2 z/2 e/2 | z/2 f/2 z/2 f/2 |
+[V:1] z/2 e/2 z/2 e/2 | z/2 g/2 z/2 g/2 | z/2 e/2 z/2 e/2 | z/2 f/2 z/2 f/2 | e/2 z/2 d/2 z/2 | c z :|
+[V:1] |: z/2 A/2 c/2 e/2 | z/2 d/2 z/2 B/2 | z/2 c/2 z/2 A/2 | z/2 B/2 z/2 ^G/2 | z/2 A/2 c/2 e/2 | z/2 d/2 z/2 B/2 |
+[V:1] z/2 c/2 z/2 B/2 | A z | z/2 e/2 z/2 e/2 | z/2 f/2 z/2 f/2 | z/2 e/2 z/2 e/2 | z/2 g/2 z/2 g/2 |
+[V:1] z/2 e/2 z/2 e/2 | z/2 f/2 z/2 f/2 | e/2 z/2 d/2 z/2 | c z :|
+[V:2] c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 | c/2 z/2 G/2 z/2 | d/2 z/2 E/2 z/2 | c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 |
+[V:2] z/2 G/2 z/2 G/2 | C z :| |: z/2 D/2 z/2 D/2 | z/2 D/2 z/2 D/2 | z/2 D/2 z/2 D/2 | z2 |
+[V:2] z/2 D/2 z/2 D/2 | z/2 D/2 z/2 D/2 | z/2 D/2 z/2 D/2 | G, z | c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 |
+[V:2] c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 | c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 | z/2 G/2 z/2 G/2 | C z :|
+[V:2] |: A,/2 z/2 z/2 z/2 | E,/2 z/2 E,/2 z/2 | A,/2 z/2 A,/2 z/2 | E,/2 z/2 E,/2 z/2 | A,/2 z/2 z/2 z/2 | E,/2 z/2 E,/2 z/2 |
+[V:2] A,/2 z/2 E,/2 z/2 | A, z | c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 | c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 |
+[V:2] c/2 z/2 G/2 z/2 | d/2 z/2 G/2 z/2 | z/2 G/2 z/2 G/2 | C z :|

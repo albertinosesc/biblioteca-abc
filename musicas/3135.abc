@@ -1,0 +1,22 @@
+X:3135
+T:3135 - Red River Valley - Anonyme
+C:Anonyme
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:D
+[V:1] "^swing: colcheias como tercina semínima+colcheia"A/2 d/2 | f f/2 f/2 | f e/2 f/2 | e/2 d/2 d | z A/2 d/2 | f f/2 f/2 |
+[V:1] a g/2 f/2 | e2 | z a/2 g/2 | f f/2 e/2 | d e/2 f/2 | a/2 g/2 g | z c/2 B/2 |
+[V:1] A c/2 d/2 | e f/2 e/2 | d2 | z A/2 d/2 | f f/2 f/2 | f e/2 f/2 | e/2 d/2 d |
+[V:1] z A/2 d/2 | f f/2 f/2 | a g/2 f/2 | e2 | z a/2 g/2 | f f/2 e/2 | d e/2 f/2 |
+[V:1] a/2 g/2 g | z c/2 B/2 | A c/2 d/2 | e f/2 e/2 | d2- | d2 |]
+[V:2] z | z/2 D/2 D | z/2 F,/2- F, | z G,/2 B,/2 | D z | z/2 D/2 D |
+[V:2] z/2 A,/2- A, | z C/2 E/2 | A, z | z/2 D/2 D | z/2 F,/2- F, | z D/2 B,/2 | G, z |
+[V:2] z/2 A,/2- A, | z/2 A,/2- A, | D E | D z | z/2 D/2 D | z/2 F,/2- F, | z G,/2 B,/2 |
+[V:2] D z | z/2 D/2 D | z/2 A,/2- A, | z C/2 E/2 | A, z | z/2 D/2 D | z/2 F,/2- F, |
+[V:2] z D/2 B,/2 | G, z | z/2 A,/2- A, | z/2 A,/2- A, | D A, | D2 |]

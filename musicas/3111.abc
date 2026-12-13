@@ -1,0 +1,14 @@
+X:3111
+T:3111 - Écossaise n°10 opus 33 - Mauro Giuliani
+C:Mauro Giuliani
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=84
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] E/2 | (A/2 ^G/2) A/2 B/2 | c/2 e/2 c/2 A/2 | (B/2 d/2) B/2 ^G/2 | A/2 c/2 A/2 E/2 | (A/2 ^G/2) A/2 B/2 | c/2 e/2 c/2 A/2 | (B/2 d/2) B/2 ^G/2 | A3/2 :| G/2 |: g/2 f/2 D/2 G/2 | e/2 G/2 c/2 e/2 | d/2 G/2 B/2 G/2 | c/2 G/2 c/2 e/2 | g/2 f/2 D/2 G/2 | e/2 G/2 c/2 e/2 | d/2 G/2 B/2 G/2 | c3/2 :| E/2 | (A/2 ^G/2) A/2 B/2 | c/2 e/2 c/2 A/2 | (B/2 d/2) B/2 ^G/2 | A/2 c/2 A/2 E/2 | (A/2 ^G/2) A/2 B/2 | c/2 e/2 c/2 A/2 | (B/2 d/2) B/2 ^G/2 | A3/2 |]
+[V:2] z/2 | A, z | A, z | E, z | A, z | A, z | A, z | E, z | A,3/2 :| z/2 |: E z | C z | F D | E z | E z | C z | F D | E3/2 :| z/2 | A, z | A, z | E, z | A, z | A, z | A, z | E, z | A,3/2 |]

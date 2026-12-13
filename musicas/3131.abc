@@ -1,0 +1,20 @@
+X:3131
+T:3131 - Ejercicio n°6 - José Ferrer y Esteve
+C:José Ferrer y Esteve
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=116
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:G
+[V:1] z/2 [GB]/2 [GB] z | z/2 [GB]/2 [GB]/2 [GB]/2 [GB]/2 [GB]/2 | z/2 [Gc]/2 z/2 [Gc]/2 z/2 [Gc]/2 |
+[V:1] z/2 [GB]/2 [GB]/2 [GB]/2 z | z/2 [Ac]/2 [Ac] z | z/2 [GB]/2 z/2 [GB]/2 z/2 [Be]/2 | z/2 [df]/2 [df]/2 [df]/2 z/2 [^cg]/2 |
+[V:1] z [df] z :|: z3 | z/2 [Ac]/2 [Ac]/2 [Ac]/2 [Ac]/2 [Ac]/2 | z/2 [GB]/2 z z/2 [Gc]/2 |
+[V:1] z/2 [GB]/2 [GB]/2 [GB]/2 [GB]/2 [GB]/2 | z3 | z/2 [ce]/2 [ce] z | z [Bg] [cf] | [Bg] z2 :|
+[V:2] G,3/2 F,/2 G,/2 B,/2 | D3 | E C E |
+[V:2] D2 B,/2 C/2 | D3/2 A,/2 B,/2 C/2 | D B, G, | A,2 A, |
+[V:2] D D z :|: F/2 D/2 C/2 B,/2 A,/2 G,/2 | F,3 | G, B,/2 D/2 E |
+[V:2] D3 | B,/2 C/2 D/2 E/2 F/2 G/2 | G3/2 E/2 C/2 A,/2 | D2 D | G G, z :|

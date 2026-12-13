@@ -1,0 +1,22 @@
+X:3134
+T:3134 - Leçon XV opus 60 - Fernando Sor
+C:Fernando Sor
+M:6/8
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/8=104
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:E
+[V:1] z3/2 [G,B]3/2 | z3/2 [A,c]3/2 | z3/2 [AB]3/2 | z3/2 [G,B]3/2 | E,/2 B,/2 E/2 G/2 B/2 e/2 |
+[V:1] A,/2 E/2 A/2 c/2 e/2 c/2 | B,/2 D/2 A/2 B/2 f/2 B/2 | z3/2 [G,e] z/2 :|: F,/2 d/2 c/2 B/2 d/2 f/2- |
+[V:1] f/2 e/2 c/2 ^A/2 c/2 F/2 | B/2 d/2 F/2 B/2 d/2 f/2- | f/2 e/2 c/2 ^A/2 F/2 z/2 | B,/2 f/2 f3/2 z/2 |
+[V:1] B/2 g/2 g3/2 z/2 | F,/2 ^A/2 c/2 e/2 c/2 A/2 | B3/2 B, z/2 | z3/2 [G,B]3/2 | z3/2 [A,c]3/2 | z3/2 [AB]3/2 |
+[V:1] z3/2 [G,B]3/2 | E,/2 B,/2 E/2 G/2 B/2 e/2 | A,/2 E/2 A/2 c/2 e/2 c/2 | B,/2 D/2 A/2 B/2 f/2 B/2 | z3/2 [G,e] z/2 :|
+[V:2] E,3 | A,3 | B,3/2 D3/2 | E3 | E,3 |
+[V:2] A,3 | B,3 | E,3/2 E z/2 :|: (F,3 |
+[V:2] F,3 | F,3 | F,3) | D3 |
+[V:2] E3 | F,3 | z3 | E,3 | A,3 | B,3/2 D3/2 |
+[V:2] E3 | E,3 | A,3 | B,3 | E,3/2 E z/2 :|

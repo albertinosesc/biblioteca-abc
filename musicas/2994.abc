@@ -1,0 +1,24 @@
+X:2994
+T:2994 - La Sautillante - Ferdinando Carulli
+C:Ferdinando Carulli
+M:2/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=120
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:G
+[V:1] z/2 B/2 z/2 c/2 | z/2 d/2 e/2 d/2 | z/2 A/2 c/2 A/2 | z/2 B/2 z/2 G/2 | z/2 B/2 z/2 c/2 | z/2 d/2 e/2 d/2 |
+[V:1] z/2 A/2 c/2 A/2 | G z | z/2 B/2 z/2 c/2 | z/2 d/2 e/2 d/2 | z/2 A/2 c/2 A/2 | z/2 B/2 z/2 G/2 |
+[V:1] z/2 B/2 z/2 c/2 | z/2 d/2 e/2 d/2 | z/2 A/2 c/2 A/2 | G z | z/2 ^G/2 B/2 e/2 | z/2 c/2 B/2 A/2 |
+[V:1] z/2 A/2 c/2 f/2 | z/2 g/2 d/2 B/2 | z/2 B/2 z/2 c/2 | z/2 d/2 e/2 d/2 | z/2 A/2 c/2 A/2 | G z |
+[V:1] z/2 ^G/2 B/2 e/2 | z/2 c/2 B/2 A/2 | z/2 A/2 c/2 f/2 | z/2 g/2 d/2 B/2 | z/2 B/2 z/2 c/2 | z/2 d/2 e/2 d/2 |
+[V:1] z/2 A/2 c/2 A/2 | G z |]
+[V:2] G,/2 z/2 A,/2 z/2 | B,2 | D2 | G/2 z/2 D/2 z/2 | G,/2 z/2 A,/2 z/2 | B,2 |
+[V:2] D2 | G, z | G,/2 z/2 A,/2 z/2 | B,2 | D2 | G/2 z/2 D/2 z/2 |
+[V:2] G,/2 z/2 A,/2 z/2 | B,2 | D2 | G, z | E,2 | A,2 |
+[V:2] D2 | G2 | G,/2 z/2 A,/2 z/2 | B,2 | D2 | G, z |
+[V:2] E,2 | A,2 | D2 | G2 | G,/2 z/2 A,/2 z/2 | B,2 |
+[V:2] D2 | G, z |]

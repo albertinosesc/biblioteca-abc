@@ -1,0 +1,14 @@
+X:3108
+T:3108 - Menuet - Johann-Philipp Krieger
+C:Johann-Philipp Krieger
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=144
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] e c A | f3 | d B G | e3 | [FA]3/2 c/2 B/2 A/2 | [E^G] E e | d/2 c/2 B3/2 A/2 | A3 :| |: c d e | A E D | B c d | G D C | A B c | B2 g | f/2 e/2 d3/2 c/2 | c3 | e c A | f3 | d B G | e3 | [FA]3/2 c/2 B/2 A/2 | [E^G] E e | d/2 c/2 B3/2 A/2 | A3 :|]
+[V:2] A,3 | D E F | G3 | C D E | D2 z | z2 C | D [E,E]3/2 z/2 | A,3 :| |: A2 G | F z2 | G2 F | E z2 | F G A | G3/2 F/2 E | F [A,G]2 | C3/2 D/2 C/2 B,/2 | A,3 | D E F | G3 | C D E | D2 z | z2 C | D [E,E]3/2 z/2 | A,3 :|]

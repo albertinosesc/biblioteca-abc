@@ -1,0 +1,14 @@
+X:3105
+T:3105 - Andante Op. 168 N°2 (duo) - Joseph Küffner
+C:Joseph Küffner
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/2=50
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] c G E | e c G | d g B | c2 G | c G E | e c G | d g B | c2 z :| |: d g B | c G e | d g B | c2 G | c G E | e c G | d g B | c2 z :|]
+[V:2] !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![B,FGB]2 !arpeggio![B,FGB] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![B,FGB]2 !arpeggio![B,FGB] | C [EGc] z :| |: !arpeggio![B,FGB]2 !arpeggio![B,FGB] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![B,FGB]2 !arpeggio![B,FGB] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![CEGc]2 !arpeggio![CEGc] | !arpeggio![B,FGB]2 !arpeggio![B,FGB] | C/2 E/2 G/2 c/2 C :|]

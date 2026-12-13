@@ -1,0 +1,14 @@
+X:3110
+T:3110 - Menuet Z. 649 - Henry Purcell
+C:Henry Purcell
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=132
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:Am
+[V:1] A/2 ^G/2 A/2 B/2 A | B B E | A ^G A | B2 B | c/2 B/2 c/2 d/2 B | B B E | A B ^G | [1 A3 :| [2 A2 [ce] |: [Bd] c/2 B/2 [Be] | c B/2 A/2 [GB] | c d c/2 d/2 | e2 E | A/2 ^G/2 A/2 B/2 A | B B E | A ^G A | B2 B | c/2 B/2 c/2 d/2 c | B B E | A B ^G | [1 A2 e :| [2 A3 |]
+[V:2] A,3 | G3 | F z2 | [^F^G]2 z | C G C | G, D A,- | A, E, z | [1 z A,2 :| [2 A, A, A, |: A,2 ^F, | A,2 z | F A z | [^F^G]2 z | A,3 | G3 | F z2 | [^F^G]2 z | C G C | G, D A,- | A, E, z | [1 z A, z :| [2 z A,2 |]

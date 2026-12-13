@@ -1,0 +1,14 @@
+X:3122
+T:3122 - Leçon VIII opus 60 - Fernando Sor
+C:Fernando Sor
+M:4/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:1/4=168
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:C
+[V:1] z G [ce]2 | z G [Bf]2 | z [ce]2 c | z B d2 | z G [ce] G | z G [Bf] d | z [ce] z [^c=f] | [Be]3 G :| |: z G [df] G | z G [ce] G | z G [df] G | z G [ce] g' | z [^ce]2 ^d/2 =c/2 | z [Bf] z [ce] | z [Ad] z B | c e c z :|
+[V:2] C4 | D4 | C2 E2 | G3 G | C4 | G,4 | C2 D2 | z2 G, z :| |: B,4 | C4 | B,4 | C4 | A,2 D2 | G2 A2 | F2 G2 | C3 E :|

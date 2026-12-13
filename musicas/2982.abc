@@ -1,0 +1,34 @@
+X:2982
+T:2982 - Troisyesme Bransle de Poictou - Adrian Le Roy
+C:Adrian Le Roy
+M:3/4
+Z:8266 - PDF
+%%score (1 2)
+L:1/4
+Q:3/4=88
+%%MIDI program 24
+V:1 clef=treble-8 stem=up
+V:2 clef=treble-8 stem=down
+K:G
+[V:1] z G | B2 c | d2 d | c2 d |
+[V:1] e2 e | g2 g | e2 e | d2 d |
+[V:1] c2 c | B2 G | B2 c | d2 d |
+[V:1] c2 d | e2 f | g2 f | e2 e |
+[V:1] d2 B | c2 A | B2 G | B2 c |
+[V:1] d2 e | d2 d | G2 G | B2 c |
+[V:1] d2 e | c2 d | G2 d | c2 B |
+[V:1] A2 A | B2 B | G2 d | c2 B |
+[V:1] A2 A | B3 | G2 d | c2 B |
+[V:1] A2 A | B2 B | G2 d | c2 B |
+[V:1] A2 A | B3 | !fermata!g :|
+[V:2] D2 | z D2 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2- | D3 | z D2 | z D2 |
+[V:2] z D2 | z D2 | z D2 | z D2 |
+[V:2] z D2- | D3 | [GB] :|
