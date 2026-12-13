@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alunos — Acompanhamento · Biblioteca ABC</title>
+<style>
+:root{--roxo:#5b2ea6;--roxo2:#7b4fd0;--verde:#1e8e4f;--amarelo:#e6a700;--cinza:#f4f2f8;--borda:#d9d2ea;--texto:#241b3a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texto);background:var(--cinza)}
+header{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:22px}header p{margin:4px 0 0;opacity:.92;font-size:14px}
+header nav{margin-top:8px}header nav a{color:#fff;font-weight:700;margin-right:16px}
+main{max-width:1080px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(60,30,120,.07)}
+h2{margin:0 0 10px;font-size:18px}h3{margin:14px 0 8px;font-size:16px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:11px 16px;background:var(--roxo);color:#fff;cursor:pointer;min-height:46px}
+button.sec{background:#ece7f7;color:var(--roxo)}button.verde{background:var(--verde)}button.perigo{background:#b3261e}
+button.peq{padding:7px 10px;min-height:38px;font-size:14px}button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;padding:11px;border:1px solid var(--borda);border-radius:10px;width:100%;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.linha>*{flex:1;min-width:150px}.linha>.fixo{flex:0 0 auto;min-width:0}
+label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}
+.aviso{border-radius:10px;padding:11px 14px;margin-bottom:12px;font-size:14px}
+.aviso.info{background:#efe9fb;border:1px solid var(--borda)}.aviso.erro{background:#fdecea;border:1px solid #f2b8b5}
+.aviso.ok{background:#e6f4ec;border:1px solid #b5dfc6}.oculto{display:none!important}
+.alunoItem{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--borda);border-radius:12px;padding:12px;margin-bottom:10px;flex-wrap:wrap}
+.alunoItem .nome{font-weight:800;font-size:17px}.meta{color:#5c5478;font-size:13px}
+.barra{height:12px;background:#ece7f7;border-radius:99px;overflow:hidden;min-width:140px;flex:1}
+.barra>div{height:100%;background:var(--verde);transition:width .3s}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #eee7fa;vertical-align:middle}
+th{font-size:13px;color:#5c5478}.rolagem{overflow-x:auto}
+.selo{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:800}
+.selo.estudar{background:#ece7f7;color:var(--roxo)}.selo.estudando{background:#fff3d6;color:#8a5f00}.selo.concluida{background:#dff2e6;color:var(--verde)}
+.selo.ruim{background:#fdecea;color:#b3261e}
+.acoes{display:flex;gap:6px;flex-wrap:wrap}.acoes a{font-weight:700;color:var(--roxo)}
+small{color:#5c5478}
+@media(max-width:640px){th:nth-child(3),td:nth-child(3){display:none}button{padding:11px 12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>👩‍🎓 Alunos — acompanhamento</h1>
+  <p>Repertório de cada aluno nas músicas da Biblioteca ABC: para estudar, estudando e concluída. Página de uso do professor.</p>
+  <nav><a href="index.html">📚 Biblioteca ABC</a><a href="treino.html">🎯 Treino</a><a href="livros.html">📖 Livros</a></nav>
+</header>
+<main>
+  <div id="status" class="aviso info">Carregando…</div>
+
+  <section class="card" id="secaoAlunos">
+    <h2>Alunos</h2>
+    <div id="listaAlunos"></div>
+    <h3 id="tituloFormAluno">Novo aluno</h3>
+    <div class="linha">
+      <div><label for="alNome">Nome *</label><input id="alNome" placeholder="Nome do aluno"></div>
+      <div><label for="alInstrumento">Instrumento / modalidade</label><input id="alInstrumento" placeholder="Ex.: Piano, Violão, Melodia e cifras"></div>
+      <div><label for="alTurma">Turma</label><input id="alTurma" placeholder="Ex.: 2 Ano A"></div>
+      <div class="fixo"><button id="btnSalvarAluno">Salvar aluno</button></div>
+      <div class="fixo oculto" id="wrapCancelarEdicao"><button class="sec" id="btnCancelarEdicao">Cancelar edição</button></div>
+    </div>
+  </section>
+
+  <section class="card oculto" id="secaoAluno">
+    <div class="linha" style="align-items:center">
+      <div><h2 id="alunoTitulo" style="margin:0"></h2><div class="meta" id="alunoMeta"></div></div>
+      <div class="fixo"><button class="sec" id="btnVoltar">← Todos os alunos</button></div>
+    </div>
+    <p id="alunoProgresso" style="font-weight:700"></p>
+    <div class="barra"><div id="alunoBarra" style="width:0%"></div></div>
+    <p class="meta" id="alunoProxima"></p>
+
+    <h3>Repertório</h3>
+    <div class="rolagem"><table>
+      <thead><tr><th>Nº</th><th>Música</th><th>Modalidade · Dificuldade</th><th>Situação</th><th>Data / observação</th><th>Ações</th></tr></thead>
+      <tbody id="corpoRepertorio"></tbody>
+    </table></div>
+    <p id="repertorioVazio" class="meta oculto">Nenhuma música no repertório ainda. Indique abaixo por texto, arquivo ou busca.</p>
+
+    <h3>Indicar músicas do repertório</h3>
+    <label for="txtNumeros">Números da biblioteca (um por linha, ou separados por vírgula, ponto e vírgula ou espaço)</label>
+    <textarea id="txtNumeros" placeholder="Ex.:&#10;140, 141, 4073&#10;2984"></textarea>
+    <div class="linha" style="margin-top:10px">
+      <div class="fixo"><button id="btnPreviaTexto">Conferir números</button></div>
+      <div class="fixo"><label class="sec" style="display:inline-block;background:#ece7f7;color:var(--roxo);font-weight:700;border-radius:10px;padding:11px 16px;cursor:pointer;min-height:46px">📂 Carregar arquivo .txt<input type="file" id="arqTxt" accept=".txt,.csv,text/plain" class="oculto"></label></div>
+    </div>
+    <div id="previa" class="oculto">
+      <h3>Prévia — confira antes de confirmar</h3>
+      <div id="previaLista"></div>
+      <div class="linha" style="margin-top:10px">
+        <div class="fixo"><button class="verde" id="btnConfirmarPrevia">Adicionar ao repertório</button></div>
+        <div class="fixo"><button class="sec" id="btnCancelarPrevia">Cancelar</button></div>
+      </div>
+    </div>
+
+    <h3>Adicionar música avulsa</h3>
+    <div class="linha">
+      <div><label for="buscaAvulsa">Número ou título</label><input id="buscaAvulsa" placeholder="Ex.: 140 ou Ciranda"></div>
+      <div class="fixo"><button class="sec" id="btnBuscarAvulsa">Buscar</button></div>
+    </div>
+    <div id="resultadoBusca"></div>
+
+    <h3>Histórico de concluídas</h3>
+    <div id="historico" class="meta">—</div>
+  </section>
+
+  <section class="card">
+    <h2>Backup e planilha</h2>
+    <p class="meta">Exporte o acompanhamento para guardar ou colar na sua planilha. O backup JSON permite restaurar tudo depois.</p>
+    <div class="linha">
+      <div class="fixo"><button class="sec" id="btnCsv">⬇ Exportar CSV</button></div>
+      <div class="fixo"><button class="sec" id="btnBackup">⬇ Backup JSON</button></div>
+      <div class="fixo"><label style="display:inline-block;background:#ece7f7;color:var(--roxo);font-weight:700;border-radius:10px;padding:11px 16px;cursor:pointer;min-height:46px">⬆ Importar backup<input type="file" id="arqBackup" accept=".json,application/json" class="oculto"></label></div>
+    </div>
+  </section>
+  <p><small>Os dados ficam guardados na nuvem (Firebase do professor) e também neste aparelho. Exporte o backup de vez em quando.</small></p>
+</main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+import { getFirestore, doc, getDoc, setDoc } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js';
+import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js';
+window.__fb = { initializeApp, getFirestore, doc, getDoc, setDoc, getAuth, signInAnonymously };
+window.dispatchEvent(new Event('fb-pronto'));
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const hoje = () => new Date().toISOString().slice(0,10);
+const fmtData = d => d ? d.split('-').reverse().join('/') : '';
+const SIT = {estudar:'Para estudar', estudando:'Estudando', concluida:'Concluída'};
+
+let indice = new Map(), modalidades = new Map(), dificuldades = new Map();
+let dados = { alunos: [] };            // {id,nome,instrumento,turma,repertorio:[{numero,situacao,data,obs}]}
+let alunoAtualId = null, editandoId = null, previaNums = [];
+let fbDoc = null, fbOk = false, salvando = null;
+
+function status(msg, tipo='info'){ const el=$('status'); el.className='aviso '+tipo; el.textContent=msg; }
+function alunoAtual(){ return dados.alunos.find(a=>a.id===alunoAtualId) || null; }
+function infoMusica(n){ return indice.get(n) || null; }
+function metaMusica(n){
+  const m = modalidades.get(n), d = dificuldades.get(n);
+  const partes = [];
+  if(m) partes.push(m);
+  if(d && d.total != null) partes.push('dificuldade '+d.total+(d.perfil?' ('+d.perfil+')':''));
+  return partes.join(' · ') || '—';
+}
+
+/* ---------- carga dos dados da biblioteca ---------- */
+async function carregarBiblioteca(){
+  const pegar = async nome => {
+    try{ const r = await fetch('dados/'+nome); if(r.ok) return await r.json(); }catch(e){}
+    const r = await fetch('https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/dados/'+nome);
+    return r.json();
+  };
+  const [idx, mod, dif] = await Promise.all([
+    pegar('indice.json'),
+    pegar('modalidades.json').catch(()=>({musicas:[]})),
+    pegar('dificuldade.json').catch(()=>({musicas:[]}))
+  ]);
+  (idx.musicas||[]).forEach(m=>indice.set(+m.linha, m.titulo));
+  (mod.musicas||[]).forEach(m=>modalidades.set(+m.linha, m.modalidade_inferida));
+  (dif.musicas||[]).forEach(m=>dificuldades.set(+m.linha, m));
+}
+
+/* ---------- persistência: Firebase + localStorage ---------- */
+const LS = 'biblioteca-abc:alunos:v1';
+function salvarLocal(){ try{ localStorage.setItem(LS, JSON.stringify(dados)); }catch(e){} }
+function lerLocal(){ try{ const d = JSON.parse(localStorage.getItem(LS)); if(d && Array.isArray(d.alunos)) return d; }catch(e){} return null; }
+async function salvar(){
+  salvarLocal();
+  if(!fbOk || !fbDoc) return;
+  clearTimeout(salvando);
+  salvando = setTimeout(async ()=>{
+    try{ await window.__fb.setDoc(fbDoc, { dados: JSON.stringify(dados), atualizadoEm: new Date().toISOString() }); }
+    catch(e){ status('Não consegui salvar na nuvem agora; ficou salvo neste aparelho. Exporte o backup por segurança.','erro'); }
+  }, 400);
+}
+async function ligarFirebase(){
+  const cfg = {apiKey: "AIzaSyCpUmcn9PCwOhEIvkbfjcn5SGjs51Vde8E",
+    authDomain: "musicatrilha-5079a.firebaseapp.com",
+    projectId: "musicatrilha-5079a",
+    storageBucket: "musicatrilha-5079a.firebasestorage.app",
+    messagingSenderId: "180424725803",
+    appId: "1:180424725803:web:90fce72d2690dcc23ee16e",
+    measurementId: "G-FGGZDJ569V"};
+  const fb = window.__fb;
+  const app = fb.initializeApp(cfg);
+  const auth = fb.getAuth(app);
+  await fb.signInAnonymously(auth);
+  const db = fb.getFirestore(app);
+  fbDoc = fb.doc(db, 'alunos', 'acompanhamento');
+  const snap = await fb.getDoc(fbDoc);
+  fbOk = true;
+  if(snap.exists() && snap.data().dados){
+    const remoto = JSON.parse(snap.data().dados);
+    if(remoto && Array.isArray(remoto.alunos)) return remoto;
+  }
+  return null;
+}
+
+/* ---------- leitura de números (textarea / txt) ---------- */
+function lerNumeros(texto){
+  const tokens = String(texto||'').split(/[\s,;]+/).map(t=>t.trim()).filter(Boolean);
+  const vistos = new Set(), itens = [];
+  for(const t of tokens){
+    const n = /^\d+$/.test(t) ? parseInt(t,10) : NaN;
+    if(isNaN(n)){ itens.push({token:t, numero:null, estado:'invalido'}); continue; }
+    if(vistos.has(n)){ itens.push({token:t, numero:n, estado:'duplicado'}); continue; }
+    vistos.add(n);
+    itens.push({token:t, numero:n, estado: indice.has(n) ? 'ok' : 'inexistente'});
+  }
+  return itens;
+}
+function mostrarPrevia(itens){
+  const a = alunoAtual(); if(!a) return;
+  const jaTem = new Set(a.repertorio.map(r=>r.numero));
+  previaNums = itens.filter(i=>i.estado==='ok' && !jaTem.has(i.numero)).map(i=>i.numero);
+  const rotulo = {ok:'✓', inexistente:'número não existe na biblioteca', duplicado:'repetido na lista', invalido:'não é um número'};
+  $('previaLista').innerHTML = itens.length ? itens.map(i=>{
+    if(i.estado==='ok'){
+      const ja = jaTem.has(i.numero);
+      return `<div class="alunoItem"><div><strong>${i.numero}</strong> — ${esc(infoMusica(i.numero))}<div class="meta">${esc(metaMusica(i.numero))}</div></div>
+        <span class="selo ${ja?'estudando':'concluida'}">${ja?'já está no repertório':'✓ vai entrar'}</span></div>`;
+    }
+    return `<div class="alunoItem"><div><strong>${esc(i.token)}</strong></div><span class="selo ruim">${rotulo[i.estado]}</span></div>`;
+  }).join('') : '<p class="meta">Nenhum número encontrado no texto.</p>';
+  $('btnConfirmarPrevia').disabled = previaNums.length===0;
+  $('btnConfirmarPrevia').textContent = previaNums.length ? `Adicionar ${previaNums.length} música(s) ao repertório` : 'Nada novo para adicionar';
+  $('previa').classList.remove('oculto');
+  $('previa').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* ---------- telas ---------- */
+function progresso(a){
+  const total = a.repertorio.length;
+  const feitas = a.repertorio.filter(r=>r.situacao==='concluida').length;
+  const proxima = a.repertorio.find(r=>r.situacao!=='concluida');
+  return {total, feitas, proxima, pct: total ? Math.round(feitas/total*100) : 0};
+}
+function renderAlunos(){
+  const el = $('listaAlunos');
+  if(!dados.alunos.length){ el.innerHTML = '<p class="meta">Nenhum aluno cadastrado ainda. Cadastre o primeiro abaixo.</p>'; return; }
+  el.innerHTML = dados.alunos.map(a=>{
+    const p = progresso(a);
+    return `<div class="alunoItem">
+      <div style="min-width:180px"><div class="nome">${esc(a.nome)}</div>
+      <div class="meta">${esc([a.instrumento,a.turma].filter(Boolean).join(' · ')||'—')}</div>
+      <div class="meta">${p.feitas}/${p.total} concluídas${p.proxima?` · próxima: nº ${p.proxima.numero}`:''}</div></div>
+      <div class="barra"><div style="width:${p.pct}%"></div></div>
+      <div class="acoes">
+        <button class="peq" data-abrir="${a.id}">Abrir</button>
+        <button class="peq sec" data-editar="${a.id}">Editar</button>
+        <button class="peq perigo" data-excluir="${a.id}">Excluir</button>
+      </div></div>`;
+  }).join('');
+  el.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>abrirAluno(b.dataset.abrir));
+  el.querySelectorAll('[data-editar]').forEach(b=>b.onclick=()=>editarAluno(b.dataset.editar));
+  el.querySelectorAll('[data-excluir]').forEach(b=>b.onclick=()=>excluirAluno(b.dataset.excluir));
+}
+function renderAluno(){
+  const a = alunoAtual(); if(!a) return;
+  const p = progresso(a);
+  $('alunoTitulo').textContent = a.nome;
+  $('alunoMeta').textContent = [a.instrumento,a.turma].filter(Boolean).join(' · ');
+  $('alunoProgresso').textContent = `${p.feitas} de ${p.total} músicas concluídas (${p.pct}%)`;
+  $('alunoBarra').style.width = p.pct+'%';
+  $('alunoProxima').textContent = p.proxima ? `Próxima música: nº ${p.proxima.numero} — ${infoMusica(p.proxima.numero)||''}` : (p.total?'Repertório todo concluído. 🎉':'');
+  $('repertorioVazio').classList.toggle('oculto', p.total>0);
+  $('corpoRepertorio').innerHTML = a.repertorio.map((r,i)=>`<tr>
+    <td><strong>${r.numero}</strong></td>
+    <td>${esc(infoMusica(r.numero)||'(título não encontrado)')}</td>
+    <td class="meta">${esc(metaMusica(r.numero))}</td>
+    <td><span class="selo ${r.situacao}">${SIT[r.situacao]}</span>
+      <div class="acoes" style="margin-top:6px">
+        ${r.situacao!=='estudar'?`<button class="peq sec" data-sit="${i}:estudar">Para estudar</button>`:''}
+        ${r.situacao!=='estudando'?`<button class="peq sec" data-sit="${i}:estudando">Estudando</button>`:''}
+        ${r.situacao!=='concluida'?`<button class="peq verde" data-sit="${i}:concluida">✓ Concluiu</button>`:''}
+      </div></td>
+    <td>${r.situacao==='concluida'?`<input type="date" data-data="${i}" value="${esc(r.data||'')}" style="width:150px;padding:7px">`:''}
+      <input data-obs="${i}" value="${esc(r.obs||'')}" placeholder="observação" style="margin-top:4px;padding:7px;min-width:130px"></td>
+    <td><div class="acoes">
+      <a href="index.html?musica=${r.numero}" target="_blank" rel="noopener">Biblioteca</a>
+      <a href="treino.html?musica=${r.numero}" target="_blank" rel="noopener">Treino</a>
+      <button class="peq sec" data-mover="${i}:-1" ${i===0?'disabled':''}>↑</button>
+      <button class="peq sec" data-mover="${i}:1" ${i===a.repertorio.length-1?'disabled':''}>↓</button>
+      <button class="peq perigo" data-tirar="${i}">Tirar</button>
+    </div></td></tr>`).join('');
+  const corpo = $('corpoRepertorio');
+  corpo.querySelectorAll('[data-sit]').forEach(b=>b.onclick=()=>{
+    const [i,s] = b.dataset.sit.split(':'); const r = a.repertorio[+i];
+    r.situacao = s; if(s==='concluida' && !r.data) r.data = hoje();
+    salvar(); renderAluno(); renderAlunos();
+  });
+  corpo.querySelectorAll('[data-data]').forEach(inp=>inp.onchange=()=>{ a.repertorio[+inp.dataset.data].data = inp.value; salvar(); renderAluno(); });
+  corpo.querySelectorAll('[data-obs]').forEach(inp=>inp.onchange=()=>{ a.repertorio[+inp.dataset.obs].obs = inp.value.trim(); salvar(); });
+  corpo.querySelectorAll('[data-mover]').forEach(b=>b.onclick=()=>{
+    const [i,d] = b.dataset.mover.split(':').map(Number);
+    const [item] = a.repertorio.splice(i,1); a.repertorio.splice(i+d,0,item);
+    salvar(); renderAluno();
+  });
+  corpo.querySelectorAll('[data-tirar]').forEach(b=>b.onclick=()=>{
+    const r = a.repertorio[+b.dataset.tirar];
+    if(confirm(`Tirar a música ${r.numero} do repertório de ${a.nome}?`)){
+      a.repertorio.splice(+b.dataset.tirar,1); salvar(); renderAluno(); renderAlunos();
+    }
+  });
+  const feitas = a.repertorio.filter(r=>r.situacao==='concluida')
+    .slice().sort((x,y)=>(y.data||'').localeCompare(x.data||''));
+  $('historico').innerHTML = feitas.length
+    ? feitas.map(r=>`${fmtData(r.data)||'sem data'} — nº ${r.numero} ${esc(infoMusica(r.numero)||'')}`).join('<br>')
+    : 'Nenhuma música concluída ainda.';
+}
+function abrirAluno(id){
+  alunoAtualId = id;
+  $('secaoAluno').classList.remove('oculto');
+  $('previa').classList.add('oculto'); $('resultadoBusca').innerHTML='';
+  renderAluno();
+  $('secaoAluno').scrollIntoView({behavior:'smooth'});
+}
+function editarAluno(id){
+  const a = dados.alunos.find(x=>x.id===id); if(!a) return;
+  editandoId = id;
+  $('alNome').value=a.nome; $('alInstrumento').value=a.instrumento||''; $('alTurma').value=a.turma||'';
+  $('tituloFormAluno').textContent='Editar aluno';
+  $('wrapCancelarEdicao').classList.remove('oculto');
+  $('alNome').focus();
+}
+function limparFormAluno(){
+  editandoId=null; $('alNome').value=''; $('alInstrumento').value=''; $('alTurma').value='';
+  $('tituloFormAluno').textContent='Novo aluno';
+  $('wrapCancelarEdicao').classList.add('oculto');
+}
+function excluirAluno(id){
+  const a = dados.alunos.find(x=>x.id===id); if(!a) return;
+  if(!confirm(`Excluir ${a.nome} e todo o acompanhamento dele?`)) return;
+  dados.alunos = dados.alunos.filter(x=>x.id!==id);
+  if(alunoAtualId===id){ alunoAtualId=null; $('secaoAluno').classList.add('oculto'); }
+  salvar(); renderAlunos();
+}
+
+/* ---------- exportações ---------- */
+function baixar(nome, conteudo, tipo){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([conteudo],{type:tipo}));
+  a.download = nome; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+function exportarCsv(){
+  const linhas = [['Aluno','Instrumento','Turma','Numero','Titulo','Situacao','Data de conclusao','Observacao']];
+  for(const a of dados.alunos) for(const r of a.repertorio)
+    linhas.push([a.nome,a.instrumento||'',a.turma||'',r.numero,infoMusica(r.numero)||'',SIT[r.situacao],fmtData(r.data),r.obs||'']);
+  const csv = '\ufeff' + linhas.map(l=>l.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\r\n');
+  baixar('acompanhamento-alunos.csv', csv, 'text/csv;charset=utf-8');
+}
+
+/* ---------- eventos ---------- */
+$('btnSalvarAluno').onclick = ()=>{
+  const nome = $('alNome').value.trim();
+  if(!nome){ alert('Escreva o nome do aluno.'); return; }
+  if(editandoId){
+    const a = dados.alunos.find(x=>x.id===editandoId);
+    Object.assign(a,{nome, instrumento:$('alInstrumento').value.trim(), turma:$('alTurma').value.trim()});
+  }else{
+    dados.alunos.push({id:'a'+Date.now().toString(36), nome,
+      instrumento:$('alInstrumento').value.trim(), turma:$('alTurma').value.trim(), repertorio:[]});
+  }
+  salvar(); limparFormAluno(); renderAlunos(); if(alunoAtualId) renderAluno();
+};
+$('btnCancelarEdicao').onclick = limparFormAluno;
+$('btnVoltar').onclick = ()=>{ alunoAtualId=null; $('secaoAluno').classList.add('oculto'); window.scrollTo({top:0,behavior:'smooth'}); };
+$('btnPreviaTexto').onclick = ()=>mostrarPrevia(lerNumeros($('txtNumeros').value));
+$('arqTxt').onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const texto = await f.text();
+  $('txtNumeros').value = texto;
+  mostrarPrevia(lerNumeros(texto));
+  e.target.value='';
+};
+$('btnCancelarPrevia').onclick = ()=>$('previa').classList.add('oculto');
+$('btnConfirmarPrevia').onclick = ()=>{
+  const a = alunoAtual(); if(!a || !previaNums.length) return;
+  for(const n of previaNums) a.repertorio.push({numero:n, situacao:'estudar', data:'', obs:''});
+  previaNums=[]; $('txtNumeros').value=''; $('previa').classList.add('oculto');
+  salvar(); renderAluno(); renderAlunos();
+  status('Músicas adicionadas ao repertório de '+a.nome+'.','ok');
+};
+$('btnBuscarAvulsa').onclick = ()=>{
+  const q = $('buscaAvulsa').value.trim(); if(!q) return;
+  const a = alunoAtual(); const jaTem = new Set(a.repertorio.map(r=>r.numero));
+  let achados = [];
+  if(/^\d+$/.test(q)){ const n=+q; if(indice.has(n)) achados=[n]; }
+  else{
+    const nq = norm(q);
+    for(const [n,t] of indice){ if(norm(t).includes(nq)){ achados.push(n); if(achados.length>=20) break; } }
+  }
+  $('resultadoBusca').innerHTML = achados.length ? achados.map(n=>`
+    <div class="alunoItem"><div><strong>${n}</strong> — ${esc(infoMusica(n))}<div class="meta">${esc(metaMusica(n))}</div></div>
+    ${jaTem.has(n)?'<span class="selo estudando">já está no repertório</span>':`<button class="peq verde" data-add="${n}">Adicionar</button>`}</div>`).join('')
+    : '<p class="meta">Nada encontrado com esse número ou título.</p>';
+  $('resultadoBusca').querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+    a.repertorio.push({numero:+b.dataset.add, situacao:'estudar', data:'', obs:''});
+    salvar(); renderAluno(); renderAlunos(); $('btnBuscarAvulsa').click();
+  });
+};
+$('buscaAvulsa').addEventListener('keydown', e=>{ if(e.key==='Enter') $('btnBuscarAvulsa').click(); });
+$('btnCsv').onclick = exportarCsv;
+$('btnBackup').onclick = ()=>baixar('backup-alunos.json', JSON.stringify(dados,null,2), 'application/json');
+$('arqBackup').onchange = async e=>{
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const d = JSON.parse(await f.text());
+    if(!d || !Array.isArray(d.alunos)) throw new Error('formato');
+    if(!confirm(`Importar backup com ${d.alunos.length} aluno(s)? Isso substitui os dados atuais.`)) return;
+    dados = d; alunoAtualId=null; $('secaoAluno').classList.add('oculto');
+    salvar(); renderAlunos(); status('Backup importado.','ok');
+  }catch(err){ status('Esse arquivo não é um backup válido de alunos.','erro'); }
+  e.target.value='';
+};
+
+/* ---------- início ---------- */
+(async ()=>{
+  try{ await carregarBiblioteca(); }
+  catch(e){ status('Não consegui carregar o índice da Biblioteca ABC. Confira a internet e recarregue.','erro'); return; }
+  const local = lerLocal();
+  if(local) dados = local;
+  renderAlunos();
+  const ligar = async ()=>{
+    try{
+      const remoto = await ligarFirebase();
+      if(remoto && JSON.stringify(remoto)!==JSON.stringify(dados)){
+        dados = remoto; salvarLocal(); renderAlunos(); if(alunoAtualId) renderAluno();
+      }else if(!remoto && dados.alunos.length){ salvar(); }
+      status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis; dados guardados na nuvem e neste aparelho.`,'ok');
+    }catch(e){
+      fbOk=false;
+      status('Sem acesso à nuvem agora: os dados ficam salvos só neste aparelho. Exporte o backup para não perder nada.','erro');
+    }
+  };
+  if(window.__fb) ligar(); else window.addEventListener('fb-pronto', ligar, {once:true});
+})();
+</script>
+</body>
+</html>
