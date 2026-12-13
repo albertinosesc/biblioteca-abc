@@ -10,12 +10,12 @@ Q:1/4=104
 V:1 clef=treble-8 stem=up
 V:2 clef=treble-8 stem=down
 K:A
-[V:1] A/4 B/4 | c/2 e/2 e3/4 f/4 | e/2 c/2 A/2 A/4 B/4 | c/2 c/2 B/2 A/2 |
-[V:1] B3/2 A/4 B/4 | c/2 e/2 e3/4 f/4 | e/2 c/2 A/2 A/4 B/4 | c/2 c/2 B/2 B/2 |
-[V:1] A2 | d d | f/2 f f/2 | e/2 e/2 c/2 A/2 |
-[V:1] B3/2 A/4 B/4 | c/2 e/2 e3/4 f/4 | e/2 c/2 A/2 A/4 B/4 | c/2 c/2 B/2 B/2 |
-[V:1] A2 | d d | f/2 f f/2 | e/2 e/2 c/2 A/2 |
-[V:1] B3/2 A/4 B/4 | c/2 e/2 e3/4 f/4 | e/2 c/2 A/2 A/4 B/4 | c/2 c/2 B/2 B/2 |
+[V:1] A/4B/4 | c/2e/2 e3/4f/4 | e/2c/2 A/2A/4B/4 | c/2c/2 B/2A/2 |
+[V:1] B3/2 A/4B/4 | c/2e/2 e3/4f/4 | e/2c/2 A/2A/4B/4 | c/2c/2 B/2B/2 |
+[V:1] A2 | d d | f/2 f f/2 | e/2e/2 c/2A/2 |
+[V:1] B3/2 A/4B/4 | c/2e/2 e3/4f/4 | e/2c/2 A/2A/4B/4 | c/2c/2 B/2B/2 |
+[V:1] A2 | d d | f/2 f f/2 | e/2e/2 c/2A/2 |
+[V:1] B3/2 A/4B/4 | c/2e/2 e3/4f/4 | e/2c/2 A/2A/4B/4 | c/2c/2 B/2B/2 |
 [V:1] A2 |]
 [V:2] z/2 | A,2 | A,2 | A,2 |
 [V:2] E,2 | A,2 | A,2 | A, E, |
