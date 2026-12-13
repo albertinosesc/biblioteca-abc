@@ -93,7 +93,7 @@
 
   <section class="painel" aria-label="Verificar faltantes" style="margin-top:22px">
     <h2>✅ Verificar quais livros estão faltando</h2>
-    <p class="ajuda">Informe o que já foi subido para o TeraBox de uma destas formas (pode combinar): até que número subiu em sequência, quais pastas de 500 estão completas, ou cole a lista de nomes de arquivos. O catálogo compara com os números dos livros e mostra os faltantes. Fica salvo neste aparelho.</p>
+    <p class="ajuda">Livros com link direto já contam automaticamente como subidos. Para os demais, informe o que já foi subido para o TeraBox de uma destas formas (pode combinar): até que número subiu em sequência, quais pastas de 500 estão completas, ou cole a lista de nomes de arquivos. O catálogo compara com os números dos livros e mostra os faltantes, sem contar o mesmo livro duas vezes. As marcações ficam salvas neste aparelho.</p>
 
     <label for="ate">Subidos em sequência até o nº</label>
     <input type="number" id="ate" min="0" placeholder="Ex.: 10">
@@ -116,7 +116,7 @@
   </section>
 </main>
 <footer>
-  Ao tocar em “Abrir no TeraBox”, abre a pasta compartilhada <b>pdf_livros</b>. Dentro dela, entre na pasta da faixa indicada no cartão (ex.: 1-500) e abra o arquivo com o número do livro (ex.: 010.pdf). Para ler o livro inteiro no TeraBox pode ser preciso entrar com uma conta gratuita.
+  Livros com link direto abrem direto no arquivo ao tocar em “Abrir no TeraBox”. Nos demais, abre a pasta compartilhada <b>pdf_livros</b>: dentro dela, entre na pasta da faixa indicada no cartão (ex.: 1-500) e abra o arquivo com o número do livro (ex.: 010.pdf). Para ler o livro inteiro no TeraBox pode ser preciso entrar com uma conta gratuita.
 </footer>
 
 <script>
@@ -140,6 +140,7 @@ function idsColados() {
   return ids;
 }
 function subido(livro, colados) {
+  if (livro.link) return true;
   if (livro.id <= (estado.ate || 0)) return true;
   const f = faixaDe(livro.id);
   if ((estado.faixas || []).includes(f[0] + "-" + f[1])) return true;
@@ -216,9 +217,9 @@ function desenharLista(colados) {
     return '<article class="livro"><div class="id">' + l.id + '</div><div class="info">' +
       '<div class="titulo">' + esc(l.titulo) + "</div>" +
       '<div class="meta">' + esc(l.autor || "Autor não informado") + " · " + esc(l.modalidade || "Sem modalidade") + "</div>" +
-      '<div class="caminho">' + esc(caminhoDe(l.id)) + "</div></div>" +
+      '<div class="caminho">' + esc(l.link ? "Link direto para o livro" : caminhoDe(l.id)) + "</div></div>" +
       '<div class="acoes"><span class="selo ' + (ok ? "ok" : "falta") + '">' + (ok ? "No TeraBox" : "Faltando") + "</span>" +
-      '<a class="btn abrir" href="' + TERABOX + '" target="_blank" rel="noopener">Abrir no TeraBox</a></div></article>';
+      '<a class="btn abrir" href="' + esc(l.link || TERABOX) + '" target="_blank" rel="noopener">Abrir no TeraBox</a></div></article>';
   }).join("") : '<div class="vazio">Nenhum livro encontrado com esses critérios.</div>';
   $("pagina").textContent = "Página " + pagina + " de " + totalPaginas;
   $("anterior").disabled = pagina <= 1;
