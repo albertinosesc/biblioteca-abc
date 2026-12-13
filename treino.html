@@ -363,7 +363,7 @@ function carregarMusica(texto,tituloPadrao,chave){
   $("titulo").textContent=titulo;
   $("subtitulo").textContent=[song.head.C,song.nMeasures+" compassos",
     song.voiceIds.length>1?song.voiceIds.length+" vozes":"1 voz",
-    song.head.program===24?"violão":"piano"].filter(Boolean).join(" · ");
+    nomeInstrumento(song.head.program)].filter(Boolean).join(" · ");
   $("status").textContent="";
   try{ABCJS.renderAbc("partitura",abcText,{responsive:"resize",staffwidth:900});}
   catch(e){$("partitura").textContent="Não consegui desenhar a partitura.";}
@@ -383,6 +383,7 @@ function carregarMusica(texto,tituloPadrao,chave){
   $("bpmMetaStat").textContent=$("bpmMeta").value;
   $("compassoAtual").textContent="–";$("repAtual").textContent="–";
   $("bpmAtual").textContent=$("bpmInicial").value;
+  precarregarSons();
 }
 /* ============ Arquivo local (livro ABC com várias músicas) ============ */
 function dividirLivroABC(texto){
@@ -450,6 +451,55 @@ function salvarCfg(){
   .forEach(id=>$(id).addEventListener("change",salvarCfg));
 $("btnPecaInteira").onclick=()=>{if(song){$("loopDe").value=1;$("loopAte").value=song.nMeasures;salvarCfg();}};
 
+
+/* ============ Amostras reais (soundfont do ABCJS / MIDI.js) ============ */
+const SOUNDFONT_URL="https://paulrosen.github.io/midi-js-soundfonts/abcjs/";
+const PROGRAMAS={0:"acoustic_grand_piano",1:"bright_acoustic_piano",4:"electric_piano_1",
+ 6:"harpsichord",11:"vibraphone",12:"marimba",16:"drawbar_organ",19:"church_organ",
+ 21:"accordion",24:"acoustic_guitar_nylon",25:"acoustic_guitar_steel",26:"electric_guitar_jazz",
+ 27:"electric_guitar_clean",28:"electric_guitar_muted",30:"overdriven_guitar",
+ 32:"acoustic_bass",33:"electric_bass_finger",40:"violin",41:"viola",42:"cello",
+ 43:"contrabass",46:"orchestral_harp",48:"string_ensemble_1",56:"trumpet",57:"trombone",
+ 60:"french_horn",64:"soprano_sax",65:"alto_sax",66:"tenor_sax",68:"oboe",71:"clarinet",
+ 73:"flute",74:"recorder",79:"ocarina"};
+const NOMES_PROG={24:"violão de nylon",25:"violão de aço",40:"violino",41:"viola",42:"violoncelo",
+ 56:"trompete",65:"saxofone",71:"clarinete",73:"flauta",74:"flauta doce"};
+function instrumentoDoPrograma(prog){return PROGRAMAS[prog]||"acoustic_grand_piano";}
+function nomeInstrumento(prog){return NOMES_PROG[prog]||(prog?"MIDI "+prog:"piano");}
+const NOTAS_FLAT=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+function nomeNotaMidi(midi){return NOTAS_FLAT[midi%12]+(Math.floor(midi/12)-1);}
+const amostras=new Map(); // "inst:midi" -> AudioBuffer | null (falhou)
+const amostrasPendentes=new Map();
+let sonsProntosPara=null; // chave da música já pré-carregada
+function carregarAmostra(inst,midi){
+  const chave=inst+":"+midi;
+  if(amostras.has(chave))return Promise.resolve(amostras.get(chave));
+  if(amostrasPendentes.has(chave))return amostrasPendentes.get(chave);
+  const url=SOUNDFONT_URL+inst+"-mp3/"+nomeNotaMidi(midi)+".mp3";
+  const prom=fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer();})
+    .then(buf=>actx.decodeAudioData(buf))
+    .then(dec=>{amostras.set(chave,dec);amostrasPendentes.delete(chave);return dec;})
+    .catch(()=>{amostras.set(chave,null);amostrasPendentes.delete(chave);return null;});
+  amostrasPendentes.set(chave,prom);return prom;
+}
+async function precarregarSons(){
+  if(!song)return;
+  ensureAudio();
+  const inst=instrumentoDoPrograma(song.head.program);
+  const midis=new Set();
+  for(const vid of song.voiceIds)
+    for(const meas of song.voices[vid].measures)
+      for(const n of meas.notes)midis.add(n.midi);
+  const faltam=[...midis].filter(m=>!amostras.has(inst+":"+m));
+  if(!faltam.length){sonsProntosPara=chaveAtual;return;}
+  $("status").textContent="Carregando sons de "+nomeInstrumento(song.head.program)+"…";
+  const limite=new Promise(res=>setTimeout(res,12000));
+  await Promise.race([Promise.all(faltam.map(m=>carregarAmostra(inst,m))),limite]);
+  const ok=[...midis].filter(m=>amostras.get(inst+":"+m)).length;
+  sonsProntosPara=chaveAtual;
+  $("status").textContent=ok?("Sons de "+nomeInstrumento(song.head.program)+" prontos ("+ok+" notas).")
+    :"Sem internet para baixar as amostras: usando som sintetizado.";
+}
 function ensureAudio(){
   if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)();
     master=actx.createGain();master.gain.value=0.9;master.connect(actx.destination);}
@@ -463,10 +513,28 @@ function click(t,accent,sub){
   g.gain.exponentialRampToValueAtTime(0.001,t+0.07);
   o.connect(g).connect(bus);o.start(t);o.stop(t+0.09);
 }
-function tone(t,midi,durSec,guitar){
+function tone(t,midi,durSec,guitar,ganhoVoz){
+  const inst=instrumentoDoPrograma(song.head.program);
+  const buf=amostras.get(inst+":"+midi);
+  const vol=(ganhoVoz||1);
+  if(buf){ // amostra real do soundfont
+    const src=actx.createBufferSource();src.buffer=buf;registra(src);
+    const g=actx.createGain();g.connect(bus);
+    const peak=(guitar?0.85:0.75)*vol;
+    // deixa soar naturalmente; só abafa no fim se a nota for longa
+    const soar=Math.min(buf.duration,Math.max(durSec*(guitar?1.8:1.2),guitar?1.2:0.8));
+    g.gain.setValueAtTime(peak,t);
+    if(soar>0.4){
+      g.gain.setValueAtTime(peak,t+soar-0.25);
+      g.gain.exponentialRampToValueAtTime(0.001,t+soar);
+    }
+    src.connect(g);src.start(t);src.stop(t+soar+0.05);
+    return;
+  }
+  if(!amostras.has(inst+":"+midi))carregarAmostra(inst,midi); // baixa p/ próxima repetição
   const f=440*Math.pow(2,(midi-69)/12);
   const g=actx.createGain();g.connect(bus);
-  const peak=guitar?0.32:0.26;
+  const peak=(guitar?0.32:0.26)*vol;
   g.gain.setValueAtTime(0,t);
   g.gain.linearRampToValueAtTime(peak,t+0.008);
   const dec=Math.max(0.25,Math.min(durSec*(guitar?1.6:1.1),guitar?2.2:3));
@@ -488,7 +556,7 @@ function bpmDaRep(rep){
 function agendaBloco(t0,tipo,rep,bpm,seq){
   const secPorSeminima=60/(bpm*song.beatQuarters);
   const secCompasso=song.measureQuarters*secPorSeminima;
-  const guitar=song.head.program===24;
+  const guitar=[24,25,26,27,28,30].includes(song.head.program);
   const vozSel=$("vozes").value;
   let t=t0;
   const blocos = tipo==="rep" ? seq.map(idx=>({compasso:idx+1,idx}))
@@ -517,7 +585,7 @@ function agendaBloco(t0,tipo,rep,bpm,seq){
         const meas=song.voices[vid].measures[b.idx];
         if(!meas)continue;
         for(const n of meas.notes)
-          tone(t+n.start*secPorSeminima,n.midi,n.dur*secPorSeminima,guitar);
+          tone(t+n.start*secPorSeminima,n.midi,n.dur*secPorSeminima,guitar,vid===song.voiceIds[0]?1:0.8);
       }
     }
     t+=durCompasso;
@@ -555,10 +623,12 @@ function uiLoop(gen){
   timeline=timeline.filter(b=>b.t1>now-1);
   raf=requestAnimationFrame(()=>uiLoop(gen));
 }
-$("btnPlay").onclick=()=>{
+$("btnPlay").onclick=async ()=>{
   if(!song){$("status").textContent="Abra uma música primeiro.";return;}
   ensureAudio();salvarCfg();
   if(playing&&paused){paused=false;actx.resume();$("btnPause").textContent="⏸ Pausar";return;}
+  if(playing)return;
+  await precarregarSons();
   if(playing)return;
   const gen=++geracao;
   if(bus){try{bus.disconnect();}catch(e){}}
