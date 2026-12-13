@@ -76,9 +76,9 @@ small{color:#5c5478}
     <p id="repertorioVazio" class="meta oculto">Nenhuma música no repertório ainda. Indique abaixo por texto, arquivo ou busca.</p>
 
     <h3>Indicar músicas do repertório</h3>
-    <label for="idLivro">Repertório de um livro — digite o ID do livro</label>
+    <label for="idLivro">Repertório de um livro — digite o ID do livro (número e tipo)</label>
     <div class="linha">
-      <div><input id="idLivro" inputmode="numeric" placeholder="Ex.: 5988"></div>
+      <div><input id="idLivro" placeholder="Ex.: 5988-pdf, 28-abc ou só 5988"></div>
       <div class="fixo"><button id="btnCarregarLivro">📖 Carregar livro</button></div>
     </div>
     <div id="livrosDisponiveis" style="margin-top:10px"></div>
@@ -245,6 +245,16 @@ async function buscarRepertorio(caminho){
   try{ const r = await fetch('repertorios/'+caminho); if(r.ok) return r; }catch(e){}
   return fetch('https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/repertorios/'+caminho);
 }
+function normTxt(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function botoesLivros(lista){
+  return lista.map(l=>`<button class="peq sec" data-livro="${esc(l.id)}" style="margin:0 6px 6px 0" title="${esc(l.titulo||l.referencia||'')}">📖 ${esc(l.id)} (${esc(l.quantidade)} músicas)</button>`).join('');
+}
+function ligarBotoesLivros(el){
+  el.querySelectorAll('[data-livro]').forEach(b=>b.onclick=()=>{
+    $('idLivro').value = b.dataset.livro;
+    carregarLivro(b.dataset.livro);
+  });
+}
 async function carregarLivrosDisponiveis(){
   try{
     const r = await buscarRepertorio('indice.json');
@@ -254,33 +264,56 @@ async function carregarLivrosDisponiveis(){
   }catch(e){ livrosDisponiveis = []; }
   const el = $('livrosDisponiveis');
   if(!livrosDisponiveis.length){ el.innerHTML = '<p class="meta">Livros disponíveis: nenhum carregado ainda.</p>'; return; }
-  el.innerHTML = '<p class="meta" style="margin:0 0 6px">Livros disponíveis — toque para carregar:</p>' +
-    livrosDisponiveis.map(l=>`<button class="peq sec" data-livro="${esc(l.id)}" style="margin:0 6px 6px 0" title="${esc(l.titulo)}">📖 ${esc(l.id)} (${esc(l.quantidade)} músicas)</button>`).join('') +
-    livrosDisponiveis.map(l=>`<div class="meta">${esc(l.titulo)}</div>`).join('');
-  el.querySelectorAll('[data-livro]').forEach(b=>b.onclick=()=>{
-    $('idLivro').value = b.dataset.livro;
-    carregarLivro(b.dataset.livro);
-  });
+  const recentes = ['5988-pdf','5989-pdf','8266-pdf'].map(id=>livrosDisponiveis.find(l=>String(l.id)===id)).filter(Boolean);
+  el.innerHTML = '<p class="meta" style="margin:0 0 6px">'+livrosDisponiveis.length+' repertórios de livros/coleções. Mais usados — toque para carregar:</p>' +
+    botoesLivros(recentes) +
+    '<input id="buscaLivro" placeholder="Buscar livro por número, tipo ou título — ex.: 28, abc, Mayron Cole" style="margin:6px 0">' +
+    '<div id="resultadoLivros"></div>';
+  ligarBotoesLivros(el);
+  const inp = $('buscaLivro'), res = $('resultadoLivros');
+  inp.oninput = ()=>{
+    const q = normTxt(inp.value.trim());
+    if(!q){ res.innerHTML=''; return; }
+    const achados = livrosDisponiveis.filter(l=>normTxt(l.id).includes(q) || normTxt(l.titulo||l.referencia).includes(q)).slice(0,30);
+    res.innerHTML = achados.length
+      ? achados.map(l=>`<div class="alunoItem"><div><strong>${esc(l.id)}</strong> <span class="meta">${esc(l.titulo||l.referencia||'')} · ${esc(l.quantidade)} músicas</span></div><button class="peq sec" data-livro="${esc(l.id)}">Carregar</button></div>`).join('')
+      : '<p class="meta">Nenhum livro encontrado com esse termo.</p>';
+    ligarBotoesLivros(res);
+  };
 }
 async function carregarLivro(idBruto){
-  const id = String(idBruto ?? $('idLivro').value).trim();
-  if(!/^\d+$/.test(id)){ status('Digite o ID do livro só com números, por exemplo 5988.','erro'); return; }
+  let id = normTxt(String(idBruto ?? $('idLivro').value).trim()).replace(/\s+/g,'-');
+  if(!id){ status('Digite o ID do livro, por exemplo 5988-pdf ou 28-abc.','erro'); return; }
+  if(/^\d+$/.test(id)){
+    const opcoes = livrosDisponiveis.filter(l=>String(l.numero)===id);
+    if(opcoes.length>1){
+      const el = $('livrosDisponiveis');
+      status('Há '+opcoes.length+' repertórios com o número '+id+'. Escolha o tipo abaixo.','erro');
+      const div=document.createElement('div');
+      div.innerHTML='<p class="meta" style="margin:8px 0 6px">Opções para '+esc(id)+':</p>'+botoesLivros(opcoes);
+      el.appendChild(div); ligarBotoesLivros(div);
+      return;
+    }
+    if(opcoes.length===1) id = String(opcoes[0].id);
+  }
   status('Carregando o repertório do livro '+id+'…');
   let texto = null;
   try{
     const r = await buscarRepertorio(id+'.txt');
     if(r.ok) texto = await r.text();
   }catch(e){}
+  if(texto == null && /^\d+-/.test(id)){
+    try{ const r = await buscarRepertorio(id.split('-')[0]+'.txt'); if(r.ok) texto = await r.text(); }catch(e){}
+  }
   if(texto == null){
-    const disp = livrosDisponiveis.map(l=>l.id).join(', ');
-    status('Não achei o livro '+id+'.'+(disp?' Livros disponíveis: '+disp+'.':' Confira o ID e tente de novo.'),'erro');
+    status('Não achei o livro '+id+'. Confira o ID (número e tipo, ex.: 5988-pdf) ou busque na lista de livros abaixo.','erro');
     return;
   }
   if(bibliotecaPronta){ try{ await bibliotecaPronta; }catch(e){} }
   $('txtNumeros').value = texto.trim();
   mostrarPrevia(lerNumeros(texto));
   const livro = livrosDisponiveis.find(l=>String(l.id)===id);
-  status('Livro '+id+(livro?' — '+livro.titulo:'')+' carregado. Confira a prévia e confirme para adicionar ao repertório.','ok');
+  status('Livro '+id+(livro?' — '+(livro.titulo||livro.referencia):'')+' carregado. Confira a prévia e confirme para adicionar ao repertório.','ok');
 }
 
 /* ---------- telas ---------- */
