@@ -1,23 +1,23 @@
 # Auditoria do acervo ABC
 
-Total analisado: **21949** arquivos em `musicas/`.
+Total analisado: **22125** arquivos em `musicas/`.
 Nada foi apagado ou alterado; listas completas de linhas em `dados/auditoria.json`.
 
 | Verificação | Quantidade |
 |---|---:|
 | Sem campo X: | 5 |
 | X: diferente da linha | 18745 |
-| Sem K: (tonalidade) | 1014 |
-| Sem M: (compasso) | 1061 |
-| Sem L: (unidade) | 3992 |
+| Sem K: (tonalidade) | 1015 |
+| Sem M: (compasso) | 1062 |
+| Sem L: (unidade) | 3993 |
 | Sem T: (título) | 4 |
-| Mais de um X: no arquivo | 1 |
-| Muito curtos (<120 bytes ou <10 ataques) | 1087 |
-| Com cifras | 2539 |
-| Com múltiplas vozes | 172 |
+| Mais de um X: no arquivo | 0 |
+| Muito curtos (<120 bytes ou <10 ataques) | 1088 |
+| Com cifras | 2538 |
+| Com múltiplas vozes | 297 |
 | Com letra (w:) | 36 |
-| Grupos de títulos duplicados (normalizados) | 2683 |
-| Músicas em títulos duplicados | 8663 |
+| Grupos de títulos duplicados (normalizados) | 2684 |
+| Músicas em títulos duplicados | 8665 |
 | Grupos de ABC idêntico (hash) | 1 |
 | Músicas em ABC idêntico duplicado | 2 |
 
@@ -29,7 +29,6 @@ Nada foi apagado ou alterado; listas completas de linhas em `dados/auditoria.jso
 - **Sem M: (compasso)**: 756, 757, 758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775 …
 - **Sem L: (unidade)**: 18, 52, 582, 741, 756, 757, 758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771 …
 - **Sem T: (título)**: 2693, 8168, 9025, 22804
-- **Mais de um X: no arquivo**: 999
 - **Muito curtos (<120 bytes ou <10 ataques)**: 756, 757, 758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775 …
 - **Com cifras**: 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21 …
 - **Com múltiplas vozes**: 360, 898, 899, 900, 901, 1714, 1715, 2658, 2659, 2660, 2664, 2666, 2667, 2668, 2810, 2811, 2812, 2813, 2814, 2815 …
