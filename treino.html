@@ -29,6 +29,10 @@ input[type=number]{width:100%}button{cursor:pointer}
 #compassoAtual{color:var(--warn)}
 .chk{display:flex;align-items:center;gap:8px;padding:10px 0}.chk input{width:22px;height:22px}
 #status{color:var(--mut);min-height:1.2em}
+#btnArquivo{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+#fonteLocal{display:none;background:#3a2d12;border:1px solid var(--warn);border-radius:12px;padding:10px 12px;margin-top:10px}
+#listaLocal{display:none;margin-top:10px}
+#listaLocal select{width:100%}
 a{color:#9fd8ff}
 @media(max-width:560px){.stat b{font-size:1.5rem}}
 </style>
@@ -45,7 +49,13 @@ a{color:#9fd8ff}
     <input id="busca" type="search" placeholder="Ex.: 4073 ou Indian Drums" style="width:100%"></div>
     <div><label for="numero">Nº da música</label><input id="numero" type="number" min="1" placeholder="4073"></div>
     <div style="align-self:end"><button id="btnAbrir" class="big" style="width:100%">Abrir</button></div>
+    <div style="align-self:end"><button id="btnArquivo" class="big" style="width:100%">📂 Abrir arquivo local</button>
+    <input id="arquivoLocal" type="file" accept=".abc,.txt,text/plain" style="display:none"></div>
   </div>
+  <div id="listaLocal"><label for="musicasArquivo">Músicas do arquivo</label>
+    <select id="musicasArquivo"></select></div>
+  <div id="fonteLocal"><span id="fonteLocalTexto"></span>
+    <button id="btnVoltarBiblioteca" style="margin-left:8px">Voltar para a busca da biblioteca</button></div>
   <ul id="resultados"></ul>
   <p id="status" role="status"></p>
   <h2 id="titulo" style="margin:8px 0 2px"></h2>
@@ -312,12 +322,12 @@ if(typeof module!=="undefined"&&module.exports)module.exports={parseABC,expandRa
 /* ============ Interface e execução ============ */
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
-let indice=[],song=null,abcText="",linhaAtual=null;
+let indice=[],song=null,abcText="",chaveAtual=null,arquivoNome="",musicasLocais=[];
 let actx=null,master=null,bus=null,playing=false,paused=false,schedTimer=null,raf=null;
 let geracao=0;const fontes=new Set(); // cada execução tem seu barramento; parar desconecta e mata tudo agendado
 let timeline=[]; // {t0,t1,tipo,compasso,rep,bpm}
 let nextRep=1,nextTime=0,finished=false;
-const settingsKey=()=>"biblioteca-abc:treino:"+linhaAtual;
+const settingsKey=()=>"biblioteca-abc:treino:"+chaveAtual;
 
 async function fetchText(urls){for(const u of urls){try{const r=await fetch(u);if(r.ok)return await r.text();}catch(e){}}throw new Error("não consegui carregar");}
 async function loadIndice(){
@@ -334,14 +344,22 @@ $("busca").addEventListener("input",()=>{
 });
 $("btnAbrir").onclick=()=>{const n=parseInt($("numero").value||$("busca").value,10);if(n)abrir(n);};
 async function abrir(linha){
-  parar();linhaAtual=linha;
+  parar();
   $("status").textContent="Carregando música "+linha+"…";
+  let texto;
   try{
-    abcText=await fetchText(["musicas/"+linha+".abc",
+    texto=await fetchText(["musicas/"+linha+".abc",
       "https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/musicas/"+linha+".abc"]);
   }catch(e){$("status").textContent="Não encontrei a música "+linha+".";return;}
+  arquivoNome="";musicasLocais=[];
+  $("listaLocal").style.display="none";$("fonteLocal").style.display="none";
+  carregarMusica(texto,"Música "+linha,"bib:"+linha);
+  history.replaceState(null,"","?musica="+linha);
+}
+function carregarMusica(texto,tituloPadrao,chave){
+  parar();abcText=texto;chaveAtual=chave;
   song=parseABC(abcText);
-  const titulo=(song.head.T||("Música "+linha)).replace(/^\d+\s*-\s*/,"");
+  const titulo=(song.head.T||tituloPadrao).replace(/^\d+\s*-\s*/,"");
   $("titulo").textContent=titulo;
   $("subtitulo").textContent=[song.head.C,song.nMeasures+" compassos",
     song.voiceIds.length>1?song.voiceIds.length+" vozes":"1 voz",
@@ -349,7 +367,6 @@ async function abrir(linha){
   $("status").textContent="";
   try{ABCJS.renderAbc("partitura",abcText,{responsive:"resize",staffwidth:900});}
   catch(e){$("partitura").textContent="Não consegui desenhar a partitura.";}
-  // configurações salvas ou padrão
   let cfg=null;try{cfg=JSON.parse(localStorage.getItem(settingsKey()));}catch(e){}
   const bpmPadrao=song.qBpm?Math.round(song.qBpm):80;
   $("loopDe").value=cfg?.de||1;
@@ -364,10 +381,64 @@ async function abrir(linha){
   $("metronomo").checked=cfg?.metro??true;
   $("subdivisao").checked=cfg?.subdiv??false;
   $("bpmMetaStat").textContent=$("bpmMeta").value;
-  history.replaceState(null,"","?musica="+linha);
+  $("compassoAtual").textContent="–";$("repAtual").textContent="–";
+  $("bpmAtual").textContent=$("bpmInicial").value;
 }
+/* ============ Arquivo local (livro ABC com várias músicas) ============ */
+function dividirLivroABC(texto){
+  const linhas=texto.replace(/\r/g,"").split("\n");
+  const blocos=[];let atual=null;
+  for(const ln of linhas){
+    if(/^X:\s*\S+/.test(ln)){atual=[ln];blocos.push(atual);}
+    else if(atual)atual.push(ln);
+  }
+  return blocos.map(b=>{
+    const abc=b.join("\n").trim();
+    const x=(abc.match(/^X:\s*(\S+)/m)||[])[1]||"?";
+    const t=(abc.match(/^T:\s*(.+)$/m)||[])[1]||"Sem título";
+    return {x,titulo:t.trim(),abc};
+  }).filter(m=>{try{const s=parseABC(m.abc);return s.nMeasures>0;}catch(e){return false;}});
+}
+$("btnArquivo").onclick=()=>$("arquivoLocal").click();
+$("arquivoLocal").addEventListener("change",async ev=>{
+  const arq=ev.target.files[0];ev.target.value="";
+  if(!arq)return;
+  parar();
+  let texto;
+  try{texto=await arq.text();}
+  catch(e){$("status").textContent="Não consegui ler o arquivo "+arq.name+".";return;}
+  const musicas=dividirLivroABC(texto);
+  if(!musicas.length){
+    $("status").textContent="O arquivo "+arq.name+" não tem música ABC válida (nenhum bloco X: com notas).";
+    return;
+  }
+  arquivoNome=arq.name;musicasLocais=musicas;
+  const sel=$("musicasArquivo");sel.innerHTML="";
+  musicas.forEach((m,i)=>{
+    const op=document.createElement("option");op.value=i;
+    op.textContent="X:"+m.x+" — "+m.titulo;sel.appendChild(op);
+  });
+  $("listaLocal").style.display="block";
+  $("fonteLocal").style.display="block";
+  abrirMusicaLocal(0);
+});
+function abrirMusicaLocal(i){
+  const m=musicasLocais[i];if(!m)return;
+  $("musicasArquivo").value=String(i);
+  $("fonteLocalTexto").textContent="📂 Treinando do arquivo local "+arquivoNome+
+    " ("+musicasLocais.length+(musicasLocais.length===1?" música":" músicas")+") — X:"+m.x;
+  carregarMusica(m.abc,m.titulo,"local:"+arquivoNome+":X"+m.x);
+  history.replaceState(null,"",location.pathname);
+}
+$("musicasArquivo").addEventListener("change",()=>abrirMusicaLocal(+$("musicasArquivo").value));
+$("btnVoltarBiblioteca").onclick=()=>{
+  parar();arquivoNome="";musicasLocais=[];
+  $("listaLocal").style.display="none";$("fonteLocal").style.display="none";
+  $("busca").focus();
+  $("status").textContent="Busque uma música da biblioteca pelo número ou título.";
+};
 function salvarCfg(){
-  if(!linhaAtual)return;
+  if(!chaveAtual)return;
   const cfg={de:+$("loopDe").value,ate:+$("loopAte").value,reps:+$("repeticoes").value,
     bpm0:+$("bpmInicial").value,passo:+$("bpmPasso").value,meta:+$("bpmMeta").value,
     contagem:+$("contagem").value,respiro:+$("respiro").value,vozes:$("vozes").value,
