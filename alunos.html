@@ -76,7 +76,13 @@ small{color:#5c5478}
     <p id="repertorioVazio" class="meta oculto">Nenhuma música no repertório ainda. Indique abaixo por texto, arquivo ou busca.</p>
 
     <h3>Indicar músicas do repertório</h3>
-    <label for="txtNumeros">Números da biblioteca (um por linha, ou separados por vírgula, ponto e vírgula ou espaço)</label>
+    <label for="idLivro">Repertório de um livro — digite o ID do livro</label>
+    <div class="linha">
+      <div><input id="idLivro" inputmode="numeric" placeholder="Ex.: 5988"></div>
+      <div class="fixo"><button id="btnCarregarLivro">📖 Carregar livro</button></div>
+    </div>
+    <div id="livrosDisponiveis" style="margin-top:10px"></div>
+    <label for="txtNumeros" style="margin-top:14px">Números da biblioteca (um por linha, ou separados por vírgula, ponto e vírgula ou espaço)</label>
     <textarea id="txtNumeros" placeholder="Ex.:&#10;140, 141, 4073&#10;2984"></textarea>
     <div class="linha" style="margin-top:10px">
       <div class="fixo"><button id="btnPreviaTexto">Conferir números</button></div>
@@ -135,6 +141,7 @@ let indice = new Map(), modalidades = new Map(), dificuldades = new Map();
 let dados = { alunos: [] };            // {id,nome,instrumento,turma,repertorio:[{numero,situacao,data,obs}]}
 let alunoAtualId = null, editandoId = null, previaNums = [];
 let fbDoc = null, fbOk = false, salvando = null;
+let bibliotecaPronta = null, livrosDisponiveis = [];
 
 function status(msg, tipo='info'){ const el=$('status'); el.className='aviso '+tipo; el.textContent=msg; }
 function alunoAtual(){ return dados.alunos.find(a=>a.id===alunoAtualId) || null; }
@@ -231,6 +238,49 @@ function mostrarPrevia(itens){
   $('btnConfirmarPrevia').textContent = previaNums.length ? `Adicionar ${previaNums.length} música(s) ao repertório` : 'Nada novo para adicionar';
   $('previa').classList.remove('oculto');
   $('previa').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+/* ---------- repertórios por livro (pasta repertorios/) ---------- */
+async function buscarRepertorio(caminho){
+  try{ const r = await fetch('repertorios/'+caminho); if(r.ok) return r; }catch(e){}
+  return fetch('https://raw.githubusercontent.com/albertinosesc/biblioteca-abc/main/repertorios/'+caminho);
+}
+async function carregarLivrosDisponiveis(){
+  try{
+    const r = await buscarRepertorio('indice.json');
+    if(!r.ok) throw new Error('indice');
+    const d = await r.json();
+    livrosDisponiveis = Array.isArray(d.livros) ? d.livros : [];
+  }catch(e){ livrosDisponiveis = []; }
+  const el = $('livrosDisponiveis');
+  if(!livrosDisponiveis.length){ el.innerHTML = '<p class="meta">Livros disponíveis: nenhum carregado ainda.</p>'; return; }
+  el.innerHTML = '<p class="meta" style="margin:0 0 6px">Livros disponíveis — toque para carregar:</p>' +
+    livrosDisponiveis.map(l=>`<button class="peq sec" data-livro="${esc(l.id)}" style="margin:0 6px 6px 0" title="${esc(l.titulo)}">📖 ${esc(l.id)} (${esc(l.quantidade)} músicas)</button>`).join('') +
+    livrosDisponiveis.map(l=>`<div class="meta">${esc(l.titulo)}</div>`).join('');
+  el.querySelectorAll('[data-livro]').forEach(b=>b.onclick=()=>{
+    $('idLivro').value = b.dataset.livro;
+    carregarLivro(b.dataset.livro);
+  });
+}
+async function carregarLivro(idBruto){
+  const id = String(idBruto ?? $('idLivro').value).trim();
+  if(!/^\d+$/.test(id)){ status('Digite o ID do livro só com números, por exemplo 5988.','erro'); return; }
+  status('Carregando o repertório do livro '+id+'…');
+  let texto = null;
+  try{
+    const r = await buscarRepertorio(id+'.txt');
+    if(r.ok) texto = await r.text();
+  }catch(e){}
+  if(texto == null){
+    const disp = livrosDisponiveis.map(l=>l.id).join(', ');
+    status('Não achei o livro '+id+'.'+(disp?' Livros disponíveis: '+disp+'.':' Confira o ID e tente de novo.'),'erro');
+    return;
+  }
+  if(bibliotecaPronta){ try{ await bibliotecaPronta; }catch(e){} }
+  $('txtNumeros').value = texto.trim();
+  mostrarPrevia(lerNumeros(texto));
+  const livro = livrosDisponiveis.find(l=>String(l.id)===id);
+  status('Livro '+id+(livro?' — '+livro.titulo:'')+' carregado. Confira a prévia e confirme para adicionar ao repertório.','ok');
 }
 
 /* ---------- telas ---------- */
@@ -371,6 +421,8 @@ $('btnSalvarAluno').onclick = ()=>{
 $('btnCancelarEdicao').onclick = limparFormAluno;
 $('btnVoltar').onclick = ()=>{ alunoAtualId=null; $('secaoAluno').classList.add('oculto'); window.scrollTo({top:0,behavior:'smooth'}); };
 $('btnPreviaTexto').onclick = ()=>mostrarPrevia(lerNumeros($('txtNumeros').value));
+$('btnCarregarLivro').onclick = ()=>carregarLivro();
+$('idLivro').addEventListener('keydown', e=>{ if(e.key==='Enter') carregarLivro(); });
 $('arqTxt').onchange = async e=>{
   const f = e.target.files[0]; if(!f) return;
   const texto = await f.text();
@@ -426,7 +478,9 @@ $('arqBackup').onchange = async e=>{
   if(local) dados = local;
   renderAlunos();
   status('Carregando o índice da Biblioteca ABC…');
-  carregarBiblioteca().then(()=>{
+  carregarLivrosDisponiveis();
+  bibliotecaPronta = carregarBiblioteca();
+  bibliotecaPronta.then(()=>{
     renderAlunos(); if(alunoAtualId) renderAluno();
     status(`Pronto. ${indice.size.toLocaleString('pt-BR')} músicas da biblioteca conferíveis. Conectando à nuvem…`,'ok');
   }).catch(()=>{
