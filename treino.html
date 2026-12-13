@@ -313,7 +313,8 @@ if(typeof module!=="undefined"&&module.exports)module.exports={parseABC,expandRa
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
 let indice=[],song=null,abcText="",linhaAtual=null;
-let actx=null,master=null,playing=false,paused=false,schedTimer=null,raf=null;
+let actx=null,master=null,bus=null,playing=false,paused=false,schedTimer=null,raf=null;
+let geracao=0;const fontes=new Set(); // cada execução tem seu barramento; parar desconecta e mata tudo agendado
 let timeline=[]; // {t0,t1,tipo,compasso,rep,bpm}
 let nextRep=1,nextTime=0,finished=false;
 const settingsKey=()=>"biblioteca-abc:treino:"+linhaAtual;
@@ -383,16 +384,17 @@ function ensureAudio(){
     master=actx.createGain();master.gain.value=0.9;master.connect(actx.destination);}
   if(actx.state==="suspended")actx.resume();
 }
+function registra(o){fontes.add(o);o.onended=()=>fontes.delete(o);}
 function click(t,accent,sub){
-  const o=actx.createOscillator(),g=actx.createGain();
+  const o=actx.createOscillator(),g=actx.createGain();registra(o);
   o.frequency.value=accent?1568:(sub?880:1175);
   g.gain.setValueAtTime(accent?0.5:0.28,t);
   g.gain.exponentialRampToValueAtTime(0.001,t+0.07);
-  o.connect(g).connect(master);o.start(t);o.stop(t+0.09);
+  o.connect(g).connect(bus);o.start(t);o.stop(t+0.09);
 }
 function tone(t,midi,durSec,guitar){
   const f=440*Math.pow(2,(midi-69)/12);
-  const g=actx.createGain();g.connect(master);
+  const g=actx.createGain();g.connect(bus);
   const peak=guitar?0.32:0.26;
   g.gain.setValueAtTime(0,t);
   g.gain.linearRampToValueAtTime(peak,t+0.008);
@@ -401,7 +403,7 @@ function tone(t,midi,durSec,guitar){
   const parts=guitar?[[1,1,"triangle"],[2,0.45,"sine"],[3,0.18,"sine"]]
                     :[[1,1,"triangle"],[2,0.35,"sine"],[3,0.12,"sine"],[4,0.05,"sine"]];
   for(const [mult,amp,type] of parts){
-    const o=actx.createOscillator();o.type=type;o.frequency.value=f*mult;
+    const o=actx.createOscillator();o.type=type;o.frequency.value=f*mult;registra(o);
     const og=actx.createGain();og.gain.value=amp;
     o.connect(og).connect(g);o.start(t);o.stop(t+dec+0.05);
   }
@@ -451,8 +453,8 @@ function agendaBloco(t0,tipo,rep,bpm,seq){
   }
   return t;
 }
-function scheduler(){
-  if(!playing||paused)return;
+function scheduler(gen){
+  if(gen!==geracao||!playing||paused)return;
   const repsMax=+$("repeticoes").value;
   while(nextTime<actx.currentTime+0.6){
     if(repsMax>0&&nextRep>repsMax){finished=true;break;}
@@ -469,8 +471,8 @@ function scheduler(){
   }
   if(finished&&actx.currentTime>nextTime+0.2)parar(true);
 }
-function uiLoop(){
-  if(!playing)return;
+function uiLoop(gen){
+  if(gen!==geracao||!playing)return;
   const now=actx.currentTime;
   const cur=[...timeline].reverse().find(b=>now>=b.t0&&now<b.t1);
   if(cur){
@@ -480,16 +482,19 @@ function uiLoop(){
     $("bpmAtual").textContent=Math.round(cur.bpm);
   }
   timeline=timeline.filter(b=>b.t1>now-1);
-  raf=requestAnimationFrame(uiLoop);
+  raf=requestAnimationFrame(()=>uiLoop(gen));
 }
 $("btnPlay").onclick=()=>{
   if(!song){$("status").textContent="Abra uma música primeiro.";return;}
   ensureAudio();salvarCfg();
   if(playing&&paused){paused=false;actx.resume();$("btnPause").textContent="⏸ Pausar";return;}
   if(playing)return;
+  const gen=++geracao;
+  if(bus){try{bus.disconnect();}catch(e){}}
+  bus=actx.createGain();bus.gain.value=1;bus.connect(master);
   playing=true;paused=false;finished=false;timeline=[];nextRep=1;
   nextTime=actx.currentTime+0.15;
-  scheduler();schedTimer=setInterval(scheduler,200);uiLoop();
+  scheduler(gen);schedTimer=setInterval(()=>scheduler(gen),200);uiLoop(gen);
   $("btnPlay").textContent="▶ Tocando…";
 };
 $("btnPause").onclick=()=>{
@@ -498,12 +503,18 @@ $("btnPause").onclick=()=>{
   else{paused=true;actx.suspend();$("btnPause").textContent="▶ Continuar";}
 };
 function parar(fimNatural){
-  playing=false;paused=false;
-  if(schedTimer)clearInterval(schedTimer);
-  if(raf)cancelAnimationFrame(raf);
-  if(actx&&actx.state==="running")actx.suspend();
+  geracao++; // invalida agendamentos e loops da execução anterior
+  playing=false;paused=false;finished=false;timeline=[];nextRep=1;
+  if(schedTimer){clearInterval(schedTimer);schedTimer=null;}
+  if(raf){cancelAnimationFrame(raf);raf=null;}
+  // mata todo o som já agendado: desconecta o barramento e para as fontes
+  if(bus){try{bus.disconnect();}catch(e){}bus=null;}
+  for(const o of fontes){try{o.stop();}catch(e){}}
+  fontes.clear();
+  // nunca deixar o contexto suspenso com notas velhas: retoma já limpo
+  if(actx&&actx.state==="suspended")actx.resume();
   $("btnPlay").textContent="▶ Tocar";$("btnPause").textContent="⏸ Pausar";
-  if(!fimNatural){$("compassoAtual").textContent="–";$("repAtual").textContent="–";$("bpmAtual").textContent="–";}
+  if(!fimNatural){$("compassoAtual").textContent="–";$("repAtual").textContent="–";$("bpmAtual").textContent=$("bpmInicial").value;}
   else $("compassoAtual").textContent="fim";
 }
 $("btnStop").onclick=()=>parar(false);
