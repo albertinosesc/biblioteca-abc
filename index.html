@@ -1065,6 +1065,9 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  .abcModalText::selection { background: #ffe082; color: #111; }
+  .abcModalText.abcNoteFlash { box-shadow: inset 0 0 0 3px #f2b705; }
+
   .abcModalWarning {
     position: absolute;
     z-index: 3;
@@ -3066,13 +3069,34 @@ try { instruments=normalizeInstruments(JSON.parse(localStorage.getItem(INSTRUMEN
 
 function programDirective(selected) { return selected===0?'mute':String(selected-1); }
 
-function withInstrumentOverrides(originalABC) {
+function withInstrumentOverridesMapped(originalABC) {
   const source=normalizeABC(originalABC);
   const directiveRe=/^[ \t]*%%MIDI[ \t]+(program|bassprog|chordprog|bassvol|chordvol)\b[^\n]*(?:\n|$)/gmi;
   const existing=new Set();
   for(const match of source.matchAll(directiveRe))existing.add(match[1].toLowerCase());
-  let abc=source.replace(/^[ \t]*%(?:abcjs_soundfont|soundfont)\b[^\n]*(?:\n|$)/gmi,'');
-  if(instruments.override)abc=abc.replace(directiveRe,'');
+  // Segmentos [inícioSaída, fimSaída, inícioFonte, inserido?] para mapear
+  // posições do ABC renderizado de volta ao texto original (clique na nota).
+  let abc=source;
+  let segments=source.length?[[0,source.length,0,false]]:[];
+  const removeRanges=(ranges)=>{
+    if(!ranges.length)return;
+    let out='',next=[],cursor=0;
+    const kept=[];
+    for(const [a,b] of ranges){if(a>cursor)kept.push([cursor,a]);cursor=Math.max(cursor,b);}
+    if(cursor<abc.length)kept.push([cursor,abc.length]);
+    for(const [a,b] of kept){
+      const outStart=out.length;
+      out+=abc.slice(a,b);
+      for(const [sa,sb,src,ins] of segments){
+        const lo=Math.max(a,sa),hi=Math.min(b,sb);
+        if(lo<hi)next.push([outStart+(lo-a),outStart+(hi-a),ins?src:src+(lo-sa),ins]);
+      }
+    }
+    abc=out;segments=next;
+  };
+  const rangesOf=(re)=>[...abc.matchAll(re)].map(m=>[m.index,m.index+m[0].length]);
+  removeRanges(rangesOf(/^[ \t]*%(?:abcjs_soundfont|soundfont)\b[^\n]*(?:\n|$)/gmi));
+  if(instruments.override)removeRanges(rangesOf(directiveRe));
   const params=[
     ['program',programDirective(instruments.melody)],
     ['bassprog',programDirective(instruments.bass)],
@@ -3085,7 +3109,79 @@ function withInstrumentOverrides(originalABC) {
     ...params.filter(([name])=>instruments.override||!existing.has(name))
       .map(([name,value])=>'%%MIDI '+name+' '+value)
   ].join('\n');
-  return abc.replace(/^([ \t]*X[ \t]*:[^\n]*)(?:\n|$)/m,(_whole,x)=>x+'\n'+lines+'\n');
+  const xMatch=/^([ \t]*X[ \t]*:[^\n]*)(?:\n|$)/m.exec(abc);
+  if(xMatch){
+    const insertPos=xMatch.index+xMatch[0].length;
+    const inserted=(xMatch[0].endsWith('\n')?'':'\n')+lines+'\n';
+    // Posição na fonte correspondente ao ponto de inserção.
+    let srcPos=source.length;
+    for(const [sa,sb,src,ins] of segments){
+      if(insertPos<sb){srcPos=ins?src:src+(insertPos-sa);break;}
+      if(insertPos===sb)srcPos=ins?src:src+(sb-sa);
+    }
+    const next=[];
+    for(const [sa,sb,src,ins] of segments){
+      if(sb<=insertPos)next.push([sa,sb,src,ins]);
+      else if(sa>=insertPos)next.push([sa+inserted.length,sb+inserted.length,src,ins]);
+      else{
+        next.push([sa,insertPos,src,ins]);
+        next.push([insertPos+inserted.length,sb+inserted.length,ins?src:src+(insertPos-sa),ins]);
+      }
+    }
+    next.push([insertPos,insertPos+inserted.length,srcPos,true]);
+    next.sort((a,b)=>a[0]-b[0]);
+    abc=abc.slice(0,insertPos)+inserted+abc.slice(insertPos);
+    segments=next;
+  }
+  return {abc,source,segments};
+}
+
+function withInstrumentOverrides(originalABC) {
+  return withInstrumentOverridesMapped(originalABC).abc;
+}
+
+function renderedOffsetToSource(mapped,pos,isEnd=false) {
+  if(!Number.isFinite(pos))return null;
+  if(pos>=mapped.abc.length)return mapped.source.length;
+  if(pos<=0)return isEnd?0:(mapped.segments.length?mapped.segments[0][2]:0);
+  for(const [sa,sb,src,ins] of mapped.segments){
+    // Na fronteira entre trechos, início pertence ao trecho seguinte e
+    // fim (exclusivo) pertence ao trecho anterior.
+    if(isEnd?(pos>sa&&pos<=sb):(pos>=sa&&pos<sb))return ins?src:src+(pos-sa);
+  }
+  return mapped.source.length;
+}
+
+// Clique numa nota/acorde/pausa da partitura: seleciona o trecho
+// correspondente no editor ABC, abrindo o editor se estiver fechado.
+function selectScoreElementInEditor(abcElem,mapped,tuneId) {
+  if(studentLessonMode||!abcElem||!mapped)return;
+  if(currentIndex<0||!tunes[currentIndex]||tunes[currentIndex].id!==tuneId)return;
+  const startChar=abcElem.startChar,endChar=abcElem.endChar;
+  if(!Number.isFinite(startChar))return;
+  const srcStart=renderedOffsetToSource(mapped,startChar);
+  let srcEnd=Number.isFinite(endChar)&&endChar>startChar
+    ?renderedOffsetToSource(mapped,endChar,true):srcStart+1;
+  if(srcStart===null||srcEnd===null)return;
+  if(srcEnd<=srcStart)srcEnd=srcStart+1;
+  const xMatch=/^[ \t]*X[ \t]*:/m.exec(mapped.source);
+  const xStart=xMatch?xMatch.index+xMatch[0].indexOf('X'):0;
+  const overlay=$('abcModalOverlay');
+  if(overlay.hidden||abcEditTuneId!==tuneId)openABCModal();
+  if(overlay.hidden)return;
+  const field=$('abcModalText');
+  const start=Math.max(0,Math.min(srcStart-xStart,field.value.length));
+  const end=Math.max(start,Math.min(srcEnd-xStart,field.value.length));
+  requestAnimationFrame(()=>{
+    // No toque, não focar para não abrir o teclado virtual sem pedir.
+    if(!window.matchMedia('(pointer:coarse)').matches)field.focus({preventScroll:true});
+    field.setSelectionRange(start,end);
+    const line=field.value.slice(0,start).split('\n').length-1;
+    const lh=parseFloat(getComputedStyle(field).lineHeight)||20;
+    field.scrollTop=Math.max(0,line*lh-field.clientHeight/3);
+    field.classList.add('abcNoteFlash');
+    setTimeout(()=>field.classList.remove('abcNoteFlash'),700);
+  });
 }
 
 async function showInstrumentsDialog() {
@@ -3141,13 +3237,19 @@ async function rebuild() {
   $('score').replaceChildren();$('audio').replaceChildren();
   if(currentIndex<0||!tunes[currentIndex])return;
   $('placeholder').style.display='none';
-  const abc=withInstrumentOverrides(tunes[currentIndex].abc),mode=$('displayMode').value;
+  const renderedABC=withInstrumentOverridesMapped(tunes[currentIndex].abc);
+  const abc=renderedABC.abc,mode=$('displayMode').value;
+  const renderedTuneId=tunes[currentIndex].id;
   try {
     if(!window.ABCJS?.renderAbc)throw new Error('The portable abcjs library did not load. Check your internet connection.');
     if(ABCJS.eskinConfig?.setIrishRolls)ABCJS.eskinConfig.setIrishRolls(!/^\s*%irish_rolls_off\b/im.test(abc));
     if(ABCJS.eskinConfig?.setIrishRollOverrides)ABCJS.eskinConfig.setIrishRollOverrides(null);
     let visuals;
-    try { visuals=ABCJS.renderAbc('score',abc,tabParam(mode)); }
+    const renderParams=tabParam(mode);
+    renderParams.clickListener=(abcElem)=>{
+      if(token===generation)selectScoreElementInEditor(abcElem,renderedABC,renderedTuneId);
+    };
+    try { visuals=ABCJS.renderAbc('score',abc,renderParams); }
     catch(renderError){
       if(token!==generation)return;
       reportError('A notation rendering issue occurred: '+(renderError?.message||renderError));
