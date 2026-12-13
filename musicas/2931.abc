@@ -1,0 +1,12 @@
+X:2931
+T:2931 - King Of The North - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] z C/ C/ z2 | z C/ C/ z2 | z C/ C/ z D | z C/ C/ z2 | z4 | z E z E | z E F E | E4 | z C/ C/ z2 | z C/ C/ z2 | z C/ C/ z D | z C/ C/ z2 | z4 | z E z E | F _E _D z | z D H_B2 |]
+[V:2] _B, z _B,2 | A, z A,2 | _B, z _B, z | A, z A,2 | G, A, _B, _B, | C z C z | C4 | z C/ _B,/ _A, G, | _B, z _B,2 | A, z A,2 | _B, z _B, z | A, z A,2 | G, A, _B, _B, | C z C z | z2 z C | H_B,4 |]

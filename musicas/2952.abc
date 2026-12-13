@@ -1,0 +1,12 @@
+X:2952
+T:2952 - Betsy Biddle Plays The Bass Fiddle - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] z3 | z3 | z [E G] [E G] | z [E G] [E G] | z [F G] [F G] | z [F G] [F G] | z [E G] [E G] | z [E G] [E G] | z3 | z3 | z [E G] [E G] | z [E G] [E G] | z [F G] [F G] | z [F G] [F G] | z G E | C3 |]
+[V:2] G,, A,, B,, | C, B,, A,, | G,,3 | A,,3 | G,,3 | C,3 | G,,3 | A,,3 | G,, A,, B,, | C, B,, A,, | G,,3 | A,,3 | C,3 | B,,3 | A,,3- | A,,3 |]

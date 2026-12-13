@@ -1,0 +1,12 @@
+X:2928
+T:2928 - Time Ticks Away - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] D D D | D E D | D D D | D E D | C C C | C D C | D3- | D3 | D D D | D E D | D D D | D E D | E E E | E E E | C3- | HC3 |]
+[V:2] [G,B,]3 | [G,B,]3 | [F,A,]3 | [G,B,]3 | [E,G,]3 | [F,A,]3 | [F,A,]3 | [F,A,]3 | [G,B,]3 | [G,B,]3 | [^F,A,]3 | [^F,A,]3 | [G,B,]3 | [G,B,]3 | [E,G,]3 | HC,3 |]

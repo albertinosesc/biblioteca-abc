@@ -1,0 +1,12 @@
+X:2979
+T:2979 - MISTY LAGOON - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] D A2 G | D4 | C G2 F | C4 | _B, C D E | F2 G2 | A D2 A | D4 | D A2 G | D2 C B, | C G2 F | D2 C A, | _B, C D E | F2 G2 | [FA]4- | H[FA]4 :|
+[V:2] [_B,,G,]2 [_B,,G,]2 | [_B,,G,]2 [_B,,G,]2 | [A,,F,]2 [A,,F,]2 | [A,,F,]2 [A,,F,]2 | [G,,E,]4- | [G,,E,]4 | [F,,C,]2 [F,,C,]2 | [F,,C,]2 [F,,C,]2 | [_B,,G,]2 [_B,,G,]2 | [_B,,G,]2 [_B,,G,]2 | [A,,F,]2 [A,,F,]2 | [A,,F,]2 [A,,F,]2 | [G,,F,]4- | [G,,F,]4 | F,, C, D, F, | HA,4 :|

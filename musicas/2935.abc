@@ -1,0 +1,14 @@
+X:2935
+T:2935 - Day Of Thanksgiving - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] [DG]2 z2 | [DG] [DG] z2 | [EG]2 z2 | [DG] [DG] z2 | ^F E D C | z4 | D E D E | D2 z2 | [DG]2 z2 |
+[V:2] z2 [GB]2 | z2 [GB]2 | z2 [Gc]2 | z2 [Gc]2 | z4 | B A G A | [GB]4 | z2 [GB]2 | z2 [GB]2 |
+[V:1] [DG] [DG] z2 | [EG]2 z2 | [DG] [DG] z2 | ^F E D C | ^F E D C | G ^F G ^F | G4- | !fermata!G4 |]
+[V:2] z2 [GB]2 | z2 [Gc]2 | z2 [Gc]2 | [^GB]4 | [^GB]4 | B A B A | B4 | !fermata!G,4 |]

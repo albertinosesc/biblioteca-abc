@@ -1,0 +1,12 @@
+X:2974
+T:2974 - A Cowboy's Lullaby - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] z | z [DE] [DE] z | z [EG] [EG] z | z [EG] [EG] z | z [EG] [EG] A- | A3 G | F3 D- | D3 C- | C3 z | z [DE] [DE] z | z [DE] [DE] z | z [EG] [EG] z | z [EG] [EG] A- | A3 G | F3 D- | D3 C- | !fermata!C3 |]
+[V:2] F,, | G,3 F,, | G,3 F,, | G,3 F,, | B,3 z | !fermata!z B, B, z | z B, B, z | z B, B, z | z B, A, F,, | G,3 F,, | G,3 F,, | G,3 F,, | B,3 z | z B, B, z | z B, B, z | z B, B, z | z B, !fermata!F,, |]

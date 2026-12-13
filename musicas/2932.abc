@@ -1,0 +1,12 @@
+X:2932
+T:2932 - The Ice Skater - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] z E G E | z E G E | z E G E | z E G E | z C D E | G F E D | z E F G | A G F E | z E G E | z E G E | z E G E | z E G E | z C D E | E z D z | z E F G | HE4 |]
+[V:2] [A,C]4 | [G,B,]4 | [G,A,]4 | A,4 | [G,B,]4- | [G,B,]4 | [A,C]4- | [A,C]4 | [A,C]4 | [G,B,]4 | [G,A,]4 | A,4 | [G,B,]4 | z [G,B,] z [G,B,] | [A,C]4- | H[A,C]4 |]

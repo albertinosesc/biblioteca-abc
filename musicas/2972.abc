@@ -1,0 +1,12 @@
+X:2972
+T:2972 - A Foggy Night - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] [DFA]4- | [DFA]4 | [DFA]4 | z D E F | [DFA]4- | [DFA]4 | [^CA]4 | "^Fine"z2 D2 | [^CEA]4 | [DA]4 | [^CE]4 | [DA]3 D | [^CE]4 | [DA]4 | z4 | ^C D E "^D.C. al Fine"z |]
+[V:2] D, E, F, E, | D, A,, A,, A,, | D, E, F, E, | A,, z z2 | D, E, F, E, | D, A, A, A, | A, G, F, E, | D, A, z2 | A, G, A, G, | F,/2 E,/2 F,/2 E,/2 F, D, | A, G, A, G, | E, F, A, z | A, G, A, G, | F,/2 E,/2 F,/2 E,/2 F, A, | A, A, A, A, | z2 z A, |]

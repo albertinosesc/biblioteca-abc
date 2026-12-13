@@ -1,0 +1,12 @@
+X:2929
+T:2929 - Evening Song - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] C D/ E/ F D | F2 E2 | D D D/ E/ D | D2 C2 | C D/ E/ F D | E F G E | G F E D | [EG]4 | C D/ E/ F D | F2 E2 | D D D/ E/ D | D2 C C | _E _E/ _E/ D C | F D C z | C D/ _E/ F F | HF4 |]
+[V:2] [E,G,]4 | [F,_A,]4 | [F,_A,]4 | [E,G,]4 | [E,G,]4 | [F,_A,]4 | [G,B,]4 | C _B, A, G, | [E,G,]4 | [F,_A,]4 | [F,_A,]4 | [E,G,]4 | [_F,_A,]4 | [G,_B,]3 _B, | [E,G,]3 ^B, | [_B,,C,]2 H_B,,2 |]

@@ -1,0 +1,12 @@
+X:2948
+T:2948 - Louisiana Night - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] z D E | G E D | z D E | G E D | z C D | E F E | G F E | D3 | z D E | G E D | z D E | G E D | G E D | G E D | [E G]3 | !fermata![D G]3 |]
+[V:2] G,,3- | G,,3 | A,,3- | A,,3 | A,,3- | A,,3 | G,,3- | G,,3 | G,,3- | G,,3 | A,,3- | A,,3 | A,,3- | A,,3 | z A,, G,, | !fermata!G,,3 |]

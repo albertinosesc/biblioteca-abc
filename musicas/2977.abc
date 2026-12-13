@@ -1,0 +1,12 @@
+X:2977
+T:2977 - INDIAN PRINCESS - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] D A D | A3 | D A D | G3 | _B, F _B, | F2 A | E3- | E3 | [FA]3 | [FA]3 | [FA]3 | [FA]3 | [_B,F] D D | [_B,F]3 | [FA]3- | H[FA]3 |]
+[V:2] [D,A,]3 | [D,A,]3 | [C,G,]3 | [C,G,]3 | [_B,,F,]3 | [_B,,F,]3 | [A,,E,]3 | [A,,E,]3 | D, A, D, | A,3 | D, A, D, | G,3 | [_B,,F,]3 | [_B,,F,] D, D, | [D,,A,,]3 | HD,,3 |]

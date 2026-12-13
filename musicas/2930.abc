@@ -1,0 +1,12 @@
+X:2930
+T:2930 - Winter Waltz - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] [_D,F]3 | [_D,F]3 | [_D,F]3- | [_D,F]3 | [C,E]3 | [C,E]3 | [C,E]3- | [C,E]3 | [_D,F]3 | [_D,F]3 | [_D,F]3 | z3 | [A,C]3 | [A,C]3 | [A,C]3 | z3 | [_D,F]3 | [_D,F]3 | [_D,F]3- | [_D,F]3 | [C,E]3 | [C,E]3 | [C,E]3- | [C,E]3 | [_D,F]3 | [_D,F]3 | [A,C]3 | [A,C]3 | C3- | C3- | C3- | HC3 |]
+[V:2] z C C | z C C | z A, B, | C B, A, | z B, B, | z B, B, | z A, B, | C B, A, | z _B, _B, | z _B, _B, | z _A, _B, | C _B, _A, | z B, B, | z B, B, | z A, B, | C B, C | z C C | z C C | z A, B, | C B, A, | z B, B, | z B, B, | z A, B, | C B, A, | z _B, _B, | z _B, _B, | z B, B, | z B, B, | z _B, A, | _B, _A, _B, | G,3- | HG,3 |]

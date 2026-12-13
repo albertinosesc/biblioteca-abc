@@ -1,0 +1,12 @@
+X:2973
+T:2973 - A Shepherd's Tune - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] B A G | A3 | _B A G | _B3 | B A G | _B A G | B A G | _B A G | B A G | A3 | B A G | A3 | B A G | B A G | B A G | A3 | !fermata![fc']3 |]
+[V:2] C,3- | C,3 | C,3- | C,3 | C,3 | C,3 | C,3 | C,3 | C,3- | C,3 | C,3- | C,3 | C,3 | C,3 | C,3 | C,3 | !fermata!C,,3 |]

@@ -1,0 +1,16 @@
+X:2934
+T:2934 - The Bicycle Rider - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] C/ D/ C/ D/ C D | C D E F | C/ D/ C/ D/ C D | C4 | C/ D/ C/ D/ C D | C D E F | F/ E/ F/ E/ F E | C4 |
+[V:2] [GB] [GB] [GB] [GB] | [GB] [GB] [GB] [GB] | [G_B] [G_B] [G_B] [G_B] | [G_B] [G_B] [G_B] [G_B] | [G_B] [G_B] [G_B] [G_B] | [G_B] [G_B] [G_B] [G_B] | [Bc] [Bc] [Bc] [Bc] | [GB] [GB] [GB] [GB] |
+[V:1] C/ D/ C/ D/ C D | C D E F | F/ E/ F/ E/ F E | D4 | F/ E/ F/ E/ F/ E/ F/ E/ | E/ C/ E/ C/ E/ C/ E/ C/ | F/ E/ F/ E/ F/ E/ F/ E/ | E/ C/ E/ C/ E/ C/ E/ C/ |
+[V:2] [GB] [GB] [GB] [GB] | [GB] [GB] [GB] [GB] | [G_B] [G_B] [G_B] [G_B] | [G_B] [G_B] [G_B] [G_B] | [G_B] [G_B] [G_B] [G_B] | [FA] [FA] [FA] [FA] | [G_B] [G_B] [G_B] [G_B] | [FA] [FA] [FA] [FA] |
+[V:1] C/ D/ E/ F/ G E | E4 |]
+[V:2] [G_B] [G_B] [G_B] [G_B] | [GB] [G_B] [G_B] F, |]

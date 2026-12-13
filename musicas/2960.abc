@@ -1,0 +1,12 @@
+X:2960
+T:2960 - Coronation March - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] [FA] [FA]/ [FA]/ [FA]2 | [FA] [FA]/ [FA]/ [FA]2 | [FA] [FA]/ [FA]/ [FA]2 | [FA] [FA]/ [FA]/ [FA]2 | D D/ D/ D D | D D/ D/ D D | B,4- | B,4 | [FA] [FA]/ [FA]/ [FA]2 | [FA] [FA]/ [FA]/ [FA]2 | [FA] [FA]/ [FA]/ [FA]2 | [FA] [FA]/ [FA]/ [FA]2 | E E/ E/ E E | E E/ E/ E E | [FAc] [FAc]/ [FAc]/ [FAc] [FAc] | [FAc]4 |]
+[V:2] C2 G,2 | C2 G,2 | C2 _B,2 | C2 _B,2 | [E,B,]2 [E,B,]2 | [E,_B,]2 [E,_B,]2 | C B, A, G, | C B, A, G, | A,,2 G,,2 | A,,2 G,,2 | A,,2 _G,,2 | A,,2 _G,,2 | E,,2 E,,2 | _E,,2 _E,,2 | F,, F,,/ F,,/ F,, F,, | A,,2 A,,2 |]

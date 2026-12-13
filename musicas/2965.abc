@@ -1,0 +1,10 @@
+X:2965
+T:2965 - Quiet Breeze - Mayron Cole
+C:Mayron Cole
+M:2/4
+Z:5989 - PDF
+L:1/4
+%%score {1}
+V:1 clef=bass
+K:C
+[V:1] D, E, | D,2 | D, E, | D,2 | D, E, | F, E, | D, ^C, | D,2 | D, E, | D,2 | F, E, | D,2 | F, E, | D, ^C, | F, ^C, | !fermata!D,2 |]

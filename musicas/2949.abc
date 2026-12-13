@@ -1,0 +1,12 @@
+X:2949
+T:2949 - Changing Of The Guard - Mayron Cole
+C:Mayron Cole
+M:4/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] C/ C/ | G3 C/ C/ | G3 C/ C/ | F F F E/ E/ | E3 D/ D/ | E3 D/ D/ | E3 D/ D/ | E E E F | D3 C/ C/ | G3 C/ C/ | G3 C/ C/ | F F F E/ E/ | G3 C/ C/ | G3 C/ C/ | G3 C/ C/ | F E D C/ C/ | !fermata!C3 |]
+[V:2] z | C, B,, A,, z | C, B,, A,, z | C, B,, A,, z | B,, A,, G,, z | B,, A,, G,, z | B,, A,, G,, z | B,, A,, G,, z | C, B,, A,, z | C, B,, A,, z | C, B,, A,, z | C, B,, A,, z | z F,, F,, z | z F,, F,, z | z G,, G,, z | G,, G,, G,, z | z C, !fermata!C, |]

@@ -1,0 +1,14 @@
+X:2953
+T:2953 - By The Bayou - Mayron Cole
+C:Mayron Cole
+M:3/4
+Z:5989 - PDF
+L:1/4
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:C
+[V:1] z [C G] [D G] | [E G] [D G] [C G] | z [C G] [D G] | [E G] [D G] [C G] | z [E G] [D G] | [E G] [D G] [C G] | z [C G] [D G] | [E G] [D G] [C G] |
+[V:2] G,,3- | G,,3 | G,,3- | G,,3 | A,,3- | A,,3 | G,,3- | G,,3 |
+[V:1] z [D^F] [D^F] | [D^F] [D^F] [D^F] | z [CE] [CE] | [CE] [CE] [CE] | z [B,F] [B,F] | [B,F] [B,F] [A,F] | z [B,F] [B,F] | !fermata![B,F]3 :|
+[V:2] C,3- | C,3 | A,,3- | A,,3 | F,,3- | F,,3 | F,,3- | !fermata!F,,3 :|

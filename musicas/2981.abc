@@ -1,0 +1,12 @@
+X:2981
+T:2981 - Fur Elise Ensemble Piano 1 - Ludwig van Beethoven
+C:Ludwig van Beethoven
+M:3/4
+Z:5989 - PDF
+L:1/8
+%%score {1 2}
+V:1 clef=treble
+V:2 clef=bass
+K:Am
+[V:1] E ^D | E ^D E z =D C | z E A z E A | z6 | z E A z E ^D | E ^D E z =D C | z E A z E A | z6 | A A A z C D |: z2 z E F E | z2 z D E D | z2 z C D C | z6 | B B B B B B | z6 | E ^D E z =D C | z E A z E A | z6 | z E A z E ^D | E ^D E z =D C | z E A z E A | z6 |[1 A A A z C D :|[2 [EA]6 |]
+[V:2] z2 | z2 z B, z2 | A, z z A, z2 | B, B, B, B, B, B, | A, z z A, z2 | z2 z B, z2 | A, z z A, z2 | B, B, B, B, B, B, | z2 z B, z2 |: G, G, G, z z2 | G, G, G, z z2 | A, A, A, z z2 | B, B, B, B, B, B, | z6 | B, B, B, B, B, B, | z2 z B, z2 | A, z z A, z2 | B, B, B, B, B, B, | A, z z A, z2 | z2 z B, z2 | A, z z A, z2 | B, B, B, B, B, B, |[1 z2 z B,3 :|[2 z6 |]
