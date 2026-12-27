@@ -1132,12 +1132,12 @@
    "id": "6971-pdf",
    "numero": 6971,
    "tipo": "pdf",
-   "referencia": "6971 - PDF - PIANO - Alfred's - Premier Piano Course - Lesson Book 1A",
-   "titulo": "6971 - PDF - PIANO - Alfred's - Premier Piano Course - Lesson Book 1A",
+   "referencia": "6971 - PDF - PIANO - Alfred's",
+   "titulo": "6971 - PDF - PIANO - Alfred's",
    "quantidade": 4,
    "referencias": [
-    "6971 - PDF - PIANO - Alfred's - Premier Piano Course - Lesson Book 1A",
-    "6971 - PDF - PIANO - Alfred's"
+    "6971 - PDF - PIANO - Alfred's",
+    "6971 - PDF - PIANO - Alfred's - Premier Piano Course - Lesson Book 1A"
    ]
   },
   {
@@ -1257,6 +1257,14 @@
    "quantidade": 1
   },
   {
+   "id": "aird-s-airs-and-melodies-vol-2",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Aird's Airs and Melodies vol 2",
+   "titulo": "Aird's Airs and Melodies vol 2",
+   "quantidade": 3
+  },
+  {
    "id": "albertino-moura",
    "numero": null,
    "tipo": null,
@@ -1278,7 +1286,27 @@
    "tipo": null,
    "referencia": "B:Music from Ireland Vol. 3",
    "titulo": "B:Music from Ireland Vol. 3",
-   "quantidade": 1
+   "quantidade": 8,
+   "referencias": [
+    "B:Music from Ireland Vol. 3",
+    "Music from Ireland Vol. 3"
+   ]
+  },
+  {
+   "id": "bulmer-sharpley",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Bulmer & Sharpley",
+   "titulo": "Bulmer & Sharpley",
+   "quantidade": 4
+  },
+  {
+   "id": "ceol-rince",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Ceol Rince",
+   "titulo": "Ceol Rince",
+   "quantidade": 5
   },
   {
    "id": "coleccion-de-abcs-de-la-taberna-g",
@@ -1305,11 +1333,27 @@
    "quantidade": 1
   },
   {
+   "id": "fiddler-s-fakebook",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Fiddler's Fakebook",
+   "titulo": "Fiddler's Fakebook",
+   "quantidade": 2
+  },
+  {
    "id": "gervasio",
    "numero": null,
    "tipo": null,
    "referencia": "Gervásio",
    "titulo": "Gervásio",
+   "quantidade": 1
+  },
+  {
+   "id": "henderson-s-collection-macleod-s-collection",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Henderson's collection, MacLeod's Collection",
+   "titulo": "Henderson's collection, MacLeod's Collection",
    "quantidade": 1
   },
   {
@@ -1329,12 +1373,100 @@
    "quantidade": 36
   },
   {
+   "id": "irish-traditional-music-session-tunes",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Irish Traditional Music Session Tunes",
+   "titulo": "Irish Traditional Music Session Tunes",
+   "quantidade": 5
+  },
+  {
+   "id": "jerry-holland-s-collection-of-fiddle-tunes",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Jerry Holland's collection of fiddle tunes",
+   "titulo": "Jerry Holland's collection of fiddle tunes",
+   "quantidade": 1
+  },
+  {
+   "id": "joyce-p-w-old-irish-folk-music-and-songs",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Joyce, P. W.; \"Old Irish Folk Music and Songs\"",
+   "titulo": "Joyce, P. W.; \"Old Irish Folk Music and Songs\"",
+   "quantidade": 2
+  },
+  {
+   "id": "kerr-s-first",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Kerr's First",
+   "titulo": "Kerr's First",
+   "quantidade": 5
+  },
+  {
+   "id": "kerr-s-fourth",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Kerr's Fourth",
+   "titulo": "Kerr's Fourth",
+   "quantidade": 4
+  },
+  {
+   "id": "kerr-s-second",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Kerr's Second",
+   "titulo": "Kerr's Second",
+   "quantidade": 2
+  },
+  {
+   "id": "kerr-s-third",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Kerr's Third",
+   "titulo": "Kerr's Third",
+   "quantidade": 2
+  },
+  {
+   "id": "krassen-o-neill-s",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Krassen O'Neill's",
+   "titulo": "Krassen O'Neill's",
+   "quantidade": 14
+  },
+  {
    "id": "my-slight-variation-mdl",
    "numero": null,
    "tipo": null,
    "referencia": "My slight variation, mdl",
    "titulo": "My slight variation, mdl",
    "quantidade": 1
+  },
+  {
+   "id": "ne-fiddler-s",
+   "numero": null,
+   "tipo": null,
+   "referencia": "NE Fiddler's",
+   "titulo": "NE Fiddler's",
+   "quantidade": 1
+  },
+  {
+   "id": "new-england-fiddler-s-repertoire",
+   "numero": null,
+   "tipo": null,
+   "referencia": "New England Fiddler's Repertoire",
+   "titulo": "New England Fiddler's Repertoire",
+   "quantidade": 2
+  },
+  {
+   "id": "o-neill-s",
+   "numero": null,
+   "tipo": null,
+   "referencia": "O'Neill's",
+   "titulo": "O'Neill's",
+   "quantidade": 48
   },
   {
    "id": "outros",
@@ -1361,11 +1493,43 @@
    "quantidade": 1
   },
   {
+   "id": "riley-s-flute-melodies",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Riley's Flute Melodies",
+   "titulo": "Riley's Flute Melodies",
+   "quantidade": 1
+  },
+  {
+   "id": "roche",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Roche",
+   "titulo": "Roche",
+   "quantidade": 7
+  },
+  {
    "id": "songbook-caetano-veloso-vol1",
    "numero": null,
    "tipo": null,
    "referencia": "Songbook Caetano Veloso Vol1",
    "titulo": "Songbook Caetano Veloso Vol1",
+   "quantidade": 1
+  },
+  {
+   "id": "the-irish-fiddle-book",
+   "numero": null,
+   "tipo": null,
+   "referencia": "The Irish Fiddle Book",
+   "titulo": "The Irish Fiddle Book",
+   "quantidade": 2
+  },
+  {
+   "id": "the-skye-collection",
+   "numero": null,
+   "tipo": null,
+   "referencia": "The Skye Collection",
+   "titulo": "The Skye Collection",
    "quantidade": 1
   },
   {
@@ -1396,12 +1560,12 @@
    "id": "transcription-a-lee-worman-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:A.LEE WORMAN, chords:Mike Long",
-   "titulo": "Transcription:A.LEE WORMAN, chords:Mike Long",
+   "referencia": "Transcription:A. LEE WORMAN, chords:Mike Long",
+   "titulo": "Transcription:A. LEE WORMAN, chords:Mike Long",
    "quantidade": 2,
    "referencias": [
-    "Transcription:A.LEE WORMAN, chords:Mike Long",
-    "Transcription:A. LEE WORMAN, chords:Mike Long"
+    "Transcription:A. LEE WORMAN, chords:Mike Long",
+    "Transcription:A.LEE WORMAN, chords:Mike Long"
    ]
   },
   {
@@ -1424,16 +1588,16 @@
    "id": "transcription-arrangement-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription, arrangement, chords:Mike Long",
-   "titulo": "Transcription, arrangement, chords:Mike Long",
+   "referencia": "Transcription (?), arrangement (?), chords:Mike Long",
+   "titulo": "Transcription (?), arrangement (?), chords:Mike Long",
    "quantidade": 131,
    "referencias": [
-    "Transcription, arrangement, chords:Mike Long",
-    "Transcription, arrangement(?), chords:Mike Long",
-    "Transcription,arrangement, chords:Mike Long",
-    "Transcription, arrangement, chords: Mike Long",
+    "Transcription (?), arrangement (?), chords:Mike Long",
     "Transcription, arrangement (?), chords:Mike Long",
-    "Transcription (?), arrangement (?), chords:Mike Long"
+    "Transcription, arrangement(?), chords:Mike Long",
+    "Transcription, arrangement, chords: Mike Long",
+    "Transcription, arrangement, chords:Mike Long",
+    "Transcription,arrangement, chords:Mike Long"
    ]
   },
   {
@@ -1448,12 +1612,12 @@
    "id": "transcription-bernie-stocks-slight-arr-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:Bernie Stocks?,slight arr.,  chords:Mike Long",
-   "titulo": "Transcription:Bernie Stocks?,slight arr.,  chords:Mike Long",
+   "referencia": "Transcription:Bernie Stocks, slight arr., chords:Mike Long",
+   "titulo": "Transcription:Bernie Stocks, slight arr., chords:Mike Long",
    "quantidade": 2,
    "referencias": [
-    "Transcription:Bernie Stocks?,slight arr.,  chords:Mike Long",
-    "Transcription:Bernie Stocks, slight arr., chords:Mike Long"
+    "Transcription:Bernie Stocks, slight arr., chords:Mike Long",
+    "Transcription:Bernie Stocks?,slight arr.,  chords:Mike Long"
    ]
   },
   {
@@ -1476,24 +1640,24 @@
    "id": "transcription-bob-safranek-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:Bob Safranek, chords:Mike Long",
-   "titulo": "Transcription:Bob Safranek, chords:Mike Long",
+   "referencia": "Transcription:Bob Safranek, Chords:Mike Long",
+   "titulo": "Transcription:Bob Safranek, Chords:Mike Long",
    "quantidade": 17,
    "referencias": [
-    "Transcription:Bob Safranek, chords:Mike Long",
-    "Transcription:Bob Safranek, Chords:Mike Long"
+    "Transcription:Bob Safranek, Chords:Mike Long",
+    "Transcription:Bob Safranek, chords:Mike Long"
    ]
   },
   {
    "id": "transcription-bob-safranek-minor-arr-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:Bob Safranek, minor arr., chords:Mike Long",
-   "titulo": "Transcription:Bob Safranek, minor arr., chords:Mike Long",
+   "referencia": "Transcription:Bob Safranek, Minor arr., chords:Mike Long",
+   "titulo": "Transcription:Bob Safranek, Minor arr., chords:Mike Long",
    "quantidade": 4,
    "referencias": [
-    "Transcription:Bob Safranek, minor arr., chords:Mike Long",
-    "Transcription:Bob Safranek, Minor arr., chords:Mike Long"
+    "Transcription:Bob Safranek, Minor arr., chords:Mike Long",
+    "Transcription:Bob Safranek, minor arr., chords:Mike Long"
    ]
   },
   {
@@ -1508,30 +1672,30 @@
    "id": "transcription-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription, chords:Mike Long",
-   "titulo": "Transcription, chords:Mike Long",
+   "referencia": "Transcription, chords: Mike Long",
+   "titulo": "Transcription, chords: Mike Long",
    "quantidade": 243,
    "referencias": [
-    "Transcription, chords:Mike Long",
-    "Transcription:??, chords:Mike Long",
-    "Transcription:???, chords:Mike Long",
-    "Transcription:?, chords:Mike Long",
-    "Transcription:?, Chords:Mike Long",
     "Transcription, chords: Mike Long",
+    "Transcription, chords:Mike Long",
+    "Transcription,chords:Mike Long",
     "Transcription:? , Chords:Mike Long",
-    "Transcription,chords:Mike Long"
+    "Transcription:?, Chords:Mike Long",
+    "Transcription:?, chords:Mike Long",
+    "Transcription:??, chords:Mike Long",
+    "Transcription:???, chords:Mike Long"
    ]
   },
   {
    "id": "transcription-corrections-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:??, corrections, chords:Mike Long",
-   "titulo": "Transcription:??, corrections, chords:Mike Long",
+   "referencia": "Transcription, corrections,chords:Mike Long",
+   "titulo": "Transcription, corrections,chords:Mike Long",
    "quantidade": 2,
    "referencias": [
-    "Transcription:??, corrections, chords:Mike Long",
-    "Transcription, corrections,chords:Mike Long"
+    "Transcription, corrections,chords:Mike Long",
+    "Transcription:??, corrections, chords:Mike Long"
    ]
   },
   {
@@ -1606,15 +1770,15 @@
    "id": "transcription-henrik-norbeck-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:Henrik Norbeck(?), chords:Mike Long",
-   "titulo": "Transcription:Henrik Norbeck(?), chords:Mike Long",
+   "referencia": "Transcription: Henrik Norbeck, chords:Mike Long",
+   "titulo": "Transcription: Henrik Norbeck, chords:Mike Long",
    "quantidade": 13,
    "referencias": [
-    "Transcription:Henrik Norbeck(?), chords:Mike Long",
-    "Transcription:Henrik Norbeck?, chords:Mike Long",
     "Transcription: Henrik Norbeck, chords:Mike Long",
+    "Transcription: henrik.norbeck, chords:Mike Long",
+    "Transcription:Henrik Norbeck(?), chords:Mike Long",
     "Transcription:Henrik Norbeck, chords:Mike Long",
-    "Transcription: henrik.norbeck, chords:Mike Long"
+    "Transcription:Henrik Norbeck?, chords:Mike Long"
    ]
   },
   {
@@ -1685,12 +1849,12 @@
    "id": "transcription-john-b-walsh-arr-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:John B. Walsh, arr., chords:Mike Long",
-   "titulo": "Transcription:John B. Walsh, arr., chords:Mike Long",
+   "referencia": "Transcription:John B. Walsh, arr. chords:Mike Long",
+   "titulo": "Transcription:John B. Walsh, arr. chords:Mike Long",
    "quantidade": 2,
    "referencias": [
-    "Transcription:John B. Walsh, arr., chords:Mike Long",
-    "Transcription:John B. Walsh, arr. chords:Mike Long"
+    "Transcription:John B. Walsh, arr. chords:Mike Long",
+    "Transcription:John B. Walsh, arr., chords:Mike Long"
    ]
   },
   {
@@ -1705,13 +1869,13 @@
    "id": "transcription-john-b-walsh-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:John B. Walsh, chords:Mike Long",
-   "titulo": "Transcription:John B. Walsh, chords:Mike Long",
+   "referencia": "Transcription:John B. Walsh ?,chords:Mike Long",
+   "titulo": "Transcription:John B. Walsh ?,chords:Mike Long",
    "quantidade": 7,
    "referencias": [
-    "Transcription:John B. Walsh, chords:Mike Long",
+    "Transcription:John B. Walsh ?,chords:Mike Long",
     "Transcription:John B. Walsh, Chords:Mike Long",
-    "Transcription:John B. Walsh ?,chords:Mike Long"
+    "Transcription:John B. Walsh, chords:Mike Long"
    ]
   },
   {
@@ -1750,12 +1914,12 @@
    "id": "transcription-juergen-gier-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:Juergen.Gier,chords:Mike Long",
-   "titulo": "Transcription:Juergen.Gier,chords:Mike Long",
+   "referencia": "Transcription:Juergen Gier ?, chords:Mike Long",
+   "titulo": "Transcription:Juergen Gier ?, chords:Mike Long",
    "quantidade": 2,
    "referencias": [
-    "Transcription:Juergen.Gier,chords:Mike Long",
-    "Transcription:Juergen Gier ?, chords:Mike Long"
+    "Transcription:Juergen Gier ?, chords:Mike Long",
+    "Transcription:Juergen.Gier,chords:Mike Long"
    ]
   },
   {
@@ -1815,11 +1979,11 @@
    "quantidade": 30,
    "referencias": [
     "Transcription, minor arr., chords:Mike Long",
-    "Transcription:?, minor arr., chords:Mike Long",
-    "Transcription:??, minor arr., chords:Mike Long",
+    "Transcription, minor arr.,chords: Mike Long",
     "Transcription, minor arr.,chords:Mike Long",
     "Transcription:?, Minor arr., chords:Mike Long",
-    "Transcription, minor arr.,chords: Mike Long"
+    "Transcription:?, minor arr., chords:Mike Long",
+    "Transcription:??, minor arr., chords:Mike Long"
    ]
   },
   {
@@ -1923,16 +2087,16 @@
    "id": "transcription-slight-arr-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription, slight arr., chords:Mike Long",
-   "titulo": "Transcription, slight arr., chords:Mike Long",
+   "referencia": "Transcription, Slight arr., chords:Mike Long",
+   "titulo": "Transcription, Slight arr., chords:Mike Long",
    "quantidade": 12,
    "referencias": [
-    "Transcription, slight arr., chords:Mike Long",
     "Transcription, Slight arr., chords:Mike Long",
     "Transcription, slight arr. chords:Mike Long",
-    "Transcription:??, slight arr., chords:Mike Long",
     "Transcription, slight arr., chords: Mike Long",
-    "Transcription:?, slight arr., Chords:Mike Long"
+    "Transcription, slight arr., chords:Mike Long",
+    "Transcription:?, slight arr., Chords:Mike Long",
+    "Transcription:??, slight arr., chords:Mike Long"
    ]
   },
   {
@@ -1999,12 +2163,12 @@
    "id": "transcription-trish-o-neil-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:Trish O'Neil, chords:Mike Long",
-   "titulo": "Transcription:Trish O'Neil, chords:Mike Long",
+   "referencia": "Transcription:Trish O'Neil, Chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neil, Chords:Mike Long",
    "quantidade": 15,
    "referencias": [
-    "Transcription:Trish O'Neil, chords:Mike Long",
-    "Transcription:Trish O'Neil, Chords:Mike Long"
+    "Transcription:Trish O'Neil, Chords:Mike Long",
+    "Transcription:Trish O'Neil, chords:Mike Long"
    ]
   },
   {
@@ -2019,13 +2183,13 @@
    "id": "transcription-trish-o-neil-minor-arr-chords-mike-long",
    "numero": null,
    "tipo": null,
-   "referencia": "Transcription:Trish O'Neil, minor arr., chords:Mike Long",
-   "titulo": "Transcription:Trish O'Neil, minor arr., chords:Mike Long",
+   "referencia": "Transcription:Trish O'Neil, minor arr.(?), chords:Mike Long",
+   "titulo": "Transcription:Trish O'Neil, minor arr.(?), chords:Mike Long",
    "quantidade": 9,
    "referencias": [
+    "Transcription:Trish O'Neil, minor arr.(?), chords:Mike Long",
     "Transcription:Trish O'Neil, minor arr., chords:Mike Long",
-    "Transcription:Trish O'Neil, minor arr.,chords:Mike Long",
-    "Transcription:Trish O'Neil, minor arr.(?), chords:Mike Long"
+    "Transcription:Trish O'Neil, minor arr.,chords:Mike Long"
    ]
   },
   {
@@ -2058,6 +2222,14 @@
    "tipo": null,
    "referencia": "web",
    "titulo": "web",
+   "quantidade": 1
+  },
+  {
+   "id": "winder",
+   "numero": null,
+   "tipo": null,
+   "referencia": "Winder",
+   "titulo": "Winder",
    "quantidade": 1
   }
  ]
