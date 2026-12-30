@@ -1,5 +1,5 @@
 {
- "total": 7628,
+ "total": 7658,
  "terabox": "https://1024terabox.com/s/1zM23k20ki6c7PVeC9eaWiw",
  "livros": [
   {
@@ -35689,10 +35689,10 @@
   {
    "id": 4471,
    "linha": 4471,
-   "titulo": "4471 - PDF - PIANO - Nancy Faber_Randall Faber - Accelerated Piano Adventures for the Older Beginner Lesson Book 1",
-   "autor": "Nancy Faber_Randall Faber",
-   "modalidade": "Piano",
-   "link": "https://1024terabox.com/s/1EHFbIhKp12I7Ut1zP4q4Eg"
+   "titulo": "4471 - PDF - PIANO - Nancy Faber - My First Piano Adventure Christmas Book A",
+   "autor": "Nancy Faber",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1cQS9KRsJHyV-OQA4EhnzrA"
   },
   {
    "id": 4472,
@@ -54750,6 +54750,214 @@
    "link": "https://1024terabox.com/s/1_tgp_g_urp4191hBlIlTCg"
   },
   {
+   "id": 6907,
+   "linha": 6907,
+   "titulo": "6907 - PDF - PIANO - James Bastien -  Technic Lessons Level 1",
+   "autor": "James Bastien",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1HttaNI2cRsLnNxMeK_JKfg"
+  },
+  {
+   "id": 6908,
+   "linha": 6908,
+   "titulo": "6908 - PDF - PIANO - James Bastien - Bastien Piano Basics A Line a Day Sight Reading Level 2",
+   "autor": "James Bastien",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1u91cMstTCRqFb52gxfvkWA"
+  },
+  {
+   "id": 6909,
+   "linha": 6909,
+   "titulo": "6909 - PDF - PIANO - John Thompson - Adult Preparatory Piano Book",
+   "autor": "John Thompson",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1uSFbs-EO_9pkBH1FdH_LGA"
+  },
+  {
+   "id": 6910,
+   "linha": 6910,
+   "titulo": "6910 - PDF - PIANO - John Thompson - Hanon Studies Book 1",
+   "autor": "John Thompson",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1iv-Eb2NvYMBOCgZaF6YEoQ"
+  },
+  {
+   "id": 6911,
+   "linha": 6911,
+   "titulo": "6911 - PDF - PIANO - John Thompson - First Year Classics",
+   "autor": "John Thompson",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1BuC0nwRfpiX5NHq1BBQT8w"
+  },
+  {
+   "id": 6912,
+   "linha": 6912,
+   "titulo": "6912 - PDF - PIANO - Michael Aaron - Piano Course Lessons Grade 3",
+   "autor": "Michael Aaron",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1K_WOzO97uZNH7POaPHSVfA"
+  },
+  {
+   "id": 6913,
+   "linha": 6913,
+   "titulo": "6913 - PDF - PIANO - Michael Aaron - Piano Course Theory Primer",
+   "autor": "Michael Aaron",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1jtp29xc2QkpV44KVYXyNRA"
+  },
+  {
+   "id": 6914,
+   "linha": 6914,
+   "titulo": "6914 - PDF - PIANO - Hal Leonard - Keyboard Style Series - Rock'n'Roll Piano The Complete Guide",
+   "autor": "Hal Leonard",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1aUUo1SwP8A7dILHF3Cl3Aw"
+  },
+  {
+   "id": 6915,
+   "linha": 6915,
+   "titulo": "6915 - PDF - PIANO - Hal Leonard - Keyboard Style Series - Brazilian Piano Choro Samba and Bossa Nova",
+   "autor": "Hal Leonard",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1DxYqtbpKNle-hTqrSGWDDA"
+  },
+  {
+   "id": 6916,
+   "linha": 6916,
+   "titulo": "6916 - PDF - PIANO - Hal Leonard - Keyboard Style Series - Boogie Woogie Piano",
+   "autor": "Hal Leonard",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1P9mTftpcJsMM-eRLIhxlPQ"
+  },
+  {
+   "id": 6917,
+   "linha": 6917,
+   "titulo": "6917 - PDF - PIANO - Hal Leonard - Keyboard Style Series - Latin Jazz Piano The Complete Guide",
+   "autor": "Hal Leonard",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1u7cdsrTYDqiiIF647kaOCQ"
+  },
+  {
+   "id": 6918,
+   "linha": 6918,
+   "titulo": "6918 - PDF - PIANO - Hal Leonard - Keyboard Style Series - Bebop Jazz Piano",
+   "autor": "Hal Leonard",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1PwBc5h-EFPXCrk2BK0BMbQ"
+  },
+  {
+   "id": 6919,
+   "linha": 6919,
+   "titulo": "6919 - PDF - PIANO - Hal Leonard - Student Piano Library - All In One Piano Lessons Book B",
+   "autor": "Hal Leonard",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1EHcIi0PY9trL7dY8u_B3QQ"
+  },
+  {
+   "id": 6920,
+   "linha": 6920,
+   "titulo": "6920 - PDF - PIANO - Keith Snell - Essential Piano Repertoire Book4",
+   "autor": "Keith Snell",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/17XtkV9RHlatVXmIKiTrynA"
+  },
+  {
+   "id": 6921,
+   "linha": 6921,
+   "titulo": "6921 - PDF - PIANO - ABRSM - Piano exam pieces Initial Grade 2025 & 2026",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/14KTu1gUIrJ51NMAmB_Fz2w"
+  },
+  {
+   "id": 6922,
+   "linha": 6922,
+   "titulo": "6922 - PDF - PIANO - ABRSM - Piano exam pieces Grade 4 2013 & 2014",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1ybR0JTEhAJfpCBF0Op5v7g"
+  },
+  {
+   "id": 6923,
+   "linha": 6923,
+   "titulo": "6923 - PDF - PIANO - ABRSM - Piano exam pieces Grade 3 2013 & 2014",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1wEESkdz4uIjxLf-FPmyXzg"
+  },
+  {
+   "id": 6924,
+   "linha": 6924,
+   "titulo": "6924 - PDF - PIANO - ABRSM - Piano exam pieces Grade 2 2013 & 2014",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1Dc2-cLIYnG98kSeJ_Wjecw"
+  },
+  {
+   "id": 6925,
+   "linha": 6925,
+   "titulo": "6925 - PDF - PIANO - ABRSM - Piano exam pieces Grade 1 2013 & 2014",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1SabOcG1pFWlQwRWxehIcnQ"
+  },
+  {
+   "id": 6926,
+   "linha": 6926,
+   "titulo": "6926 - PDF - PIANO - ABRSM - Piano exam pieces Grade 5 2013 & 2014",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1eXBALzb7SgLk_KKccX3j2A"
+  },
+  {
+   "id": 6927,
+   "linha": 6927,
+   "titulo": "6927 - PDF - PIANO - ABRSM - Piano exam pieces Grade 6 2013 & 2014",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1f0HEKmBTO1sN2mpsc9ZPGQ"
+  },
+  {
+   "id": 6928,
+   "linha": 6928,
+   "titulo": "6928 - PDF - PIANO - ABRSM - Piano exam pieces Grade 2 2015 & 2016",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1fVLBTgJBnAVEZIKOC2yV_w"
+  },
+  {
+   "id": 6929,
+   "linha": 6929,
+   "titulo": "6929 - PDF - PIANO - ABRSM - Piano exam pieces Grade 2 2017 & 2018",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1wzRhcGcykjx44SaULEWOOQ"
+  },
+  {
+   "id": 6930,
+   "linha": 6930,
+   "titulo": "6930 - PDF - PIANO - ABRSM - Piano exam pieces Grade 2 2023 & 2024",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1BQq7wLt5Ca7klTvucoN6-Q"
+  },
+  {
+   "id": 6931,
+   "linha": 6931,
+   "titulo": "6931 - PDF - PIANO - ABRSM - Piano exam pieces Grade 3 2015 & 2016",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1Q2OQ9SDdn7gofZ1SEz9VRg"
+  },
+  {
+   "id": 6932,
+   "linha": 6932,
+   "titulo": "6932 - PDF - PIANO - ABRSM - Piano exam pieces Grade 3 2021 & 2022",
+   "autor": "ABRSM",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1zMOHi2RtNnLgK98Vzbcg7A"
+  },
+  {
    "id": 6935,
    "linha": 6935,
    "titulo": "6935 - PDF - PIANO - John W. Schaum - fingerpower-level-six-john-schaum",
@@ -54998,10 +55206,10 @@
   {
    "id": 6966,
    "linha": 6966,
-   "titulo": "6966 - PDF - PIANO - Faber - Piano Adventures. Christmas book. Level 3A",
-   "autor": "Faber",
-   "modalidade": "Piano",
-   "link": "https://1024terabox.com/s/1LREKB1yjJY6Wg4oXqXp7Bw"
+   "titulo": "6966 - PDF - PIANO - Nancy Faber - My First Piano Adventure: Christmas Book B",
+   "autor": "Nancy Faber",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1HlfB0BsP_vDWjBTPoN1AIA"
   },
   {
    "id": 6967,
@@ -55014,18 +55222,18 @@
   {
    "id": 6968,
    "linha": 6968,
-   "titulo": "6968 - PDF - PIANO - Faber - Piano Adventures. Premier level",
-   "autor": "Faber",
-   "modalidade": "Piano",
-   "link": "https://1024terabox.com/s/1vFBNK0q_1s-eHskC1tdwAg"
+   "titulo": "6968 - PDF - PIANO - Nancy Faber - My First Piano Adventure: Christmas Book C",
+   "autor": "Nancy Faber",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1c8pX4ZltPHvblw9lXo9xqw"
   },
   {
    "id": 6969,
    "linha": 6969,
-   "titulo": "6969 - PDF - PIANO - Faber - Piano Adventures. Theory book Premier level",
-   "autor": "Faber",
-   "modalidade": "Piano",
-   "link": "https://1024terabox.com/s/1Lh0yhSkSZQSrB4iGpeIpcg"
+   "titulo": "6969 - PDF - PIANO - Nancy Faber - Piano Adventures Christmas Book Level 2B",
+   "autor": "Nancy Faber",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/102ILQ3Coim8GqcC7gRCkvA"
   },
   {
    "id": 6970,
@@ -55102,10 +55310,10 @@
   {
    "id": 6979,
    "linha": 6979,
-   "titulo": "6979 - PDF - PIANO - Faber - Piano Adventures - Lesson - Level 5",
-   "autor": "Faber",
-   "modalidade": "Piano",
-   "link": "https://1024terabox.com/s/1trcge67GO4KHstTEkiwoOg"
+   "titulo": "6979 - PDF - PIANO - Nancy Faber - ShowTime Piano: Classics Level 2A",
+   "autor": "Nancy Faber",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1G4J3L_4zQf7rKc-7wE2dmg"
   },
   {
    "id": 6980,
@@ -55283,6 +55491,22 @@
    "link": "https://1024terabox.com/s/1VJ3ZlD_ASkyw4h3KZD1jOg"
   },
   {
+   "id": 7002,
+   "linha": 7002,
+   "titulo": "7002 - PDF - PIANO - Nancy Faber - Piano Adventures Technique & Artistry Book Primer Level",
+   "autor": "Nancy Faber",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1xV7VPFvsl4B38aYIxswE8A"
+  },
+  {
+   "id": 7003,
+   "linha": 7003,
+   "titulo": "7003 - PDF - PIANO - Nancy Faber - Piano Adventures: Performance Book Primer Level",
+   "autor": "Nancy Faber",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1NCMvjpbmlHArOgTzjIxYBw"
+  },
+  {
    "id": 7004,
    "linha": 7004,
    "titulo": "7004 - PDF - Teoria musical - CCB - MTS - Método de Teoria e Solfejo - ed - 2014",
@@ -55413,9 +55637,10 @@
   {
    "id": 7020,
    "linha": 7020,
-   "titulo": "7020 - PDF - PIANO - Jane Smisor Bastien - Piano Recital Solos",
-   "autor": "Jane Smisor Bastien",
-   "modalidade": "Piano"
+   "titulo": "7020 - PDF - PIANO - Alfred's - Basic Piano Library Repertoire Book 2",
+   "autor": "Alfred's",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1ZIxkKlBt78xE7NrzJ359jA"
   },
   {
    "id": 7021,
@@ -56295,6 +56520,22 @@
    "autor": "Keith Snell",
    "modalidade": "PIANO",
    "link": "https://1024terabox.com/s/1NUxOYZuMdETQh9a8nvNgIQ"
+  },
+  {
+   "id": 7131,
+   "linha": 7131,
+   "titulo": "7131 - PDF - PIANO - James Bastien - Bastien New Traditions All in One Primer A",
+   "autor": "James Bastien",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1UQS2UXi7l1LK5uwMa1nIEA"
+  },
+  {
+   "id": 7132,
+   "linha": 7132,
+   "titulo": "7132 - PDF - PIANO - James Bastien - Bastien New Traditions All in One Primer B",
+   "autor": "James Bastien",
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1eKL55u4N6cv9ZKSJzjKkwQ"
   },
   {
    "id": 7135,
@@ -57892,9 +58133,10 @@
   {
    "id": 7358,
    "linha": 7358,
-   "titulo": "7358 - PDF - PIANO - James Bastien - Piano Basics Theory - Primer",
+   "titulo": "7358 - PDF - PIANO - James Bastien -  Technic Lessons Level 2",
    "autor": "James Bastien",
-   "modalidade": "Piano"
+   "modalidade": "PIANO",
+   "link": "https://1024terabox.com/s/1g1DQ5S_TPvrR0tkc8As7dg"
   },
   {
    "id": 7359,
