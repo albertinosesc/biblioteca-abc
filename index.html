@@ -1555,6 +1555,7 @@
 
 
       <button id="abcModalSaveGitHubBtn" type="button" title="Salvar esta música no GitHub (musicas/&lt;número&gt;.abc) e na coluna H da planilha" style="background:#176b43;color:#fff;border-color:#176b43;font-weight:600;">Salvar GitHub + planilha</button>
+      <button id="abcModalSaveHarmoniaBtn" type="button" title="Gerar a versão só-harmonia (cifra + pausas, 𝄎 onde o acorde continua) e salvar na coluna AA da planilha, na linha desta música" style="background:#5b3a8e;color:#fff;border-color:#5b3a8e;font-weight:600;">🎼 Salvar a harmonia</button>
       <button id="abcModalAddTuneBtn" type="button">Add Tune</button>
       <button id="abcModalPrevBtn" type="button">Anterior</button>
       <button id="abcModalNextBtn" type="button">Próximo</button>
@@ -1677,7 +1678,7 @@
 
 <script>
 'use strict';
-const VIEWER_VERSION = '3.1.1';
+const VIEWER_VERSION = '3.1.2';
 document.getElementById('viewerVersion').textContent = 'Version ' + VIEWER_VERSION;
 
 const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||
@@ -5416,6 +5417,99 @@ $('abcModalSaveGitHubBtn')?.addEventListener('click', async event => {
   const rotulo = btn.textContent;
   btn.textContent = 'Salvando…';
   try { await saveCurrentTuneOrBookQuickToGitHub(); }
+  finally { btn.disabled = false; btn.textContent = rotulo; }
+});
+
+
+/* ===== Salvar a harmonia (coluna AA) =====
+   Gera a versão só-harmonia do ABC do editor: cifra + pausas,
+   acorde que continua vira "𝄎", 4 compassos por linha.
+   Salva na coluna AA da linha da música (X:) pelo mesmo
+   endereço/chave do modal GitHub. Não mexe na coluna H
+   nem em musicas/<n>.abc. */
+function harmoniaDoAbc(texto) {
+  const head = {}; const bodyLines = []; let inBody = false;
+  for (const line of String(texto || '').split(/\r?\n/)) {
+    const m = /^([A-Z]):\s*(.*)$/.exec(line);
+    if (m && !inBody) { if (!(m[1] in head)) head[m[1]] = m[2].trim(); if (m[1] === 'K') inBody = true; continue; }
+    if (line.startsWith('w:') || line.startsWith('%%') || /^V:/.test(line)) continue;
+    if (line.trim()) { inBody = true; bodyLines.push(line); }
+  }
+  const body = bodyLines.join(' ').replace(/\{[^}]*\}/g, '');
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const frac = (n, d) => { const g = gcd(Math.abs(n), Math.abs(d)) || 1; return [n / g, d / g]; };
+  const addF = (a, b) => frac(a[0] * b[1] + b[0] * a[1], a[1] * b[1]);
+  const durStr = f => f[0] === 1 && f[1] === 1 ? '' : (f[1] === 1 ? String(f[0]) : (f[0] === 1 ? '/' + f[1] : f[0] + '/' + f[1]));
+  const tokens = body.match(/"[^"]*"|\[[^\]]*\][0-9/]*|[A-Ga-gzZx][,']*[0-9/]*\.?|\|[:\]]?|:\||[|:\[\]]|\(3|./g) || [];
+  const measures = []; let cur = [], chord = null, acc = [0, 1];
+  const flush = () => { if (acc[0] > 0) { cur.push([chord, acc]); acc = [0, 1]; } };
+  for (const tok of tokens) {
+    if (tok.startsWith('"')) {
+      const c = tok.slice(1, -1);
+      if (/^[A-G][#b]?/.test(c)) { flush(); chord = c; }
+      continue;
+    }
+    if (tok.includes('|')) { flush(); measures.push(cur); cur = []; continue; }
+    const m = /^(\[[^\]]*\]|[A-Ga-gzZx][,']*)([0-9]*(?:\/[0-9]*)?)(\.?)$/.exec(tok);
+    if (m) {
+      const d = m[2]; let f;
+      if (d === '') f = [1, 1];
+      else if (d.startsWith('/')) f = frac(1, parseInt(d.slice(1) || '2', 10));
+      else if (d.includes('/')) { const [a, b] = d.split('/'); f = frac(parseInt(a, 10), parseInt(b || '2', 10)); }
+      else f = [parseInt(d, 10), 1];
+      if (m[3] === '.') f = frac(f[0] * 3, f[1] * 2);
+      acc = addF(acc, f);
+    }
+  }
+  flush(); if (cur.length) measures.push(cur);
+  const kept = measures.filter(m2 => m2.length);
+  if (!kept.some(m2 => m2.some(seg => seg[0]))) return null;
+  let prev = null; const lines = [];
+  for (let i = 0; i < kept.length; i += 4) {
+    const part = kept.slice(i, i + 4).map(meas => meas.map(([c, f]) => {
+      let label = '';
+      if (c) { label = '"' + (c === prev ? '𝄎' : c) + '"'; prev = c; }
+      return label + 'z' + durStr(f);
+    }).join(' '));
+    lines.push(part.join(' | ') + ' |');
+  }
+  const out = ['X:' + (head.X || '1'), 'T:' + (head.T || '')];
+  if (head.C) out.push('C:' + head.C);
+  out.push('M:' + (head.M || '4/4'), 'L:' + (head.L || '1/4'));
+  if (head.Q) out.push('Q:' + head.Q);
+  out.push('K:' + (head.K || 'C'), 'V:1', ...lines);
+  return out.join('\n') + '\n';
+}
+
+$('abcModalSaveHarmoniaBtn')?.addEventListener('click', async event => {
+  const btn = event.currentTarget;
+  if (btn.disabled) return;
+  const texto = $('abcModalText').value;
+  const linha = (/^[ \t]*X[ \t]*:[ \t]*(\d+)/m.exec(texto) || [])[1];
+  const harmonia = harmoniaDoAbc(texto);
+  if (!harmonia) { alert('Esta música não tem cifras no ABC — nada para salvar como harmonia.'); return; }
+  const { url, chave } = planilhaConfig();
+  if (!url || !chave || !linha) {
+    const motivo = !linha ? 'Não achei o número da música (X:) no editor.'
+      : 'Salvar na planilha ainda não configurado (endereço/chave no modal GitHub, e a implantação na sua conta Google).';
+    if (confirm(motivo + '\n\nHarmonia gerada:\n\n' + harmonia + '\nCopiar a harmonia?')) {
+      try { await navigator.clipboard.writeText(harmonia); alert('Harmonia copiada.'); }
+      catch (_) { prompt('Copie a harmonia:', harmonia); }
+    }
+    return;
+  }
+  if (!confirm('Salvar esta harmonia na coluna AA, linha ' + linha + ' da planilha?\n\n' + harmonia)) return;
+  btn.disabled = true; const rotulo = btn.textContent; btn.textContent = 'Salvando…';
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ acao: 'salvarHarmonia', linha: Number(linha), harmonia, chave })
+    });
+    const j = await r.json().catch(() => null);
+    if (j && (j.ok || j.status === 'ok')) alert('✅ Harmonia salva na planilha, linha ' + linha + ' (coluna AA).');
+    else alert('A planilha respondeu sem confirmar: ' + ((j && j.erro) || ('resposta ' + r.status)));
+  } catch (e) { alert('Erro ao salvar a harmonia: ' + (e.message || e)); }
   finally { btn.disabled = false; btn.textContent = rotulo; }
 });
 
