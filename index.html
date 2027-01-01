@@ -1548,6 +1548,7 @@
   <button type="button" class="abcInsertBtn" data-insert="Q:1/4=90&#10;">Q:1/4=90</button>
   <button type="button" class="abcInsertBtn" data-insert="%%MIDI program 1&#10;">%%MIDI program</button>
   <button type="button" class="abcInsertBtn" data-insert="|:  :|">|: :|</button>
+  <button type="button" class="abcInsertBtn" data-insert="&quot;𝄎&quot;" title="Inserir sinal de repetir o compasso anterior (ou digite % no editor)">𝄎 Repetir</button>
 </div>
     <textarea id="abcModalText" class="abcModalText" aria-label="Edit current ABC text" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="soft"></textarea>
     <div class="abcModalFooter">
@@ -1814,7 +1815,18 @@ const abcEditor=$('abcModalText');
 abcEditor.addEventListener('beforeinput',event=>{
   if(abcEditTuneId===null||abcEditComposing||event.isComposing||!event.cancelable)return;
   const type=event.inputType||'';
-  if(type==='insertText'&&event.data!==null){guardABCEdit(prospectiveABCEdit(event.data),event);return;}
+  if(type==='insertText'&&event.data!==null){
+    // Digitar % vira o sinal de repetir 𝄎 (pedido de Albertino, 2027-01-01).
+    if(event.data.includes('%')){
+      event.preventDefault();
+      const start=abcEditor.selectionStart,end=abcEditor.selectionEnd;
+      const ins=event.data.replace(/%/g,'𝄎');
+      abcEditor.setRangeText(ins,start,end,'end');
+      commitABCEdit();
+      return;
+    }
+    guardABCEdit(prospectiveABCEdit(event.data),event);return;
+  }
   if(type==='insertLineBreak'||type==='insertParagraph'){guardABCEdit(prospectiveABCEdit('\n'),event);return;}
   if(type==='deleteByCut'||type==='deleteContentBackward'||type==='deleteContentForward'){
     const start=abcEditor.selectionStart,end=abcEditor.selectionEnd;
