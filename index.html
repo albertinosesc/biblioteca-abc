@@ -1753,7 +1753,6 @@ function showABCEditWarning(reason){
 function abcEditStructureIssue(text){
   const xHeaders=[...text.matchAll(/^[ \t]*X[ \t]*:[^\r\n]*/gm)];
   if(xHeaders.length>1)return 'additional';
-  if(xHeaders.length===0)return 'protected';
   return '';
 }
 
@@ -1776,13 +1775,8 @@ function commitABCEdit(){
   if(studentLessonMode||abcEditComposing||$('abcModalOverlay').hidden||abcEditTuneId===null)return;
   const field=$('abcModalText'),text=field.value;
   const issue=abcEditStructureIssue(text);
-  if(issue){
-    const start=Math.min(field.selectionStart,abcEditLastValid.length);
-    field.value=abcEditLastValid;
-    field.setSelectionRange(start,start);
-    showABCEditWarning(issue);
-    return;
-  }
+  if(issue){showABCEditWarning(issue);return;}
+  if(!/^[ \t]*X[ \t]*:/m.test(text))return; // sem X: ainda editando/colando
   if(text===abcEditLastValid)return;
   abcEditLastValid=text;
   clearABCEditWarning();
