@@ -1743,8 +1743,8 @@ function clearABCEditWarning(){
 function showABCEditWarning(reason){
   const el=$('abcModalWarning');
   el.textContent=reason==='additional'
-    ?'Only one tune can be edited at a time. Pasting another X: tune is not allowed.'
-    :'The ABC must contain exactly one X: header. You cannot delete the only X: line.';
+    ?'Só uma música por vez. Para colar outra música completa, cole o código com X: que ele substitui o atual.'
+    :'O ABC precisa ter um X:. Para trocar a música, cole o código completo com X:.';
   el.hidden=false;
   if(abcEditWarningTimer!==null)clearTimeout(abcEditWarningTimer);
   abcEditWarningTimer=setTimeout(()=>{el.hidden=true;abcEditWarningTimer=null;},3000);
@@ -1834,7 +1834,24 @@ abcEditor.addEventListener('beforeinput',event=>{
 abcEditor.addEventListener('paste',event=>{
   if(abcEditTuneId===null)return;
   const text=event.clipboardData?.getData('text/plain');
-  if(typeof text==='string')guardABCEdit(prospectiveABCEdit(text),event);
+  if(typeof text!=='string')return;
+  // Colar código ABC completo (com X:): substitui o conteúdo inteiro do
+  // editor pelo código colado, acertando o X: para o número da música aberta.
+  const xMatch=/^[ \t]*X[ \t]*:[^\r\n]*/m.exec(text);
+  if(xMatch){
+    event.preventDefault();
+    let pasted=text.slice(xMatch.index).replace(/\r\n?/g,'\n').trimEnd()+'\n';
+    const currentX=/^[ \t]*X[ \t]*:[ \t]*(\S+)/m.exec(abcEditor.value);
+    const secondX=/\n[ \t]*X[ \t]*:/.exec(pasted.slice(pasted.indexOf('\n')));
+    if(secondX)pasted=pasted.slice(0,pasted.indexOf('\n')+secondX.index+1);
+    if(currentX)pasted=pasted.replace(/^[ \t]*X[ \t]*:[^\n]*/,'X:'+currentX[1]);
+    abcEditor.value=pasted;
+    abcEditor.setSelectionRange(0,0);
+    abcEditor.scrollTop=0;
+    commitABCEdit();
+    return;
+  }
+  guardABCEdit(prospectiveABCEdit(text),event);
 });
 abcEditor.addEventListener('cut',event=>{
   if(abcEditTuneId===null)return;
