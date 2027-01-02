@@ -1551,6 +1551,20 @@
   <button type="button" class="abcInsertBtn" data-insert="&quot;𝄎&quot;" title="Inserir sinal de repetir o compasso anterior (ou digite % no editor)">𝄎 Repetir</button>
 </div>
     <textarea id="abcModalText" class="abcModalText" aria-label="Edit current ABC text" spellcheck="false" autocorrect="off" autocapitalize="off" wrap="soft"></textarea>
+    <div id="abcRitmoBar" style="display:flex;flex-wrap:wrap;gap:5px;padding:6px 10px;background:#fdf3e3;border-top:1px solid #e3d3ae;align-items:center;font-size:13px;">
+      <strong>🥁 Salvar como ritmo:</strong>
+      <label>Ritmo <select id="abcRitmoSelect" title="Ritmo da planilha Ritmos"></select></label>
+      <input id="abcRitmoNovoNome" type="text" placeholder="Nome do novo ritmo" hidden style="max-width:150px;">
+      <label>Coluna <select id="abcRitmoColuna" title="Coluna/instrumento onde salvar na planilha Ritmos">
+        <option value="pianoMD">Piano MD</option>
+        <option value="pianoME">Piano ME</option>
+        <option value="teclado">Teclado - piano bar</option>
+        <option value="violao">Violão</option>
+        <option value="baixo">Baixo</option>
+        <option value="bateria">Bateria</option>
+      </select></label>
+      <button id="abcRitmoSalvarBtn" type="button" title="Enviar o ABC atual do editor para a coluna escolhida da planilha Ritmos" style="background:#b45309;color:#fff;border-color:#b45309;font-weight:600;">🥁 Salvar ritmo na coluna</button>
+    </div>
     <div class="abcModalFooter">
       <span id="abcModalMetaStatus" style="margin-right:auto;font-size:12px;color:#46584f;">Compassos: 0 · Alterações não salvas</span>
 
@@ -5522,6 +5536,72 @@ $('abcModalSaveHarmoniaBtn')?.addEventListener('click', async event => {
     if (j && (j.ok || j.status === 'ok')) alert('✅ Harmonia salva na planilha, linha ' + linha + ' (coluna AA).');
     else alert('A planilha respondeu sem confirmar: ' + ((j && j.erro) || ('resposta ' + r.status)));
   } catch (e) { alert('Erro ao salvar a harmonia: ' + (e.message || e)); }
+  finally { btn.disabled = false; btn.textContent = rotulo; }
+});
+
+
+/* ===== Salvar como ritmo (planilha Ritmos) =====
+   Envia o ABC atual do editor para a coluna/instrumento
+   escolhida da planilha separada Ritmos, pelo mesmo
+   endereço/chave da harmonia AA (ação salvarRitmo). */
+const RITMOS_FALLBACK = [
+  {id:1,nome:'Semibreve'},{id:2,nome:'Fox'},{id:3,nome:'Canção'},
+  {id:4,nome:'Valsa'},{id:5,nome:'Mínimas'},{id:6,nome:'Semínimas'},
+  {id:7,nome:'Baixo 2 tempos'},{id:8,nome:'Marcha 2/4'},{id:9,nome:'Pop 8ª'}
+];
+function preencherSelectRitmos(lista) {
+  const sel = $('abcRitmoSelect'); if (!sel) return;
+  const atual = sel.value;
+  sel.innerHTML = '';
+  for (const r of lista) {
+    const o = document.createElement('option');
+    o.value = String(r.id); o.textContent = r.id + ' - ' + r.nome;
+    sel.appendChild(o);
+  }
+  const novo = document.createElement('option');
+  novo.value = 'novo'; novo.textContent = '➕ Novo ritmo…';
+  sel.appendChild(novo);
+  if (atual) sel.value = atual;
+}
+preencherSelectRitmos(RITMOS_FALLBACK);
+fetch('https://albertinosesc.github.io/nbmaplicativos.github.oi/aplicativos/controle-repertorio/ritmos.json')
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { const lista = j && (j.ritmos || j); if (Array.isArray(lista) && lista.length) preencherSelectRitmos(lista); })
+  .catch(() => {});
+$('abcRitmoSelect')?.addEventListener('change', event => {
+  $('abcRitmoNovoNome').hidden = event.currentTarget.value !== 'novo';
+  if (event.currentTarget.value === 'novo') $('abcRitmoNovoNome').focus();
+});
+$('abcRitmoSalvarBtn')?.addEventListener('click', async event => {
+  const btn = event.currentTarget;
+  if (btn.disabled) return;
+  const abc = $('abcModalText').value.trim();
+  if (!abc) { alert('O editor está vazio — nada para salvar como ritmo.'); return; }
+  const sel = $('abcRitmoSelect'), colunaSel = $('abcRitmoColuna');
+  const novo = sel.value === 'novo';
+  const ritmoNome = novo ? $('abcRitmoNovoNome').value.trim() : sel.options[sel.selectedIndex].textContent.replace(/^\d+\s*-\s*/, '');
+  if (novo && !ritmoNome) { alert('Escreva o nome do novo ritmo.'); $('abcRitmoNovoNome').focus(); return; }
+  const coluna = colunaSel.value, colunaNome = colunaSel.options[colunaSel.selectedIndex].textContent;
+  const { url, chave } = planilhaConfig();
+  if (!url || !chave) {
+    if (confirm('Salvar na planilha ainda não configurado (endereço/chave no modal GitHub, e a implantação na sua conta Google com o trecho salvarRitmo).\n\nO ABC continua no editor, nada se perde. Copiar o ABC para colar na planilha Ritmos, coluna ' + colunaNome + '?')) {
+      try { await navigator.clipboard.writeText(abc); alert('ABC copiado.'); }
+      catch (_) { prompt('Copie o ABC:', abc); }
+    }
+    return;
+  }
+  if (!confirm('Salvar este ABC na planilha Ritmos?\n\nRitmo: ' + (novo ? 'novo — ' + ritmoNome : sel.options[sel.selectedIndex].textContent) + '\nColuna: ' + colunaNome + '\n\n' + abc)) return;
+  btn.disabled = true; const rotulo = btn.textContent; btn.textContent = 'Salvando…';
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ acao: 'salvarRitmo', ritmoId: novo ? null : Number(sel.value), ritmoNome, coluna, abc, chave })
+    });
+    const j = await r.json().catch(() => null);
+    if (j && (j.ok || j.status === 'ok')) alert('✅ Ritmo salvo na planilha Ritmos: ' + ritmoNome + ' (ID ' + (j.ritmoId || sel.value) + '), coluna ' + colunaNome + '.');
+    else alert('A implantação respondeu sem confirmar: ' + ((j && (j.erro || j.mensagem)) || ('resposta ' + r.status)) + '\n\nConfira se o trecho salvarRitmo foi colado e a implantação atualizada (nova versão). O ABC continua no editor, nada se perde.');
+  } catch (e) { alert('Não consegui falar com a implantação: ' + (e.message || e) + '\n\nO ABC continua no editor, nada se perde.'); }
   finally { btn.disabled = false; btn.textContent = rotulo; }
 });
 
